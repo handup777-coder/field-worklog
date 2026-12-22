@@ -3,7 +3,9 @@
 // v1: 첫 배포. index.html·manifest·아이콘을 캐시해 오프라인에서도 앱 껍데기를 연다.
 //     HTML과 firebase-config.js는 네트워크 우선(최신 설정 반영), 나머지는 캐시 우선.
 // v2: Firebase(wnote-eadad) 실시간 연결 설정 반영 · 컬렉션 field_worklog_works.
-const CACHE_NAME = 'field-worklog-v2';
+// v3: 첫 실행 이름 모달, 쉬운 화면(16px+·큰 버튼), 보관(숨김), 동시 수정 병합,
+//     사진 썸네일 분리 저장(320px 썸네일 + 크게 보기용 별도 문서), 고화질 토글.
+const CACHE_NAME = 'field-worklog-v3';
 const ASSETS = [
   './',
   './index.html',
