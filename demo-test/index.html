@@ -487,7 +487,7 @@ svg{flex:none;}
 .td-pick-badge{display:inline-flex;align-items:center;align-self:flex-start;min-height:28px;padding:0 10px;border-radius:999px;background:var(--accent-tint);font-size:14.5px;font-weight:800;color:var(--accent-strong);white-space:nowrap;font-variant-numeric:tabular-nums;}
 .td-pick-badge.is-none{background:var(--surface-2);color:var(--ink-2);}
 .td-pick-badge.is-pending{background:var(--amber-tint);color:var(--amber);}
-.td-pick-hint{min-height:19px;padding-left:2px;font-size:13px;line-height:1.45;font-weight:700;color:var(--muted);word-break:keep-all;}
+.td-pick-hint{min-height:19px;padding-left:2px;font-size:12.5px;line-height:1.45;font-weight:700;letter-spacing:-0.01em;color:var(--muted);word-break:keep-all;}
 .td-pick-hint.is-pending{color:var(--accent-strong);}
 .td-pick-hint.is-none{color:var(--muted);}
 .td-pick{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:2px 6px 4px;transition:opacity .15s;}
@@ -2110,7 +2110,7 @@ function tpBadgeText(tp){
   return '선택: ' + todoDayLabel(tp.start) + ' (당일)';
 }
 function tpHintText(tp){
-  if (tp.unlimited) return '날짜 없이 계속 남겨 두는 할 일입니다 — 전체 보기에서 항상 보입니다.';
+  if (tp.unlimited) return '날짜 없이 두는 할 일 — 전체 보기에서 항상 보입니다';
   if (tp.pending) return '끝나는 날도 누르세요 (당일이면 같은 날 한 번 더)';
   return '날짜를 누르면 새로 고릅니다';
 }
