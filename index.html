@@ -806,7 +806,7 @@ svg{flex:none;}
           </header>
 
           <section class="sec sec-card" id="secDongItems" aria-labelledby="hDongItems" hidden>
-            <h2 class="card-label" id="hDongItems">항목 <span class="sec-sub" id="dongItemsSummary"></span></h2>
+            <h2 class="card-label" id="hDongItems">항목 <span class="sec-sub" id="dongItemsSummary"></span><button type="button" class="dong-admin-btn" id="dongItemManageBtn" style="float:right">⚙ 항목 추가·삭제</button></h2>
             <div class="dong-items" id="dongItemsGrid"></div>
             <div class="dong-item-panel" id="dongItemPanel" hidden>
               <div class="dong-item-panel-head">
@@ -2781,21 +2781,9 @@ function saveDongItemValue(){
   renderDongItems(w); renderList();
   scheduleSave();
 }
-async function renameDongItem(itemId){
-  if (S.userName !== '권민철') { showToast('항목 이름은 권민철님만 바꿀 수 있어요', 3000); return; }
-  if (!S.dongItems) S.dongItems = clone(DEFAULT_DONG_ITEMS);
-  const it = S.dongItems.find((x) => x.id === itemId); if (!it) return;
-  const v = await confirmModal({
-    title: '항목 이름 바꾸기',
-    message: '전 동·라인에 똑같이 바뀝니다.',
-    input: { value: it.name, placeholder: '항목 이름' },
-    okLabel: '바꾸기'
-  });
-  if (typeof v !== 'string' || !v.trim()) return;
-  it.name = v.trim().slice(0, 20);
-  persistDongItems();
-  const w = activeWork(); if (w && isDongDoc(w)) renderDongItems(w);
-  showToast('항목 이름을 ‘' + it.name + '’(으)로 바꿨습니다 — 전 동에 반영돼요', 3200);
+function renameDongItem(itemId){
+  if (S.userName !== '권민철') { showToast('항목 관리는 권민철님만 할 수 있어요', 3000); return; }
+  openDongItemModal();
 }
 function requestDongItemAdmin(){
   if (isAdminUnlocked()) { openDongItemModal(); return; }
@@ -4403,6 +4391,8 @@ function wireEvents(){
   $('#folderGrid').addEventListener('click', (e) => {
     const card = e.target.closest('[data-folder]'); if (card) openFolder(card.dataset.folder);
   });
+  const dimb = $('#dongItemManageBtn');
+  if (dimb) dimb.addEventListener('click', () => renameDongItem(null));
   $('#brandHomeBtn').addEventListener('click', () => {
     if (S.view === 'detail') { S.view = 'list'; syncView(); }
     S.dongItemSel = null;
