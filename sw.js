@@ -40,7 +40,9 @@
 //      Cloudflare Worker POST /ai-feedback 으로 { board, title, location, workDate, note }를 보내
 //      AI 의견을 연한 초록 카드(줄바꿈 보존)에 보여 주고 '복사'·'내용에 추가'/'메모에 넣기'·'닫기' 제공.
 //      429는 '오늘 무료 한도를 다 썼어요. 내일 다시 이용해 주세요.' 안내. firestore.rules 변경 없음.
-const CACHE_NAME = 'field-worklog-v30';
+// v31: 메인 뒤로가기 종료 수정(wlIdx 정확 계산·종료 확인 전 pushState 제거·window.close+history.back) +
+//      confirmModal cancelLabel/message 옵션 정정 + 동별 현황 글 전환 시 선택 항목 초기화.
+const CACHE_NAME = 'field-worklog-v31';
 const ASSETS = [
   './',
   './index.html',
