@@ -577,6 +577,13 @@ svg{flex:none;}
 .dong-item-empty{font-size:14px;font-weight:600;}
 .dong-admin-row{display:flex;justify-content:flex-end;padding:0 14px 4px;}
 .dong-admin-btn{height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14.5px;font-weight:800;color:var(--ink-2);}
+.dong-item.selected{outline:3px solid var(--accent);outline-offset:1px;}
+.dong-item-panel{margin-top:12px;padding:12px;border:1.5px solid var(--accent-line);border-radius:12px;background:#fff;}
+.dong-item-panel-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.dong-item-panel-name{font-size:18px;font-weight:800;color:var(--accent-strong);}
+.dong-item-panel-close{margin-left:auto;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:14.5px;font-weight:800;}
+.dong-item-value{width:100%;min-height:64px;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:16px;line-height:1.5;resize:vertical;}
+.dong-item-attach{margin-top:8px;font-size:14px;font-weight:700;color:var(--muted);}
 
 /* ── v15: 🤖 AI 의견 받기 ────────────────── */
 .ai-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;}
@@ -801,7 +808,15 @@ svg{flex:none;}
           <section class="sec sec-card" id="secDongItems" aria-labelledby="hDongItems" hidden>
             <h2 class="card-label" id="hDongItems">항목 <span class="sec-sub" id="dongItemsSummary"></span></h2>
             <div class="dong-items" id="dongItemsGrid"></div>
-            <p class="quiet-line">항목을 눌러 내용을 넣으세요. 채운 항목은 색이 생기고, 빈 항목은 회색으로 남아요.</p>
+            <div class="dong-item-panel" id="dongItemPanel" hidden>
+              <div class="dong-item-panel-head">
+                <span class="dong-item-panel-name" id="dongItemPanelName"></span>
+                <button type="button" class="dong-item-panel-close" id="dongItemPanelClose">닫기</button>
+              </div>
+              <textarea id="dongItemValue" class="dong-item-value" maxlength="1000" placeholder="이 항목 내용을 적어 주세요" aria-label="항목 내용"></textarea>
+              <p class="dong-item-attach">사진·파일은 아래에서 올리면 이 항목 안에 들어갑니다.</p>
+            </div>
+            <p class="quiet-line">항목을 누르면 그 항목의 내용·사진·파일이 열립니다. 채운 항목은 색이 생기고, 빈 항목은 회색으로 남아요. 권민철님은 항목을 길게 눌러 항목 이름을 바꿀 수 있어요.</p>
           </section>
 
           <section class="sec sec-card" id="secNote" aria-labelledby="hNote">
@@ -1822,7 +1837,7 @@ const S = {
   userName: '',
   works: [], photos: {}, pdfs: {}, pdfSubcol: null, activeId: null, view: 'list',
   folders: clone(DEFAULT_FOLDERS), foldersDoc: null, foldersUpdatedAt: 0, foldersLoaded: false, foldersSaving: false,
-  folderId: null, dongSel: null, dongItems: null, dongItemsDoc: null, dongItemsUpdatedAt: 0, dongItemsSaving: false, adminPending: null,
+  folderId: null, dongSel: null, dongItemSel: null, dongLongPress: false, dongItems: null, dongItemsDoc: null, dongItemsUpdatedAt: 0, dongItemsSaving: false, adminPending: null,
   todoMonth: null, todoSelDate: '', todoFilter: 'all', todoEditingId: null, todoBusy: {}, todoPick: null,
   q: '', showArchived: false,
   renderedFor: null, pendingRemote: false,
@@ -2517,7 +2532,12 @@ function dongItemValue(w, itemId){
   const st = (w && w.steps || []).find((x) => x && x.id === 'item_' + itemId && !x._deleted);
   return st ? String(st.caution || '') : '';
 }
-function dongFilledCount(w){ return dongItems().filter((it) => dongItemValue(w, it.id).trim()).length; }
+function dongItemPhotos(w, itemId){ return (S.photos[w.id] || []).filter((p) => p && p.tag === 'item:' + itemId); }
+function dongItemPdfs(w, itemId){ return currentPdfs(w).filter((p) => p && p.itemId === itemId); }
+function dongItemFilled(w, itemId){
+  return !!dongItemValue(w, itemId).trim() || dongItemPhotos(w, itemId).length > 0 || dongItemPdfs(w, itemId).length > 0;
+}
+function dongFilledCount(w){ return dongItems().filter((it) => dongItemFilled(w, it.id)).length; }
 function applyDongItemsFromDoc(docData){
   if (!docData || typeof docData.note !== 'string') return;
   try {
@@ -2710,31 +2730,70 @@ function renderDongItems(w){
   $('#dongItemsSummary').textContent = dongFilledCount(w) + '/' + items.length + ' 채움';
   $('#dongItemsGrid').innerHTML = items.map((it) => {
     const v = dongItemValue(w, it.id).trim();
-    return '<button type="button" class="dong-item' + (v ? ' filled' : '') + '" data-dong-item="' + esc(it.id) + '">' +
+    const pc = dongItemPhotos(w, it.id).length, pn = dongItemPdfs(w, it.id).length;
+    const filled = !!v || pc > 0 || pn > 0;
+    const attach = [pc ? '사진 ' + pc + '장' : '', pn ? 'PDF ' + pn + '개' : ''].filter(Boolean).join(' · ');
+    return '<button type="button" class="dong-item' + (filled ? ' filled' : '') + (S.dongItemSel === it.id ? ' selected' : '') + '" data-dong-item="' + esc(it.id) + '">' +
       '<span class="dong-item-name">' + esc(it.name) + '</span>' +
-      (v ? '<span class="dong-item-val">' + esc(v) + '</span>' : '<span class="dong-item-empty">비어 있음 · 눌러서 넣기</span>') +
+      (v ? '<span class="dong-item-val">' + esc(v) + '</span>' : (attach ? '' : '<span class="dong-item-empty">비어 있음 · 눌러서 열기</span>')) +
+      (attach ? '<span class="dong-item-val">' + attach + '</span>' : '') +
       '</button>';
   }).join('');
+  const sel = items.find((x) => x.id === S.dongItemSel);
+  const panel = $('#dongItemPanel');
+  if (sel) {
+    panel.hidden = false;
+    $('#dongItemPanelName').textContent = sel.name;
+    const ta = $('#dongItemValue');
+    if (document.activeElement !== ta) ta.value = dongItemValue(w, sel.id);
+    ta.placeholder = sel.name + ' 내용을 적어 주세요';
+  } else panel.hidden = true;
+  const showAttach = !!sel;
+  $('#secPhotos').hidden = !showAttach;
+  $('#secPdfs').hidden = !showAttach;
+  if (showAttach) {
+    $('#hPhotos').firstChild.textContent = sel.name + ' 사진 ';
+    $('#hPdfs').firstChild.textContent = sel.name + ' 파일 첨부 ';
+  }
 }
-async function editDongItem(itemId){
-  const w = activeWork(); if (!w || !isDongDoc(w)) return;
-  const it = dongItems().find((x) => x.id === itemId); if (!it) return;
-  const cur = dongItemValue(w, itemId);
-  const v = await confirmModal({
-    title: w.title + ' · ' + it.name,
-    message: '내용을 적어 주세요. 비우고 저장하면 회색으로 돌아갑니다.',
-    input: { value: cur, placeholder: it.name + ' 내용' },
-    okLabel: '저장'
-  });
-  if (typeof v !== 'string') return;
+function selectDongItem(itemId){
+  S.dongItemSel = (S.dongItemSel === itemId) ? null : itemId;
+  const w = activeWork(); if (!w) return;
+  renderDongItems(w); renderPhotos(); renderPdfs();
+  if (S.dongItemSel) {
+    const panel = $('#dongItemPanel');
+    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+function saveDongItemValue(){
+  const w = activeWork(); if (!w || !isDongDoc(w) || !S.dongItemSel) return;
+  const it = dongItems().find((x) => x.id === S.dongItemSel); if (!it) return;
+  const v = ($('#dongItemValue').value || '').trim();
+  if (v === dongItemValue(w, it.id).trim()) return;
   const now = Date.now();
   if (!Array.isArray(w.steps)) w.steps = [];
-  const found = w.steps.find((x) => x && x.id === 'item_' + itemId);
-  if (found) { found.text = it.name; found.caution = v.trim(); found.done = !!v.trim(); found.updatedAt = now; delete found._deleted; }
-  else w.steps.push({ id: 'item_' + itemId, text: it.name, caution: v.trim(), done: !!v.trim(), updatedAt: now });
+  const found = w.steps.find((x) => x && x.id === 'item_' + it.id);
+  if (found) { found.text = it.name; found.caution = v; found.done = !!v; found.updatedAt = now; delete found._deleted; }
+  else w.steps.push({ id: 'item_' + it.id, text: it.name, caution: v, done: !!v, updatedAt: now });
   touch(w); markDirty('steps');
   renderDongItems(w); renderList();
   scheduleSave();
+}
+async function renameDongItem(itemId){
+  if (S.userName !== '권민철') { showToast('항목 이름은 권민철님만 바꿀 수 있어요', 3000); return; }
+  if (!S.dongItems) S.dongItems = clone(DEFAULT_DONG_ITEMS);
+  const it = S.dongItems.find((x) => x.id === itemId); if (!it) return;
+  const v = await confirmModal({
+    title: '항목 이름 바꾸기',
+    message: '전 동·라인에 똑같이 바뀝니다.',
+    input: { value: it.name, placeholder: '항목 이름' },
+    okLabel: '바꾸기'
+  });
+  if (typeof v !== 'string' || !v.trim()) return;
+  it.name = v.trim().slice(0, 20);
+  persistDongItems();
+  const w = activeWork(); if (w && isDongDoc(w)) renderDongItems(w);
+  showToast('항목 이름을 ‘' + it.name + '’(으)로 바꿨습니다 — 전 동에 반영돼요', 3200);
 }
 function requestDongItemAdmin(){
   if (isAdminUnlocked()) { openDongItemModal(); return; }
@@ -3204,6 +3263,13 @@ function renderDetailState(){
   const isDong = fid === DONG_CAT;
   $('#secDongItems').hidden = !isDong;
   $('#secNote').hidden = isDong;
+  if (!isDong) {
+    S.dongItemSel = null;
+    $('#secPhotos').hidden = false;
+    $('#secPdfs').hidden = false;
+    $('#hPhotos').firstChild.textContent = '사진 ';
+    $('#hPdfs').firstChild.textContent = '파일 첨부 ';
+  }
   if (isDong) renderDongItems(w);
   renderFolderSelect(fid);
   $('#dTitle').value = w.title || '';
@@ -3248,7 +3314,7 @@ function autosizeAll(root){
 
 function renderPhotos(){
   const w = activeWork(); if (!w) return;
-  const photos = S.photos[w.id] || [];
+  const photos = isDongDoc(w) ? dongItemPhotos(w, S.dongItemSel) : (S.photos[w.id] || []);
   const grid = $('#photoGrid');
   if (!photos.length) {
     grid.innerHTML = '<button type="button" class="photo-empty" data-act="addPhoto">' + CAM_SVG +
@@ -3333,7 +3399,7 @@ function onPdfs(workId, rawList){
 }
 function renderPdfs(){
   const w = activeWork(); if (!w) return;
-  const list = currentPdfs(w);
+  const list = isDongDoc(w) ? dongItemPdfs(w, S.dongItemSel) : currentPdfs(w);
   const el = $('#pdfList');
   const addBox = '<button type="button" class="pdf-empty" data-act="addPdf">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 13h7M8.5 16.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
@@ -3374,7 +3440,8 @@ async function handlePdfFiles(fileList){
       const now = Date.now();
       const pdf = {
         id: uid('pdf'), name: res.name || f.name || '도면.pdf', size: Number(res.size) || f.size || 0,
-        url: res.url, key: res.key, createdBy: S.userName, createdAt: now, updatedAt: now, deleted: false
+        url: res.url, key: res.key, createdBy: S.userName, createdAt: now, updatedAt: now, deleted: false,
+        itemId: (isDongDoc(w) && S.dongItemSel) ? S.dongItemSel : ''
       };
       const out = await S.store.addPdf(w.id, pdf);
       if (!out || out.fallback) {
@@ -3390,7 +3457,7 @@ async function handlePdfFiles(fileList){
   if (fail && !ok) setPdfStatus(lastErr || 'PDF를 올리지 못했습니다 — 연결을 확인하세요');
   else if (fail) setPdfStatus('PDF ' + ok + '개 올림 · ' + fail + '개는 올리지 못했습니다' + (lastErr ? ' (' + lastErr + ')' : ''));
   else setPdfStatus('PDF ' + ok + '개를 올렸습니다');
-  if (ok) showToast('PDF ' + ok + '개를 올렸습니다');
+  if (ok) { showToast('PDF ' + ok + '개를 올렸습니다'); if (isDongDoc(w)) renderDongItems(w); }
 }
 async function onPdfsClick(e){
   const add = e.target.closest('[data-act="addPdf"]');
@@ -3735,7 +3802,7 @@ async function handlePhotoFiles(fileList, tag){
       const now = Date.now();
       const photo = {
         id: uid('p'), workId: w.id, thumb: thumb.dataUrl, data: full.dataUrl,
-        tag: tag || newTagOf(kind), caption: '',
+        tag: tag || ((isDongDoc(w) && S.dongItemSel) ? ('item:' + S.dongItemSel).slice(0, 20) : newTagOf(kind)), caption: '',
         createdAt: now, createdBy: S.userName, updatedAt: now, updatedBy: S.userName,
         w: full.w, h: full.h, bytes: full.bytes, hq: qs.hq
       };
@@ -3748,6 +3815,7 @@ async function handlePhotoFiles(fileList, tag){
     }
   }
   updateDetailCounters();
+  if (isDongDoc(w)) renderDongItems(w);
   if (!ok && heicFail) {
     setCompressStatus(HEIC_MSG);
     showToast(HEIC_MSG, 5200);
@@ -3781,7 +3849,8 @@ async function onPhotosClick(e){
   const open = e.target.closest('[data-act="openPhoto"]');
   if (open) {
     const fig = open.closest('.photo');
-    const photos = S.photos[S.activeId] || [];
+    const w0 = activeWork();
+    const photos = (w0 && isDongDoc(w0)) ? dongItemPhotos(w0, S.dongItemSel) : (S.photos[S.activeId] || []);
     const i = photos.findIndex((p) => p.id === fig.dataset.id);
     if (i >= 0) openLightbox(i);
     return;
@@ -3801,8 +3870,12 @@ function onPhotosChange(e){
   if (cap) { updatePhotoField(cap.closest('.photo').dataset.id, 'caption', cap.value.trim()); }
 }
 
+function currentPhotos(){
+  const w = activeWork(); if (!w) return [];
+  return isDongDoc(w) ? dongItemPhotos(w, S.dongItemSel) : (S.photos[w.id] || []);
+}
 function openLightbox(i){
-  const photos = S.photos[S.activeId] || [];
+  const photos = currentPhotos();
   if (!photos[i]) return;
   S.lbIndex = i;
   $('#lightbox').hidden = false;
@@ -3817,7 +3890,7 @@ function closeLightbox(){
   S.lbIndex = -1; S.lbToken++;
 }
 function stepLightbox(d){
-  const photos = S.photos[S.activeId] || [];
+  const photos = currentPhotos();
   const n = S.lbIndex + d;
   if (n < 0 || n >= photos.length) return;
   S.lbIndex = n; updateLightbox();
@@ -3839,7 +3912,7 @@ function setLbOpen(url){
   a.hidden = false;
 }
 function updateLightbox(){
-  const photos = S.photos[S.activeId] || [];
+  const photos = currentPhotos();
   const p = photos[S.lbIndex]; if (!p) { closeLightbox(); return; }
   const token = ++S.lbToken;
   $('#lbImg').src = p.thumb || p.data || '';
@@ -4378,8 +4451,22 @@ function wireEvents(){
   });
   $('#newWorkBtn').addEventListener('click', () => { if (S.folderId === DONG_CAT) addDongFlow(); else createWork(); });
   $('#dongItemsGrid').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-dong-item]'); if (b) editDongItem(b.dataset.dongItem);
+    if (S.dongLongPress) { S.dongLongPress = false; return; }
+    const b = e.target.closest('[data-dong-item]'); if (b) selectDongItem(b.dataset.dongItem);
   });
+  let dongPressTimer = null;
+  $('#dongItemsGrid').addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('[data-dong-item]'); if (!b) return;
+    clearTimeout(dongPressTimer);
+    dongPressTimer = setTimeout(() => { S.dongLongPress = true; renameDongItem(b.dataset.dongItem); }, 600);
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => {
+    $('#dongItemsGrid').addEventListener(ev, () => clearTimeout(dongPressTimer));
+  });
+  $('#dongItemsGrid').addEventListener('contextmenu', (e) => { if (e.target.closest('[data-dong-item]')) e.preventDefault(); });
+  $('#dongItemPanelClose').addEventListener('click', () => selectDongItem(S.dongItemSel));
+  $('#dongItemValue').addEventListener('change', saveDongItemValue);
+  $('#dongItemValue').addEventListener('blur', saveDongItemValue);
   $('#dongItemModalClose').addEventListener('click', closeDongItemModal);
   $('#dongItemModalBack').addEventListener('mousedown', (e) => { if (e.target === $('#dongItemModalBack')) closeDongItemModal(); });
   $('#newDongItemBtn').addEventListener('click', () => { $('#dongItemForm').hidden = false; $('#newDongItemBtn').hidden = true; $('#ndiName').focus(); });
