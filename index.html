@@ -4634,6 +4634,12 @@ function wireEvents(){
   });
   window.addEventListener('popstate', onPopState);
   histLevel();
+  // 갤럭시 제스처 뒤로가기는 사용자 터치 없이 쌓은 기록을 건너뛰므로,
+  // 첫 터치 때 단계 기록을 다시 쌓아 둡니다.
+  let histArmed = false;
+  const armHist = () => { if (histArmed) return; histArmed = true; histLevel(); histLevel(); };
+  document.addEventListener('pointerdown', armHist, { passive: true });
+  document.addEventListener('touchstart', armHist, { passive: true });
   window.addEventListener('beforeunload', () => {
     if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; }
     flushActiveSave();
