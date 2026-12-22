@@ -10,6 +10,9 @@
 //
 // 2026-12-22: 권민철님 Firebase 프로젝트 wnote-eadad 웹 앱 설정 반영.
 //   같은 프로젝트에 다른 앱이 쓸 수 있으므로 컬렉션 이름을 field_worklog_works 로 분리했습니다.
+// 2026-12-22 v4: Cloudflare R2 버킷(field-worklog-files) + Worker 업로드 주소 추가.
+//   Worker는 multipart/form-data 의 'file' 필드로 POST /upload 를 받고,
+//   { ok, key, url, size, type, name } 을 돌려줍니다. (PDF 도면 · 고화질 원본 사진 저장)
 
 window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyCi5TVKra2hEGaZ54MGtlvvVvQ_B9wx-cI",
@@ -24,5 +27,8 @@ window.FIREBASE_CONFIG = {
   accessPin: "",
 
   // Firestore 컬렉션 이름 (이 앱 전용: field_worklog_works)
-  collection: "field_worklog_works"
+  collection: "field_worklog_works",
+
+  // Cloudflare R2 업로드 Worker 주소 (PDF 도면 + 고화질 원본 사진)
+  r2UploadUrl: "https://field-worklog-upload.handup777.workers.dev"
 };

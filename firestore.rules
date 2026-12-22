@@ -2,17 +2,25 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ── 현장 작업노트 v3 전용 규칙 (wnote-eadad 프로젝트) ────────────────
+    // ── 현장 작업노트 v4 전용 규칙 (wnote-eadad 프로젝트) ────────────────
     // · 이 앱은 field_worklog_works 컬렉션만 사용합니다. (다른 컬렉션은 그대로)
     // · 링크를 아는 팀원은 누구나 읽고 쓸 수 있습니다. (접근 코드는 화면만 가림)
     // · 진짜 삭제(delete)는 막았습니다 → Firebase 콘솔에서만 가능.
-    //   앱의 ‘보관(숨김)’과 ‘사진 빼기’는 archived / deleted 표시만 남깁니다.
-    // · 사진은 썸네일(photos/{photoId}, 25만 자 이하)과
-    //   큰 사진(photos/{photoId}/full/main, 70만 자 이하)으로 나뉘어 저장됩니다.
+    //   앱의 ‘보관(숨김)’ · ‘사진 빼기’ · ‘도면 빼기’는 archived / deleted 표시만 남깁니다.
+    // · v4 PDF 도면: 원본 파일은 Cloudflare R2(field-worklog-files)에 저장하고,
+    //   Firestore에는 field_worklog_works/{workId}/pdfs/{pdfId} 메타데이터만 둡니다.
+    //   (콘솔 규칙이 아직 이전 버전이면 앱이 작업 문서의 pdfs 배열로 자동 대체합니다.)
+    // · v4 고화질 사진: 크게 보기용 원본을 R2에 저장하고 photos/{photoId} 문서에
+    //   fullUrl · fullKey · r2 를 남깁니다. 썸네일 thumb 은 지금처럼 함께 저장합니다.
+    // · R2를 못 쓸 때만 쓰는 예전 대체 경로(photos/{photoId}/full/main)도 그대로 둡니다.
 
     // 문자열: 최대 maxLen 자
     function isStr(v, maxLen) {
       return v is string && v.size() <= maxLen;
+    }
+    // 숫자: 0 이상 max 이하
+    function isNumLe(v, max) {
+      return v is number && v >= 0 && v <= max;
     }
     // 선택 필드: 없거나, 있으면 문자열 ≤ maxLen
     function isOptStr(d, key, maxLen) {
@@ -54,7 +62,9 @@ service cloud.firestore {
         && isOptNum(d, 'photoCount')
         && isOptBool(d, 'archived')
         && isOptNum(d, 'archivedAt')
-        && isOptStr(d, 'archivedBy', 40);
+        && isOptStr(d, 'archivedBy', 40)
+        && isOptList(d, 'pdfs', 50)     // v4 폴백: 작업 문서 안 PDF 도면 목록
+        && isOptNum(d, 'pdfCount');      // v4 폴백: 보이는 도면 개수
     }
 
     function validPhoto(d) {
@@ -71,6 +81,25 @@ service cloud.firestore {
         && isOptBool(d, 'hq')
         && isOptBool(d, 'deleted')
         && isOptNum(d, 'deletedAt')
+        && isOptStr(d, 'deletedBy', 40)
+        // v4: R2 고화질 원본 사진 연결 필드
+        && isOptStr(d, 'fullUrl', 400)
+        && isOptStr(d, 'fullKey', 160)
+        && isOptBool(d, 'r2');
+    }
+
+    function validPdf(d) {
+      return d.keys().size() < 20
+        && isStr(d.name, 200)
+        && isNumLe(d.size, 26214400)     // 최대 25MB
+        && isStr(d.url, 400)
+        && isStr(d.key, 160)
+        && isOptStr(d, 'createdBy', 40)
+        && isOptStr(d, 'updatedBy', 40)
+        && isOptNum(d, 'createdAt')
+        && isOptNum(d, 'updatedAt')
+        && isOptBool(d, 'deleted')
+        && isOptNum(d, 'deletedAt')
         && isOptStr(d, 'deletedBy', 40);
     }
 
@@ -84,7 +113,7 @@ service cloud.firestore {
         allow create, update: if validPhoto(request.resource.data);
         allow delete: if false;
 
-        // 큰 사진(크게 보기용 · 고화질) — 사진 라이트박스를 열 때만 읽습니다.
+        // 큰 사진(크게 보기용 · 고화질) — R2를 못 쓸 때만 Firestore에 저장하는 대체 경로
         // v3.1: 고화질(최대 1800px, q 0.80)을 위해 상한을 70만 자로 올림 (Firestore 1MiB 미만 안전선)
         match /full/{fullId} {
           allow read: if true;
@@ -95,6 +124,13 @@ service cloud.firestore {
             && request.resource.data.data.split(',')[0] == 'data:image/jpeg;base64';
           allow delete: if false;
         }
+      }
+
+      // v4: PDF 도면 메타데이터 (원본 파일은 Cloudflare R2에 저장)
+      match /pdfs/{pdfId} {
+        allow read: if true;
+        allow create, update: if validPdf(request.resource.data);
+        allow delete: if false;
       }
     }
   }

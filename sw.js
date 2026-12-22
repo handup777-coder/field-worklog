@@ -5,7 +5,9 @@
 // v2: Firebase(wnote-eadad) 실시간 연결 설정 반영 · 컬렉션 field_worklog_works.
 // v3: 첫 실행 이름 모달, 쉬운 화면(16px+·큰 버튼), 보관(숨김), 동시 수정 병합,
 //     사진 썸네일 분리 저장(320px 썸네일 + 크게 보기용 별도 문서), 고화질 토글.
-const CACHE_NAME = 'field-worklog-v3';
+// v4: PDF 도면 업로드(Cloudflare R2 + Firestore pdfs), R2 고화질 원본 사진(fullUrl),
+//     라이트박스 원본 크게 보기 링크.
+const CACHE_NAME = 'field-worklog-v4';
 const ASSETS = [
   './',
   './index.html',
