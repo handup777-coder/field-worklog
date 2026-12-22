@@ -2782,8 +2782,7 @@ function saveDongItemValue(){
   scheduleSave();
 }
 function renameDongItem(itemId){
-  if (S.userName !== '권민철') { showToast('항목 관리는 권민철님만 할 수 있어요', 3000); return; }
-  openDongItemModal();
+  requestDongItemAdmin();
 }
 function requestDongItemAdmin(){
   if (isAdminUnlocked()) { openDongItemModal(); return; }
