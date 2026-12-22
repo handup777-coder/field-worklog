@@ -166,14 +166,7 @@ svg{flex:none;}
 .btn-share svg{width:17px;height:17px;color:var(--accent-strong);}
 
 .detail-body{display:flex;flex-direction:column;padding:0 14px calc(120px + env(safe-area-inset-bottom));}
-.d-col-main,.d-col-side{display:contents;}
-.detail-head{order:1;padding:14px 0 14px;border-bottom:1px solid var(--line);}
-#secSteps{order:2;}
-#secTools{order:3;}
-#secPdfs{order:4;}
-#secPhotos{order:5;}
-#secNote{order:6;border-bottom:0;padding-bottom:0;}
-.danger-zone{order:7;}
+.detail-head{padding:14px 0 4px;}
 
 .archived-banner{margin-bottom:12px;padding:12px 14px;border-radius:10px;background:var(--amber-tint);border:1px solid var(--amber-line);color:var(--amber);font-size:14.5px;font-weight:700;line-height:1.5;word-break:keep-all;}
 .cat-row{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;}
@@ -182,12 +175,12 @@ svg{flex:none;}
 .cat-select{appearance:none;-webkit-appearance:none;height:48px;padding:0 30px 0 12px;border:1px solid var(--accent-line);border-radius:8px;background:var(--accent-tint);color:var(--accent-strong);font-size:16px;font-weight:800;}
 .cat-select-wrap svg{position:absolute;right:8px;width:16px;height:16px;color:var(--accent);pointer-events:none;}
 .created{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;}
-.title-input{display:block;width:100%;margin-top:10px;padding:4px 0 6px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;font-size:22px;font-weight:800;line-height:1.3;letter-spacing:-0.03em;color:var(--ink);text-overflow:ellipsis;}
-.title-input:focus{border-bottom-color:var(--accent);}
-.title-input::placeholder{color:var(--muted-2);font-weight:700;font-size:20px;}
-.loc-row{display:flex;align-items:center;gap:6px;margin-top:4px;}
-.loc-row svg{width:20px;height:20px;color:var(--muted);}
-.loc-row input{flex:1;min-width:0;height:44px;border:0;background:transparent;font-size:16px;color:var(--ink-2);outline:none;text-overflow:ellipsis;}
+.title-input{display:block;width:100%;min-height:62px;margin-top:12px;padding:15px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-0.02em;color:var(--ink);text-overflow:ellipsis;}
+.title-input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(29,74,57,.10);}
+.title-input::placeholder{color:var(--muted-2);font-weight:600;font-size:19px;}
+.loc-row{display:flex;align-items:center;gap:6px;margin-top:2px;padding:0 4px;}
+.loc-row svg{width:18px;height:18px;color:var(--muted-2);}
+.loc-row input{flex:1;min-width:0;height:42px;border:0;background:transparent;font-size:15px;color:var(--ink-2);outline:none;text-overflow:ellipsis;}
 .loc-row input::placeholder{color:var(--muted-2);}
 .meta-row{display:grid;grid-template-columns:1fr 1.1fr;gap:8px;margin-top:8px;}
 .meta-field{display:flex;flex-direction:column;gap:3px;min-width:0;}
@@ -195,9 +188,12 @@ svg{flex:none;}
 .meta-label{font-size:13px;font-weight:700;color:var(--muted);padding-left:2px;}
 .meta-input,.meta-select{width:100%;height:48px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:16px;font-weight:600;color:var(--ink);min-width:0;}
 .meta-input::placeholder{color:var(--muted-2);font-weight:400;}
-.rev-line{margin-top:8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.rev-line{margin:0 4px;font-size:12.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;}
 
 .sec{padding:16px 0 18px;border-bottom:1px solid var(--line-soft);}
+.sec-card{padding:14px 0 6px;border-bottom:0;}
+.card-label{display:flex;align-items:baseline;gap:8px;margin:0 0 8px 4px;font-size:15px;font-weight:800;letter-spacing:-0.01em;color:var(--accent-strong);}
+.card-label .sec-sub{font-size:13.5px;font-weight:700;color:var(--muted);}
 .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;margin-bottom:2px;}
 .sec-head h2{font-size:18px;font-weight:800;letter-spacing:-0.015em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
 .sec-sub{font-size:14px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;}
@@ -258,46 +254,38 @@ svg{flex:none;}
 .if-actions .btn-line{height:48px;font-size:16px;}
 
 /* photos */
-.hq-toggle{display:flex;align-items:center;gap:10px;min-height:56px;margin:0 0 12px;padding:8px 12px;border:1.5px solid var(--accent-line);border-radius:10px;background:var(--surface);cursor:pointer;}
-.hq-toggle input{flex:none;width:26px;height:26px;accent-color:var(--accent);}
-.hq-text{display:flex;flex-direction:column;gap:1px;min-width:0;}
-.hq-text b{font-size:16.5px;font-weight:800;color:var(--accent-strong);}
-.hq-text small{font-size:13px;line-height:1.4;color:var(--muted);word-break:keep-all;}
-.hq-toggle:has(input:checked){background:var(--accent-tint);border-color:var(--accent);}
-.tag-picker{margin:2px 0 12px;}
-.tag-label{display:block;margin-bottom:6px;font-size:14px;color:var(--muted);}
-.seg{display:inline-flex;max-width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);}
-.seg-btn{height:48px;padding:0 12px;border:0;border-left:1px solid var(--line-soft);background:transparent;font-size:15.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;}
-.seg-btn:first-child{border-left:0;}
-.seg-btn.is-on{background:var(--accent);color:#fff;}
+.hq-toggle{display:flex;align-items:flex-start;gap:8px;margin:10px 4px 0;padding:0;border:0;background:transparent;cursor:pointer;}
+.hq-toggle input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:var(--accent);}
+.hq-text{display:flex;flex-direction:column;gap:0;min-width:0;}
+.hq-text b{font-size:14.5px;font-weight:800;color:var(--ink-2);}
+.hq-text small{font-size:12.5px;line-height:1.4;color:var(--muted);word-break:keep-all;}
+.hq-toggle:has(input:checked) b{color:var(--accent-strong);}
 .photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
-.photo{min-width:0;border:1px solid var(--line-soft);border-radius:10px;background:var(--surface);overflow:hidden;}
+.photo{min-width:0;border:1px solid var(--line-soft);border-radius:14px;background:#fff;overflow:hidden;}
 .photo-thumb{display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;background:#d9d6ce;overflow:hidden;}
 .photo-thumb img{width:100%;height:100%;object-fit:cover;}
-.photo-cap{display:flex;flex-direction:column;gap:4px;padding:6px 8px 8px;}
-.photo-row{display:flex;align-items:center;gap:2px;}
-.photo-tag{flex:1;min-width:0;height:44px;padding:0 4px;border:1px solid var(--line-soft);border-radius:8px;background:#fff;font-size:16px;font-weight:700;color:var(--accent);}
-.photo-row .icon-btn{width:44px;height:44px;margin-right:-4px;}
-.photo-caption{display:block;width:100%;min-height:28px;padding:4px 2px;border:0;border-bottom:1px solid var(--line-soft);background:transparent;font-size:16px;line-height:1.45;color:var(--ink);resize:none;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere;outline:none;}
+.photo-cap{display:flex;flex-direction:column;gap:4px;padding:8px;}
+.photo-row{display:flex;align-items:flex-start;gap:2px;}
+.photo-row .icon-btn{flex:none;width:40px;height:40px;margin-right:-6px;}
+.photo-caption{flex:1;min-width:0;display:block;width:100%;min-height:28px;padding:4px 2px;border:0;border-bottom:1px solid var(--line-soft);background:transparent;font-size:16px;line-height:1.45;color:var(--ink);resize:none;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere;outline:none;}
 .photo-caption:focus{border-bottom-color:var(--accent);}
 .photo-caption::placeholder{color:var(--muted-2);}
-.photo-meta{margin-top:4px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.photo-empty{grid-column:1 / -1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:132px;padding:16px;border:2px dashed var(--accent-line);border-radius:10px;background:transparent;color:var(--accent);}
-.photo-empty svg{width:30px;height:30px;margin-bottom:2px;}
-.photo-empty strong{font-size:16px;font-weight:800;}
+.photo-empty{grid-column:1 / -1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:172px;padding:20px;border:2px dashed var(--accent-line);border-radius:18px;background:var(--surface);color:var(--accent);}
+.photo-empty svg{width:34px;height:34px;margin-bottom:4px;}
+.photo-empty strong{font-size:17px;font-weight:800;color:var(--accent-strong);}
 .photo-empty span{font-size:14px;color:var(--muted);}
 .photo-add-row{display:flex;gap:8px;margin-top:10px;}
-.photo-add-row .btn-line{flex:1;}
-.btn-photo-big{height:54px;font-size:16.5px;font-weight:800;border-width:1.5px;border-color:var(--accent-line);color:var(--accent-strong);background:var(--surface);}
+.photo-add-row .btn-line{flex:1;border-radius:14px;}
+.btn-photo-big{height:54px;font-size:16.5px;font-weight:800;border-width:1.5px;border-color:var(--accent-line);color:var(--accent-strong);background:#fff;}
 .btn-photo-big svg{width:22px;height:22px;color:var(--accent-strong);}
 .quiet-line{min-height:18px;margin-top:8px;font-size:13.5px;color:var(--muted);word-break:keep-all;}
 .quiet-line:empty{display:none;}
 
 /* pdf 도면 */
 .pdf-list{display:flex;flex-direction:column;gap:8px;}
-.pdf-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:116px;padding:16px;border:2px dashed var(--accent-line);border-radius:10px;background:transparent;color:var(--accent);}
-.pdf-empty svg{width:30px;height:30px;margin-bottom:2px;}
-.pdf-empty strong{font-size:16px;font-weight:800;}
+.pdf-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:150px;padding:20px;border:2px dashed var(--accent-line);border-radius:18px;background:var(--surface);color:var(--accent);}
+.pdf-empty svg{width:34px;height:34px;margin-bottom:4px;}
+.pdf-empty strong{font-size:17px;font-weight:800;color:var(--accent-strong);}
 .pdf-empty span{font-size:14px;color:var(--muted);word-break:keep-all;}
 .pdf-row{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 12px;border:1px solid var(--line-soft);border-radius:10px;background:var(--surface);}
 .pdf-badge{flex:none;display:grid;place-items:center;width:42px;height:48px;border-radius:8px;background:var(--danger-tint);color:var(--danger);font-size:12px;font-weight:800;letter-spacing:.02em;}
@@ -309,11 +297,18 @@ svg{flex:none;}
 .pdf-del{flex:none;height:44px;padding:0 8px;border:0;border-radius:8px;background:transparent;font-size:14.5px;font-weight:700;color:var(--muted);white-space:nowrap;}
 .pdf-del:hover{background:var(--danger-tint);color:var(--danger);}
 .pdf-add-row{display:flex;margin-top:10px;}
-.pdf-add-row .btn-line{flex:1;height:54px;font-size:16.5px;font-weight:800;border-width:1.5px;border-color:var(--accent-line);color:var(--accent-strong);background:var(--surface);}
+.pdf-add-row .btn-line{flex:1;height:54px;font-size:16.5px;font-weight:800;border-width:1.5px;border-color:var(--accent-line);color:var(--accent-strong);background:#fff;border-radius:14px;}
 .pdf-add-row .btn-line svg{width:22px;height:22px;color:var(--accent-strong);}
 
-.note-input{display:block;width:100%;min-height:110px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:17px;line-height:1.6;color:var(--ink);resize:none;overflow:hidden;word-break:keep-all;}
+.note-input{display:block;width:100%;min-height:220px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:17.5px;line-height:1.65;color:var(--ink);resize:none;overflow:hidden;word-break:keep-all;}
+.note-input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(29,74,57,.10);}
 .note-input::placeholder{color:var(--muted-2);}
+.yt-embed{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+.yt-card{border:1px solid var(--line-soft);border-radius:14px;background:#fff;overflow:hidden;}
+.yt-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;}
+.yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;}
+.yt-open{display:flex;align-items:center;height:40px;padding:0 12px;font-size:13.5px;font-weight:700;color:var(--muted);text-decoration:none;}
+.yt-open:hover{color:var(--accent-strong);}
 
 /* 보관(숨김) 구역 */
 .danger-zone{margin-top:20px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);}
@@ -327,7 +322,7 @@ svg{flex:none;}
 .action-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(251,250,247,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(16,20,18,.08);}
 .bar-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:56px;border-radius:12px;font-size:18px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;}
 .bar-photo{border:2px solid var(--accent);background:var(--surface);color:var(--accent-strong);}
-.bar-step{border:0;background:var(--accent);color:#fff;}
+.bar-album{border:0;background:var(--accent);color:#fff;}
 .bar-btn svg{width:22px;height:22px;}
 
 /* ── modal ──────────────────────────────── */
@@ -451,14 +446,6 @@ svg{flex:none;}
 .folder-new-btn{width:100%;}
 @media (min-width:600px){.sheet-back{align-items:center;padding:20px;}.sheet{border-radius:16px;}}
 
-/* ── v6: 글 양식별 섹션 순서 · 하단 바 ───── */
-.detail-body[data-kind="work"] #secSteps{order:2;}
-.detail-body[data-kind="work"] #secPhotos{order:3;}
-.detail-body[data-kind="work"] #secTools{order:4;}
-.detail-body[data-kind="work"] #secNote{order:5;}
-.detail-body[data-kind="doc"] #secPhotos{order:2;}
-.detail-body[data-kind="doc"] #secPdfs{order:3;}
-.detail-body[data-kind="doc"] #secNote{order:4;}
 .bar-pdf{border:0;background:var(--amber);color:#fff;}
 
 /* ── 모바일: 목록 ↔ 상세 화면 전환 ───────── */
@@ -492,15 +479,11 @@ svg{flex:none;}
   .action-bar .bar-btn{max-width:320px;}
 }
 @media (min-width:1120px){
-  .detail-body{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);column-gap:32px;max-width:none;padding:0 32px 8px;align-items:start;}
-  .d-col-main{display:block;grid-column:1;min-width:0;}
-  .d-col-side{display:block;grid-column:2;min-width:0;border-left:1px solid var(--line-soft);padding-left:32px;}
+  .detail-body{max-width:880px;padding:0 32px 28px;}
   .detail-top{height:52px;padding:0 32px;}
-  .detail-head{padding-top:12px;padding-bottom:10px;}
-  .title-input{font-size:23px;}
-  .sec-head{min-height:40px;}
-  .sec-head h2{font-size:17px;}
-  #secNote{border-bottom:0;}
+  .detail-head{padding-top:14px;}
+  .title-input{font-size:22px;}
+  .note-input{min-height:260px;}
 }
 </style>
 </head>
@@ -538,29 +521,29 @@ svg{flex:none;}
       <div class="list-head">
         <div class="search-wrap">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="searchInput" type="search" placeholder="전체 검색 — 제목 · 공정 · 공구 · 메모" autocomplete="off" enterkeyhint="search" aria-label="전체 검색">
+          <input id="searchInput" type="search" placeholder="전체 검색 — 제목 · 내용" autocomplete="off" enterkeyhint="search" aria-label="전체 검색">
         </div>
       </div>
 
       <div class="home-view" id="homeView">
         <div class="home-top">
           <div>
-            <h2 class="home-title">폴더</h2>
+            <h2 class="home-title">게시판</h2>
             <p class="home-sub" id="homeSub"></p>
           </div>
           <div class="home-manage">
-            <button type="button" class="btn-line btn-folder-manage" id="folderManageBtn">📁 폴더 관리</button>
+            <button type="button" class="btn-line btn-folder-manage" id="folderManageBtn">📋 게시판 관리</button>
             <span class="admin-hint">🔒 관리자 전용</span>
           </div>
         </div>
         <div class="folder-grid" id="folderGrid"></div>
-        <button type="button" class="btn-add-folder" id="addFolderQuickBtn">＋ 새 폴더 만들기</button>
+        <button type="button" class="btn-add-folder" id="addFolderQuickBtn">＋ 새 게시판 만들기</button>
       </div>
 
       <div class="folder-view" id="folderView" hidden>
         <div class="folder-top">
           <button type="button" class="folder-back" id="folderBackBtn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>전체 폴더
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>전체 게시판
           </button>
           <span class="folder-top-title"><span class="folder-top-ic" id="folderTopIcon" aria-hidden="true"></span><span class="folder-top-name" id="folderTopName"></span></span>
         </div>
@@ -571,7 +554,7 @@ svg{flex:none;}
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>자동 저장됨
             </span>
           </div>
-          <button type="button" class="btn-primary btn-new" id="newWorkBtn">＋ 새 작업 올리기</button>
+          <button type="button" class="btn-primary btn-new" id="newWorkBtn">＋ 새 글 올리기</button>
         </div>
         <div class="work-list" id="workList"></div>
       </div>
@@ -597,14 +580,14 @@ svg{flex:none;}
       <div class="detail-empty" id="detailEmpty">
         <div class="empty-inner">
           <p class="empty-kicker">강서 힐스테이트 설비노트</p>
-          <h2>폴더를 고르고 글을 보세요</h2>
-          <p class="empty-desc">왼쪽 <b>폴더</b>를 누르면 그 안의 글이 열립니다. 작업 글에는 공정·공구·작업 사진을, 자료 글에는 사진·PDF 안내문·메모를 담습니다.</p>
+          <h2>게시판을 고르고 글을 보세요</h2>
+          <p class="empty-desc">왼쪽 <b>게시판</b>을 누르면 그 안의 글이 열립니다. 게시판에는 글과 사진을 올리고, PDF 게시판에서는 안내문·도면 PDF도 함께 올립니다.</p>
           <dl class="empty-stats">
             <div><dt>전체 글</dt><dd id="statWorks">0</dd></div>
-            <div><dt>폴더</dt><dd id="statFolders">0</dd></div>
-            <div><dt>자료 글</dt><dd id="statDocs">0</dd></div>
+            <div><dt>게시판</dt><dd id="statFolders">0</dd></div>
+            <div><dt>PDF 글</dt><dd id="statDocs">0</dd></div>
           </dl>
-          <p class="empty-hint">새 글은 왼쪽 <strong>폴더 안</strong>의 <strong>＋ 올리기</strong> 버튼으로 시작합니다.</p>
+          <p class="empty-hint">새 글은 왼쪽 <strong>게시판 안</strong>의 <strong>＋ 새 글 올리기</strong> 버튼으로 시작합니다.</p>
         </div>
       </div>
 
@@ -620,108 +603,74 @@ svg{flex:none;}
         </div>
 
         <div class="detail-body" id="detailBody" data-kind="work">
-          <div class="d-col-main">
-            <header class="detail-head">
-              <div class="archived-banner" id="archivedBanner" hidden>🗑 삭제한 글입니다 — 목록에 다시 보이게 하려면 맨 아래 ‘복구하기’를 누르세요.</div>
-              <div class="cat-row">
-                <label class="cat-label" for="dFolder">폴더</label>
-                <span class="cat-select-wrap">
-                  <select id="dFolder" class="cat-select" aria-label="폴더"></select>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <span class="created" id="dCreated"></span>
-              </div>
-              <input id="dTitle" class="title-input" type="text" placeholder="예: 지하 2층 배관 밸브 교체" aria-label="제목" autocomplete="off" maxlength="120">
-              <div class="loc-row">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.4 6.5-11a6.5 6.5 0 10-13 0c0 5.6 6.5 11 6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-                <input id="dLocation" type="text" placeholder="예: 101동 기계실" aria-label="위치" autocomplete="off" maxlength="200">
-              </div>
-              <p class="rev-line" id="dRev"></p>
-            </header>
+          <header class="detail-head">
+            <div class="archived-banner" id="archivedBanner" hidden>🗑 삭제한 글입니다 — 목록에 다시 보이게 하려면 맨 아래 ‘복구하기’를 누르세요.</div>
+            <div class="cat-row">
+              <label class="cat-label" for="dFolder">게시판</label>
+              <span class="cat-select-wrap">
+                <select id="dFolder" class="cat-select" aria-label="게시판"></select>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="created" id="dCreated"></span>
+            </div>
+            <input id="dTitle" class="title-input" type="text" placeholder="제목을 적어 주세요" aria-label="제목" autocomplete="off" maxlength="120">
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.4 6.5-11a6.5 6.5 0 10-13 0c0 5.6 6.5 11 6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <input id="dLocation" type="text" placeholder="예: 101동 기계실" aria-label="위치" autocomplete="off" maxlength="200">
+            </div>
+            <p class="rev-line" id="dRev"></p>
+          </header>
 
-            <section class="sec" id="secSteps" aria-labelledby="hSteps">
-              <div class="sec-head">
-                <h2 id="hSteps">공정 <span class="sec-sub" id="stepsSummary"></span></h2>
-                <button type="button" class="btn-quiet" id="addStepBtn">＋ 공정 추가</button>
-              </div>
-              <div class="progress" id="stepsProgress" aria-hidden="true"><i></i></div>
-              <ol class="steps" id="stepsList"></ol>
-            </section>
+          <section class="sec sec-card" id="secNote" aria-labelledby="hNote">
+            <h2 class="card-label" id="hNote">내용</h2>
+            <textarea id="dNote" class="auto note-input" maxlength="5000" placeholder="여기에 내용을 편하게 적어 주세요" aria-label="내용"></textarea>
+            <div class="yt-embed" id="ytEmbed" hidden aria-label="유튜브 영상"></div>
+          </section>
 
-            <section class="sec" id="secNote" aria-labelledby="hNote">
-              <div class="sec-head"><h2 id="hNote">메모 · 주의사항</h2></div>
-              <textarea id="dNote" class="auto note-input" maxlength="5000" placeholder="현장에서 놓치기 쉬운 점, 안전 주의, 다음 사람에게 남길 팁을 적어 두세요." aria-label="메모"></textarea>
-            </section>
+          <section class="sec sec-card" id="secPhotos" aria-labelledby="hPhotos">
+            <h2 class="card-label" id="hPhotos">사진 <span class="sec-sub" id="photosSummary"></span></h2>
+            <div class="photo-grid" id="photoGrid"></div>
+            <div class="photo-add-row">
+              <button type="button" class="btn-line btn-photo-big" id="cameraBtn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.5-2.5h7L17 8.5h3v10.5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>사진 찍기
+              </button>
+              <button type="button" class="btn-line btn-photo-big" id="galleryBtn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M5 17l4.5-4 3.5 3 2.5-2 3.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>앨범에서 고르기
+              </button>
+            </div>
+            <label class="hq-toggle" for="hqPhoto">
+              <input type="checkbox" id="hqPhoto">
+              <span class="hq-text"><b>글씨·명판 선명하게</b><small>전화번호표·명판처럼 작은 글씨는 체크하세요 (최대 2400px 고화질 · R2 원본 보관)</small></span>
+            </label>
+            <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+            <input type="file" id="galleryInput" accept="image/*" multiple hidden>
+            <p class="quiet-line" id="compressStatus" role="status" aria-live="polite"></p>
+          </section>
 
-            <section class="danger-zone" id="dangerZone" aria-label="삭제 관리">
-              <p class="danger-desc" id="archiveDesc"></p>
-              <div class="danger-actions">
-                <button type="button" class="btn-archive" id="archiveBtn">삭제</button>
-                <button type="button" class="btn-restore" id="restoreBtn" hidden>복구하기</button>
-              </div>
-            </section>
-          </div>
+          <section class="sec sec-card" id="secPdfs" aria-labelledby="hPdfs">
+            <h2 class="card-label" id="hPdfs">PDF 첨부 <span class="sec-sub" id="pdfsSummary"></span></h2>
+            <div class="pdf-list" id="pdfList"></div>
+            <div class="pdf-add-row">
+              <button type="button" class="btn-line" id="pdfBtn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11.5v5M9.5 14h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>+ PDF 올리기
+              </button>
+            </div>
+            <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
+            <p class="quiet-line" id="pdfStatus" role="status" aria-live="polite"></p>
+          </section>
 
-          <div class="d-col-side">
-            <section class="sec" id="secTools" aria-labelledby="hTools">
-              <div class="sec-head">
-                <h2 id="hTools">필요 공구·자재 <span class="sec-sub" id="toolsSummary"></span></h2>
-              </div>
-              <ul class="tools" id="toolsList"></ul>
-              <button type="button" class="add-row-btn" id="addToolBtn">＋ 공구·자재 추가</button>
-              <div class="inline-form" id="toolForm" hidden>
-                <input id="tfName" class="if-name" type="text" placeholder="예: 몽키스패너" autocomplete="off" aria-label="공구·자재 이름" maxlength="60">
-                <input id="tfSpec" class="if-spec" type="text" placeholder="규격 (예: 12인치)" autocomplete="off" aria-label="규격" maxlength="40">
-                <input id="tfQty" class="if-qty" type="text" placeholder="수량 (예: 1개)" autocomplete="off" aria-label="수량" maxlength="20">
-                <div class="if-actions">
-                  <button type="button" class="btn-line" id="tfCancel">취소</button>
-                  <button type="button" class="btn-primary sm" id="tfAdd">추가</button>
-                </div>
-              </div>
-            </section>
-
-            <section class="sec" id="secPdfs" aria-labelledby="hPdfs">
-              <div class="sec-head">
-                <h2 id="hPdfs">PDF 도면·안내문 <span class="sec-sub" id="pdfsSummary"></span></h2>
-              </div>
-              <div class="pdf-list" id="pdfList"></div>
-              <div class="pdf-add-row">
-                <button type="button" class="btn-line" id="pdfBtn">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11.5v5M9.5 14h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>+ PDF 도면·안내문 올리기
-                </button>
-              </div>
-              <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
-              <p class="quiet-line" id="pdfStatus" role="status" aria-live="polite"></p>
-            </section>
-
-            <section class="sec" id="secPhotos" aria-labelledby="hPhotos">
-              <div class="sec-head">
-                <h2 id="hPhotos"><span id="photosTitle">작업 사진</span> <span class="sec-sub" id="photosSummary"></span></h2>
-              </div>
-              <label class="hq-toggle" for="hqPhoto">
-                <input type="checkbox" id="hqPhoto">
-                <span class="hq-text"><b>글씨·명판 선명하게</b><small>전화번호표·명판처럼 작은 글씨는 체크하세요 (최대 2400px 고화질 · R2 원본 보관)</small></span>
-              </label>
-              <div class="tag-picker" id="tagPicker"></div>
-              <div class="photo-grid" id="photoGrid"></div>
-              <div class="photo-add-row">
-                <button type="button" class="btn-line btn-photo-big" id="cameraBtn">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.5-2.5h7L17 8.5h3v10.5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>사진 찍기
-                </button>
-                <button type="button" class="btn-line btn-photo-big" id="galleryBtn">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M5 17l4.5-4 3.5 3 2.5-2 3.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>앨범에서 고르기
-                </button>
-              </div>
-              <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
-              <input type="file" id="galleryInput" accept="image/*" multiple hidden>
-              <p class="quiet-line" id="compressStatus" role="status" aria-live="polite"></p>
-            </section>
-          </div>
+          <section class="danger-zone" id="dangerZone" aria-label="삭제 관리">
+            <p class="danger-desc" id="archiveDesc"></p>
+            <div class="danger-actions">
+              <button type="button" class="btn-archive" id="archiveBtn">삭제</button>
+              <button type="button" class="btn-restore" id="restoreBtn" hidden>복구하기</button>
+            </div>
+          </section>
         </div>
 
         <div class="action-bar" id="actionBar">
           <button type="button" class="bar-btn bar-photo" id="actPhoto">📷 사진 찍기</button>
-          <button type="button" class="bar-btn bar-step" id="actStep">＋ 공정 추가</button>
+          <button type="button" class="bar-btn bar-album" id="actAlbum">🖼️ 앨범</button>
           <button type="button" class="bar-btn bar-pdf" id="actPdf" hidden>📄 PDF 올리기</button>
         </div>
       </article>
@@ -734,7 +683,7 @@ svg{flex:none;}
   <div class="name-modal" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
     <svg class="name-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1d4a39"/><path d="M6.5 12.4l3.4 3.4L17.5 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2 id="nameTitle">성함을 입력해 주세요</h2>
-    <p id="nameDesc">적는 공정·공구·사진 옆에 이 이름이 기록됩니다. 나중에 오른쪽 위 이름을 눌러 언제든 바꿀 수 있어요.</p>
+    <p id="nameDesc">적는 글·사진 옆에 이 이름이 기록됩니다. 나중에 오른쪽 위 이름을 눌러 언제든 바꿀 수 있어요.</p>
     <input id="nameInput" class="name-input" type="text" placeholder="예: 홍길동" maxlength="20" autocomplete="name" enterkeyhint="done" aria-label="성함">
     <div class="name-actions">
       <button type="button" class="btn-primary" id="nameStart">시작하기</button>
@@ -756,13 +705,13 @@ svg{flex:none;}
   </div>
 </div>
 
-<!-- 관리자 확인 모달 (폴더 관리 전용) -->
+<!-- 관리자 확인 모달 (게시판 관리 전용) -->
 <div class="modal-back" id="adminBack" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
     <h3 id="adminTitle">🔒 관리자 확인</h3>
-    <p>폴더 관리는 관리자만 할 수 있어요. 관리자 번호 4자리를 입력해 주세요.</p>
+    <p>게시판 관리는 관리자만 할 수 있어요. 관리자 번호 4자리를 입력해 주세요.</p>
     <input id="adminPin" class="modal-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="관리자 번호">
-    <p class="admin-err" id="adminErr" hidden>번호가 맞지 않습니다. 관리자만 폴더를 수정할 수 있어요.</p>
+    <p class="admin-err" id="adminErr" hidden>번호가 맞지 않습니다. 관리자만 게시판을 수정할 수 있어요.</p>
     <div class="modal-actions">
       <button type="button" id="adminCancel">취소</button>
       <button type="button" id="adminOk">확인</button>
@@ -770,23 +719,23 @@ svg{flex:none;}
   </div>
 </div>
 
-<!-- 폴더 관리 모달 -->
+<!-- 게시판 관리 모달 -->
 <div class="sheet-back" id="folderModalBack" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="folderModalTitle">
     <div class="sheet-head">
-      <h3 id="folderModalTitle">폴더 관리</h3>
+      <h3 id="folderModalTitle">게시판 관리</h3>
       <button type="button" class="sheet-close" id="folderModalClose">닫기</button>
     </div>
     <div class="sheet-body">
-      <p class="fm-hint" id="fmHint">폴더 이름을 바꾸면 바로 팀 전체에 저장됩니다.</p>
+      <p class="fm-hint" id="fmHint">게시판 이름을 바꾸면 바로 팀 전체에 저장됩니다.</p>
       <div class="fm-list" id="folderManageList"></div>
       <div id="hiddenFoldersWrap"></div>
-      <button type="button" class="btn-primary folder-new-btn" id="newFolderBtn">＋ 새 폴더 만들기</button>
+      <button type="button" class="btn-primary folder-new-btn" id="newFolderBtn">＋ 새 게시판 만들기</button>
       <div class="inline-form folder-form" id="folderForm" hidden>
-        <input id="nfName" class="if-name" type="text" placeholder="폴더 이름 (예: 전기)" autocomplete="off" aria-label="새 폴더 이름" maxlength="12">
-        <div class="kind-pick" role="radiogroup" aria-label="폴더 양식">
-          <button type="button" class="kind-opt is-on" id="nfKindWork" data-kind="work" role="radio" aria-checked="true">🔧 작업 (공정·공구)</button>
-          <button type="button" class="kind-opt" id="nfKindDoc" data-kind="doc" role="radio" aria-checked="false">📄 자료 (안내문·도면)</button>
+        <input id="nfName" class="if-name" type="text" placeholder="게시판 이름 (예: 전기)" autocomplete="off" aria-label="새 게시판 이름" maxlength="12">
+        <div class="kind-pick" role="radiogroup" aria-label="게시판 양식">
+          <button type="button" class="kind-opt is-on" id="nfKindWork" data-kind="work" role="radio" aria-checked="true">📝 글·사진</button>
+          <button type="button" class="kind-opt" id="nfKindDoc" data-kind="doc" role="radio" aria-checked="false">📄 글·사진·PDF</button>
         </div>
         <div class="if-actions">
           <button type="button" class="btn-line" id="nfCancel">취소</button>
@@ -974,8 +923,8 @@ function kindOfDoc(w){
   if (f) return f.kind === 'doc' ? 'doc' : 'work';
   return (w && w.status === 'doc') ? 'doc' : 'work';
 }
-function folderKindLabel(kind){ return kind === 'doc' ? '자료' : '작업'; }
-function folderIcon(kind){ return kind === 'doc' ? '📄' : '🔧'; }
+function folderKindLabel(kind){ return kind === 'doc' ? '글·사진·PDF' : '글·사진'; }
+function folderIcon(kind){ return kind === 'doc' ? '📄' : '📝'; }
 function newTagOf(kind){
   const tags = PHOTO_TAGS[kind] || PHOTO_TAGS.work;
   const cur = S.newTags && S.newTags[kind];
@@ -1566,6 +1515,7 @@ const S = {
   dirty: new Set(),
   _unsubPhotos: null, _unsubPdfs: null,
   newTags: { work: '작업 전', doc: '안내문' }, lbIndex: -1, lbToken: 0, fullCache: {}, lbOpenBlob: null,
+  ytTimer: null, ytSignature: null,
   unlocked: false, pin: '',
   toastTimer: null, modalResolve: null, nameFirst: false
 };
@@ -1605,8 +1555,8 @@ function openNameModal(first){
   S.nameFirst = !!first;
   $('#nameTitle').textContent = first ? '성함을 입력해 주세요' : '작성자 이름 바꾸기';
   $('#nameDesc').textContent = first
-    ? '적는 공정·공구·사진 옆에 이 이름이 기록됩니다. 나중에 오른쪽 위 이름을 눌러 언제든 바꿀 수 있어요.'
-    : '공정·공구·사진을 고칠 때 이 이름으로 기록됩니다.';
+    ? '적는 글·사진 옆에 이 이름이 기록됩니다. 나중에 오른쪽 위 이름을 눌러 언제든 바꿀 수 있어요.'
+    : '글·사진을 고칠 때 이 이름으로 기록됩니다.';
   $('#nameInput').value = first ? '' : (S.userName || '');
   $('#nameStart').textContent = first ? '시작하기' : '저장';
   $('#nameCancel').hidden = !!first;
@@ -1654,8 +1604,6 @@ function workHaystack(w){
   const f = folderOfDoc(w);
   const kind = kindOfDoc(w);
   const parts = [w.title, w.category, f ? f.name : '', folderKindLabel(kind), w.location, w.note];
-  (w.steps || []).forEach((s) => { if (s && !s._deleted) parts.push(s.text, s.caution); });
-  (w.tools || []).forEach((t) => { if (t && !t._deleted) parts.push(t.name, t.spec, t.qty); });
   (w.pdfs || []).forEach((p) => { if (p && !p.deleted) parts.push(p.name); });
   return parts.filter(Boolean).join(' ').toLowerCase();
 }
@@ -1677,32 +1625,20 @@ function noteFirstLine(note){
 function workRowHtml(w, showFolder){
   const kind = kindOfDoc(w);
   const f = folderOfDoc(w);
-  const steps = visibleSteps(w), tools = visibleTools(w);
-  const done = steps.filter((s) => s.done).length;
-  const pct = steps.length ? Math.round(done / steps.length * 100) : 0;
   const active = w.id === S.activeId;
   const pc = Number(w.photoCount) || 0;
-  const pn = kind === 'doc' ? pdfCountOf(w) : 0;
-  // 게시판 스타일 목록: 여러 폴더가 섞여 보일 때(전체 검색·보관함)만 폴더명·유형 배지,
-  // 폴더 안에서는 지금 보고 있는 폴더가 분명하므로 배지를 생략합니다.
+  const pn = pdfCountOf(w);
+  // 게시판 스타일 목록: 여러 게시판이 섞여 보일 때(전체 검색·삭제한 글)만 게시판명·유형 배지,
+  // 게시판 안에서는 지금 보고 있는 게시판이 분명하므로 배지를 생략합니다.
   const badges = [];
   if (showFolder) {
     badges.push('<span class="row-folder ' + (kind === 'doc' ? 'doc' : 'work') + '">' + esc(f ? f.name : '시설') + '</span>');
     badges.push('<span class="kind-pill ' + kind + '">' + folderKindLabel(kind) + '</span>');
   }
-  if (kind === 'work' && steps.length) {
-    badges.push('<span class="row-prog"><span class="row-prog-txt">완료 ' + done + '/' + steps.length + '</span><span class="track"><i style="width:' + pct + '%"></i></span></span>');
-  }
-  // 0인 항목은 아예 적지 않습니다 (사진·PDF·공정·공구 모두 1 이상일 때만)
+  // 0인 항목은 아예 적지 않습니다 (사진·PDF 모두 1 이상일 때만)
   const statParts = [];
-  if (kind === 'work') {
-    if (steps.length) statParts.push('공정 ' + steps.length);
-    if (tools.length) statParts.push('공구 ' + tools.length);
-    if (pc > 0) statParts.push('사진 ' + pc + '장');
-  } else {
-    if (pc > 0) statParts.push('사진 ' + pc + '장');
-    if (pn > 0) statParts.push('PDF ' + pn + '개');
-  }
+  if (pc > 0) statParts.push('사진 ' + pc + '장');
+  if (pn > 0) statParts.push('PDF ' + pn + '개');
   const noteLine = noteFirstLine(w.note);
   const inner = (badges.length ? '<div class="row-badges">' + badges.join('') + '</div>' : '') +
     '<div class="row-title">' + esc(w.title || '제목 없음') + '</div>' +
@@ -1724,10 +1660,10 @@ function countDocsInFolder(fid){
 function renderHome(){
   const vis = visibleFolders();
   const total = S.works.filter((w) => w.archived !== true).length;
-  $('#homeSub').textContent = '폴더 ' + vis.length + '개 · 글 ' + total + '건';
+  $('#homeSub').textContent = '게시판 ' + vis.length + '개 · 글 ' + total + '건';
   const grid = $('#folderGrid');
   if (!vis.length) {
-    grid.innerHTML = '<div class="list-empty" style="grid-column:1/-1;border-top:0"><strong>보이는 폴더가 없습니다</strong><p>아래 <b>폴더 관리</b>에서 숨긴 폴더를 다시 보이게 하거나 새 폴더를 만들어 보세요.</p></div>';
+    grid.innerHTML = '<div class="list-empty" style="grid-column:1/-1;border-top:0"><strong>보이는 게시판이 없습니다</strong><p>아래 <b>게시판 관리</b>에서 숨긴 게시판을 다시 보이게 하거나 새 게시판을 만들어 보세요.</p></div>';
     return;
   }
   grid.innerHTML = vis.map((f) => {
@@ -1751,12 +1687,12 @@ function renderFolderView(q, archivedView, folder){
   newBtn.hidden = !showNew;
   let ic = '', name = '', countTxt = '';
   if (q) {
-    ic = '🔎'; name = '‘' + S.q.trim() + '’ 검색 결과'; countTxt = '전체 폴더에서 ' + list.length + '건';
+    ic = '🔎'; name = '‘' + S.q.trim() + '’ 검색 결과'; countTxt = '전체 게시판에서 ' + list.length + '건';
   } else if (archivedView) {
     ic = '🗑'; name = '삭제한 글'; countTxt = '삭제한 글 ' + list.length + '건';
   } else {
     ic = folderIcon(folder.kind); name = folder.name; countTxt = list.length + '건 · ' + folderKindLabel(folder.kind);
-    newBtn.textContent = folder.kind === 'doc' ? '＋ 새 자료 올리기' : '＋ 새 작업 올리기';
+    newBtn.textContent = '＋ 새 글 올리기';
   }
   $('#folderTopIcon').textContent = ic;
   $('#folderTopName').textContent = name;
@@ -1765,12 +1701,11 @@ function renderFolderView(q, archivedView, folder){
   const showFolderBadge = !!q || archivedView;
   if (!list.length) {
     if (q) {
-      el.innerHTML = '<div class="list-empty"><strong>‘' + esc(S.q.trim()) + '’에 맞는 글이 없습니다</strong><p>다른 검색어를 넣어 보세요. 제목·공정·공구·메모에서 찾습니다.</p><button type="button" class="btn-line" data-act="clearFilter">검색어 지우기</button></div>';
+      el.innerHTML = '<div class="list-empty"><strong>‘' + esc(S.q.trim()) + '’에 맞는 글이 없습니다</strong><p>다른 검색어를 넣어 보세요. 제목·내용에서 찾습니다.</p><button type="button" class="btn-line" data-act="clearFilter">검색어 지우기</button></div>';
     } else if (archivedView) {
       el.innerHTML = '<div class="list-empty"><strong>삭제한 글이 없습니다</strong><p>글 아래 <b>삭제</b>를 누른 글이 여기에 모입니다.</p></div>';
     } else {
-      const what = folder.kind === 'doc' ? '자료' : '작업';
-      el.innerHTML = '<div class="list-empty"><strong>‘' + esc(folder.name) + '’ 폴더가 비어 있습니다</strong><p>위의 <b>＋ 새 ' + what + ' 올리기</b>를 눌러 첫 글을 올려 보세요.</p><button type="button" class="btn-line" data-act="newInFolder">＋ ' + what + ' 올리기</button></div>';
+      el.innerHTML = '<div class="list-empty"><strong>‘' + esc(folder.name) + '’ 게시판이 비어 있습니다</strong><p>위의 <b>＋ 새 글 올리기</b>를 눌러 첫 글을 올려 보세요.</p><button type="button" class="btn-line" data-act="newInFolder">＋ 새 글 올리기</button></div>';
     }
   } else {
     el.innerHTML = list.map((w) => workRowHtml(w, showFolderBadge)).join('');
@@ -1823,7 +1758,7 @@ function applyFoldersFromDoc(cfgDoc){
 function persistFolders(){
   const folders = sanitizeFolders(S.folders);
   const note = JSON.stringify(folders);
-  if (note.length > 5000) { showToast('폴더가 너무 많아 저장하지 못했습니다'); return; }
+  if (note.length > 5000) { showToast('게시판이 너무 많아 저장하지 못했습니다'); return; }
   S.folders = folders;
   const now = Date.now();
   const prev = S.foldersDoc || {};
@@ -1853,7 +1788,7 @@ function persistFolders(){
     .catch((err) => {
       S.foldersSaving = false;
       console.error('[folders] 저장 실패', err);
-      showToast('폴더 설정을 저장하지 못했습니다 — 연결을 확인하세요', 3600);
+      showToast('게시판 설정을 저장하지 못했습니다 — 연결을 확인하세요', 3600);
     });
 }
 function renderFolderManager(){
@@ -1863,10 +1798,10 @@ function renderFolderManager(){
     const n = countDocsInFolder(f.id);
     return '<div class="fm-row" data-fid="' + esc(f.id) + '">' +
       '<div class="fm-top">' +
-        '<input class="fm-name" type="text" value="' + esc(f.name) + '" maxlength="12" aria-label="폴더 이름" autocomplete="off">' +
-        '<select class="fm-kind" aria-label="폴더 양식">' +
-          '<option value="work"' + (f.kind !== 'doc' ? ' selected' : '') + '>🔧 작업</option>' +
-          '<option value="doc"' + (f.kind === 'doc' ? ' selected' : '') + '>📄 자료</option>' +
+        '<input class="fm-name" type="text" value="' + esc(f.name) + '" maxlength="12" aria-label="게시판 이름" autocomplete="off">' +
+        '<select class="fm-kind" aria-label="게시판 양식">' +
+          '<option value="work"' + (f.kind !== 'doc' ? ' selected' : '') + '>📝 글·사진</option>' +
+          '<option value="doc"' + (f.kind === 'doc' ? ' selected' : '') + '>📄 글·사진·PDF</option>' +
         '</select>' +
       '</div>' +
       '<div class="fm-actions">' +
@@ -1875,16 +1810,16 @@ function renderFolderManager(){
         '<button type="button" class="fm-btn danger" data-act="fmHide">숨김' + (n ? ' (' + n + ')' : '') + '</button>' +
       '</div>' +
     '</div>';
-  }).join('') || '<p class="fm-hint">보이는 폴더가 없습니다. 아래에서 새 폴더를 만들어 보세요.</p>';
+  }).join('') || '<p class="fm-hint">보이는 게시판이 없습니다. 아래에서 새 게시판을 만들어 보세요.</p>';
   const hidden = (S.folders || []).filter((f) => f.hidden);
   const wrap = $('#hiddenFoldersWrap');
   wrap.innerHTML = hidden.length
-    ? '<p class="fm-section-title">숨긴 폴더</p><div class="fm-hidden-list">' + hidden.map((f) =>
+    ? '<p class="fm-section-title">숨긴 게시판</p><div class="fm-hidden-list">' + hidden.map((f) =>
         '<div class="fm-hidden-row" data-fid="' + esc(f.id) + '"><span>' + folderIcon(f.kind) + ' ' + esc(f.name) + ' · ' + folderKindLabel(f.kind) + ' (' + countDocsInFolder(f.id) + '개)</span>' +
         '<button type="button" class="fm-btn" data-act="fmShow" style="flex:none;padding:0 12px">다시 보이기</button></div>'
       ).join('') + '</div>'
     : '';
-  $('#fmHint').textContent = '🔒 관리자 전용 — 폴더 이름·양식을 바꾸면 바로 팀 전체에 저장됩니다. 숨긴 폴더의 글은 지워지지 않고 전체 검색에서 찾을 수 있어요.';
+  $('#fmHint').textContent = '🔒 관리자 전용 — 게시판 이름·양식을 바꾸면 바로 팀 전체에 저장됩니다. 숨긴 게시판의 글은 지워지지 않고 전체 검색에서 찾을 수 있어요.';
 }
 /* ── 관리자 번호(PIN) 확인 — 폴더 관리에만 적용 ─────────── */
 function adminPinFallback(pin){
@@ -1973,28 +1908,28 @@ function updateNewFolderKindUI(){
 }
 function addFolderFromForm(){
   const name = sanitizeFolderName($('#nfName').value);
-  if (!name) { $('#nfName').focus(); showToast('폴더 이름을 먼저 적어 주세요'); return; }
-  if (S.folders.some((f) => f.name === name)) { showToast('같은 이름의 폴더가 이미 있습니다'); $('#nfName').focus(); return; }
-  if (S.folders.length >= 30) { showToast('폴더는 30개까지 만들 수 있습니다'); return; }
+  if (!name) { $('#nfName').focus(); showToast('게시판 이름을 먼저 적어 주세요'); return; }
+  if (S.folders.some((f) => f.name === name)) { showToast('같은 이름의 게시판이 이미 있습니다'); $('#nfName').focus(); return; }
+  if (S.folders.length >= 30) { showToast('게시판은 30개까지 만들 수 있습니다'); return; }
   let id = '';
   for (let i = 0; i < 20; i++) {
     const cand = 'f_' + Math.random().toString(36).slice(2, 8);
     if (cand.length <= 20 && !folderById(cand)) { id = cand; break; }
   }
-  if (!id) { showToast('폴더를 만들지 못했습니다 — 다시 눌러 주세요'); return; }
+  if (!id) { showToast('게시판을 만들지 못했습니다 — 다시 눌러 주세요'); return; }
   const kind = S.newFolderKind === 'doc' ? 'doc' : 'work';
   S.folders.push({ id: id, name: name, kind: kind, hidden: false });
   persistFolders();
   hideNewFolderForm();
   renderFolderManager();
   renderList();
-  showToast('‘' + name + '’ 폴더를 만들었습니다 (' + folderKindLabel(kind) + ' 글)');
+  showToast('‘' + name + '’ 게시판을 만들었습니다 (' + folderKindLabel(kind) + ')');
 }
 function renameFolder(fid, raw){
   const f = folderById(fid); if (!f) return;
   const name = sanitizeFolderName(raw);
-  if (!name) { showToast('폴더 이름을 적어 주세요'); renderFolderManager(); return; }
-  if (S.folders.some((x) => x.id !== fid && x.name === name)) { showToast('같은 이름의 폴더가 이미 있습니다'); renderFolderManager(); return; }
+  if (!name) { showToast('게시판 이름을 적어 주세요'); renderFolderManager(); return; }
+  if (S.folders.some((x) => x.id !== fid && x.name === name)) { showToast('같은 이름의 게시판이 이미 있습니다'); renderFolderManager(); return; }
   if (f.name === name) { renderFolderManager(); return; }
   const old = f.name;
   f.name = name;
@@ -2002,7 +1937,7 @@ function renameFolder(fid, raw){
   renderFolderManager();
   renderList();
   if (S.activeId) { const w = activeWork(); if (w) renderFolderSelect(folderIdOf(w)); }
-  showToast('폴더 이름을 ‘' + old + '’에서 ‘' + name + '’(으)로 바꿨습니다');
+  showToast('게시판 이름을 ‘' + old + '’에서 ‘' + name + '’(으)로 바꿨습니다');
 }
 function setFolderKind(fid, kind){
   const f = folderById(fid); if (!f) return;
@@ -2013,7 +1948,7 @@ function setFolderKind(fid, kind){
   renderFolderManager();
   renderList();
   if (S.activeId) { const w = activeWork(); if (w && folderIdOf(w) === fid) renderDetailState(); }
-  showToast('‘' + f.name + '’ 폴더 양식을 ' + folderKindLabel(k) + '(으)로 바꿨습니다');
+  showToast('‘' + f.name + '’ 게시판 양식을 ' + folderKindLabel(k) + '(으)로 바꿨습니다');
 }
 function moveFolder(fid, dir){
   const visIdx = S.folders.map((f, i) => f.hidden ? -1 : i).filter((i) => i >= 0);
@@ -2028,23 +1963,23 @@ async function hideFolder(fid){
   const f = folderById(fid); if (!f) return;
   const n = countDocsInFolder(f.id);
   const ok = await confirmModal({
-    title: '‘' + f.name + '’ 폴더를 숨길까요?',
+    title: '‘' + f.name + '’ 게시판을 숨길까요?',
     message: n
-      ? ('이 폴더에 글 ' + n + '건이 들어 있어요. 폴더를 숨겨도 글은 지워지지 않고 ‘전체 검색’에서 찾을 수 있으며, ‘폴더 관리 → 숨긴 폴더 → 다시 보이기’로 되돌릴 수 있어요.')
-      : '첫 화면에서 이 폴더를 숨깁니다. ‘폴더 관리 → 숨긴 폴더 → 다시 보이기’로 되돌릴 수 있어요.',
+      ? ('이 게시판에 글 ' + n + '건이 들어 있어요. 게시판을 숨겨도 글은 지워지지 않고 ‘전체 검색’에서 찾을 수 있으며, ‘게시판 관리 → 숨긴 게시판 → 다시 보이기’로 되돌릴 수 있어요.')
+      : '첫 화면에서 이 게시판을 숨깁니다. ‘게시판 관리 → 숨긴 게시판 → 다시 보이기’로 되돌릴 수 있어요.',
     okLabel: '숨기기', danger: false
   });
   if (!ok) return;
   f.hidden = true;
   if (S.folderId === fid) S.folderId = null;
   persistFolders(); renderFolderManager(); renderList();
-  showToast('‘' + f.name + '’ 폴더를 숨겼습니다');
+  showToast('‘' + f.name + '’ 게시판을 숨겼습니다');
 }
 function showFolder(fid){
   const f = folderById(fid); if (!f) return;
   f.hidden = false;
   persistFolders(); renderFolderManager(); renderList();
-  showToast('‘' + f.name + '’ 폴더를 다시 보이게 했습니다');
+  showToast('‘' + f.name + '’ 게시판을 다시 보이게 했습니다');
 }
 function scheduleListRefresh(){
   clearTimeout(S.listTimer);
@@ -2072,7 +2007,7 @@ function updateUsage(){
   const kb = total / 1024;
   const sizeTxt = kb >= 1024 ? (kb / 1024).toFixed(2) + ' MB' : (kb < 1 ? '0 KB' : Math.round(kb) + ' KB');
   const el = $('#usageLine');
-  if (el) el.textContent = '현재 저장량: 글 ' + works.length + '건 · 폴더 ' + (S.folders || []).length + '개 · 사진 ' + photoCount + '장 · 대략 ' + sizeTxt + ' / Firestore 1GB + Cloudflare R2(무료 10GB) 저장 (추정)';
+  if (el) el.textContent = '현재 저장량: 글 ' + works.length + '건 · 게시판 ' + (S.folders || []).length + '개 · 사진 ' + photoCount + '장 · 대략 ' + sizeTxt + ' / Firestore 1GB + Cloudflare R2(무료 10GB) 저장 (추정)';
 }
 
 /* ──────────────────────────────────────────────────────────
@@ -2140,7 +2075,7 @@ function moveDocToFolder(newId){
   renderDetailState();
   scheduleSave();
   renderList();
-  showToast('‘' + nf.name + '’ 폴더로 옮겼습니다 — ' + (nf.kind === 'doc' ? '자료' : '작업') + ' 글로 열었습니다', 2600);
+  showToast('‘' + nf.name + '’ 게시판으로 옮겼습니다', 2600);
 }
 
 function renderDetailState(){
@@ -2156,20 +2091,16 @@ function renderDetailState(){
   const kind = kindOfDoc(w);
   const fid = folderIdOf(w);
   $('#detailBody').dataset.kind = kind;
-  $('#secSteps').hidden = kind !== 'work';
-  $('#secTools').hidden = kind !== 'work';
   $('#secPdfs').hidden = kind !== 'doc';
-  $('#actStep').hidden = kind !== 'work';
   $('#actPdf').hidden = kind !== 'doc';
-  $('#photosTitle').textContent = kind === 'doc' ? '사진 · 안내문' : '작업 사진';
-  $('#hNote').textContent = kind === 'doc' ? '간단 메모' : '메모 · 주의사항';
+  $('#actAlbum').hidden = kind === 'doc';
   renderFolderSelect(fid);
   $('#dTitle').value = w.title || '';
   $('#dLocation').value = w.location || '';
   $('#dNote').value = w.note || '';
-  $('#dTitle').placeholder = kind === 'doc' ? '예: 추울 때 셔터 닫는 안내문' : '예: 지하 2층 배관 밸브 교체';
-  $('#dLocation').placeholder = kind === 'doc' ? '예: 단지 전체 · 101동' : '예: 101동 기계실';
-  $('#dNote').placeholder = kind === 'doc' ? '안내할 내용, 연락처, 적용 기간 등을 자유롭게 적어 두세요.' : '현장에서 놓치기 쉬운 점, 안전 주의, 다음 사람에게 남길 팁을 적어 두세요.';
+  $('#dTitle').placeholder = '제목을 적어 주세요';
+  $('#dLocation').placeholder = '예: 101동 기계실';
+  $('#dNote').placeholder = '여기에 내용을 편하게 적어 주세요';
   $('#dCreated').textContent = '작성 ' + (w.createdBy || '-') + ' · ' + fmtShort(w.createdAt);
   const arch = w.archived === true;
   $('#archivedBanner').hidden = !arch;
@@ -2179,8 +2110,10 @@ function renderDetailState(){
     ? '지금은 목록에 보이지 않는 삭제 상태입니다. ‘복구하기’를 누르면 목록에 다시 나타나고 팀원도 볼 수 있어요.'
     : '이 글을 삭제합니다. 기록은 그대로 남고 실수로 지웠다면 ‘백업·관리 → 삭제한 글 보기’에서 다시 살릴 수 있어요.';
   updateRevLine();
-  renderSteps(); renderTools(); renderPhotos(); renderPdfs(); renderTagPicker(kind); updateDetailCounters();
+  renderPhotos(); renderPdfs(); updateDetailCounters();
   autosize($('#dNote'));
+  S.ytSignature = null;
+  renderYoutubeEmbeds();
   $('#compressStatus').textContent = '';
   $('#pdfStatus').textContent = '';
   S.lastSavedAt = 0;
@@ -2191,117 +2124,85 @@ function renderDetailState(){
 function autosize(ta){
   if (!ta) return;
   ta.style.height = 'auto';
-  ta.style.height = Math.max(ta.scrollHeight, 20) + 'px';
+  let min = 0;
+  try { min = parseFloat(window.getComputedStyle(ta).minHeight) || 0; } catch (e) {}
+  ta.style.height = Math.max(ta.scrollHeight, 20, min) + 'px';
 }
 function autosizeAll(root){
   if (!root) return;
   Array.prototype.forEach.call(root.querySelectorAll('textarea.auto'), autosize);
 }
 
-function renderSteps(){
-  const w = activeWork(); if (!w) return;
-  if (!Array.isArray(w.steps)) w.steps = [];
-  const steps = visibleSteps(w);
-  const el = $('#stepsList');
-  if (!steps.length) {
-    el.innerHTML = '<li class="steps-empty">아직 공정이 없습니다. <b>＋ 공정 추가</b>를 눌러 순서대로 적어 보세요.</li>';
-  } else {
-    el.innerHTML = steps.map((s, i) => (
-      '<li class="step' + (s.done ? ' done' : '') + '" data-id="' + esc(s.id) + '">' +
-        '<button type="button" class="check" role="checkbox" aria-checked="' + (s.done ? 'true' : 'false') + '" aria-label="' + (i + 1) + '번 공정 완료 표시" data-act="stepToggle"><span class="box">' + CHECK_SVG + '</span></button>' +
-        '<div class="step-body">' +
-          '<div class="step-line"><span class="step-no">' + (i + 1) + '</span>' +
-            '<textarea class="auto step-text" rows="1" data-f="text" placeholder="예: 메인 밸브 잠그기" aria-label="' + (i + 1) + '번 공정 내용">' + esc(s.text || '') + '</textarea></div>' +
-          '<div class="step-caution"><span class="caution-tag">주의</span>' +
-            '<textarea class="auto caution-text" rows="1" data-f="caution" placeholder="주의할 점 (선택)" aria-label="' + (i + 1) + '번 공정 주의사항">' + esc(s.caution || '') + '</textarea></div>' +
-          '<div class="step-actions">' +
-            '<button type="button" class="mini" data-act="stepUp"' + (i === 0 ? ' disabled' : '') + '>↑ 위로</button>' +
-            '<button type="button" class="mini" data-act="stepDown"' + (i === steps.length - 1 ? ' disabled' : '') + '>↓ 아래로</button>' +
-            '<button type="button" class="mini danger" data-act="stepDel">빼기</button>' +
-          '</div>' +
-        '</div>' +
-        '<button type="button" class="step-menu" data-act="stepMenu" aria-label="' + (i + 1) + '번 공정 메뉴" aria-expanded="false">' + DOTS_SVG + '</button>' +
-      '</li>'
-    )).join('');
-  }
-  autosizeAll(el);
-  updateDetailCounters();
-}
-function closeStepMenus(){ Array.prototype.forEach.call(document.querySelectorAll('.step.open'), (li) => { li.classList.remove('open'); const b = li.querySelector('.step-menu'); if (b) b.setAttribute('aria-expanded', 'false'); }); }
-
-function renderTools(){
-  const w = activeWork(); if (!w) return;
-  if (!Array.isArray(w.tools)) w.tools = [];
-  const tools = visibleTools(w);
-  const el = $('#toolsList');
-  if (!tools.length) {
-    el.innerHTML = '<li class="tools-empty">아직 공구가 없습니다. 아래 ‘＋ 공구·자재 추가’를 눌러 적어 보세요.</li>';
-  } else {
-    el.innerHTML = tools.map((t, i) => (
-      '<li class="tool' + (t.prepared ? ' done' : '') + '" data-id="' + esc(t.id) + '">' +
-        '<button type="button" class="check sm" role="checkbox" aria-checked="' + (t.prepared ? 'true' : 'false') + '" aria-label="' + esc(t.name || '공구') + ' 준비 표시" data-act="toolToggle"><span class="box">' + CHECK_SVG + '</span></button>' +
-        '<div class="tool-main">' +
-          '<input class="tool-name" data-f="name" value="' + esc(t.name) + '" placeholder="예: 몽키스패너" aria-label="공구·자재 이름" autocomplete="off" maxlength="60">' +
-          '<input class="tool-spec" data-f="spec" value="' + esc(t.spec || '') + '" placeholder="규격 (예: 12인치)" aria-label="규격" autocomplete="off" maxlength="40">' +
-        '</div>' +
-        '<input class="tool-qty" data-f="qty" value="' + esc(t.qty || '') + '" placeholder="수량" aria-label="수량" autocomplete="off" maxlength="20">' +
-        '<button type="button" class="icon-btn" data-act="toolDel" aria-label="' + esc(t.name || '공구') + ' 빼기">' + X_SVG + '</button>' +
-      '</li>'
-    )).join('');
-  }
-  updateDetailCounters();
-}
-
-function renderTagPicker(kind){
-  const k = kind === 'doc' ? 'doc' : 'work';
-  const tags = PHOTO_TAGS[k] || PHOTO_TAGS.work;
-  const cur = newTagOf(k);
-  $('#tagPicker').innerHTML = '<span class="tag-label">추가할 사진에 붙일 이름</span><div class="seg" role="group" aria-label="새 사진 태그">' +
-    tags.map((t) => '<button type="button" class="seg-btn' + (t === cur ? ' is-on' : '') + '" data-tag="' + esc(t) + '" aria-pressed="' + (t === cur ? 'true' : 'false') + '">' + esc(t) + '</button>').join('') +
-  '</div>';
-}
-
 function renderPhotos(){
   const w = activeWork(); if (!w) return;
   const kind = kindOfDoc(w);
-  const baseTags = PHOTO_TAGS[kind] || PHOTO_TAGS.work;
   const photos = S.photos[w.id] || [];
   const grid = $('#photoGrid');
   if (!photos.length) {
     grid.innerHTML = '<button type="button" class="photo-empty" data-act="addPhoto">' + CAM_SVG +
-      '<strong>' + (kind === 'doc' ? '사진 없음 · 안내문·사진 넣기' : '사진 없음 · 사진 넣기') + '</strong><span>촬영하거나 앨범에서 여러 장 고르기</span></button>';
+      '<strong>사진 올리기</strong><span>촬영하거나 앨범에서 고르기</span></button>';
   } else {
-    grid.innerHTML = photos.map((p, i) => {
-      const opts = (p.tag && baseTags.indexOf(p.tag) < 0) ? [p.tag].concat(baseTags) : baseTags;
-      return '<figure class="photo" data-id="' + esc(p.id) + '" data-i="' + i + '">' +
-        '<button type="button" class="photo-thumb" data-act="openPhoto" aria-label="' + esc(p.tag || '사진') + ' 사진 크게 보기"><img src="' + (p.thumb || p.data || '') + '" alt="' + esc(p.caption || p.tag || '사진') + '" loading="lazy"></button>' +
+    grid.innerHTML = photos.map((p, i) => (
+      '<figure class="photo" data-id="' + esc(p.id) + '" data-i="' + i + '">' +
+        '<button type="button" class="photo-thumb" data-act="openPhoto" aria-label="' + esc(p.caption || '사진') + ' 크게 보기"><img src="' + (p.thumb || p.data || '') + '" alt="' + esc(p.caption || '사진') + '" loading="lazy"></button>' +
         '<figcaption class="photo-cap">' +
           '<div class="photo-row">' +
-            '<select class="photo-tag" data-f="tag" aria-label="사진 이름">' + opts.map((t) => '<option value="' + esc(t) + '"' + (t === p.tag ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select>' +
+            '<textarea class="auto photo-caption" rows="1" data-f="caption" placeholder="' + (kind === 'doc' ? '설명 한 줄 (예: 101동 현관 안내문)' : '설명 한 줄 (선택)') + '" aria-label="사진 설명" maxlength="200">' + esc(p.caption || '') + '</textarea>' +
             '<button type="button" class="icon-btn" data-act="photoDel" aria-label="사진 빼기">' + X_SVG + '</button>' +
           '</div>' +
-          '<textarea class="auto photo-caption" rows="1" data-f="caption" placeholder="' + (kind === 'doc' ? '설명 한 줄 (예: 101동 현관 안내문)' : '설명 한 줄 (선택)') + '" aria-label="사진 설명" maxlength="200">' + esc(p.caption || '') + '</textarea>' +
-          '<div class="photo-meta">' + (p.w || '?') + '×' + (p.h || '?') + ' · ' + fmtBytes(p.bytes) + ' · ' + esc(p.createdBy || '') + '</div>' +
         '</figcaption>' +
-      '</figure>';
-    }).join('');
+      '</figure>'
+    )).join('');
     autosizeAll(grid);
   }
-  $('#photosSummary').textContent = photos.length + '장';
+  $('#photosSummary').textContent = photos.length ? photos.length + '장' : '';
 }
 
 function updateDetailCounters(){
   const w = activeWork(); if (!w) return;
-  const steps = visibleSteps(w), done = steps.filter((s) => s.done).length;
-  $('#stepsSummary').textContent = steps.length + '단계 · 완료 ' + done;
-  const prog = $('#stepsProgress');
-  prog.hidden = steps.length === 0;
-  prog.firstElementChild.style.width = (steps.length ? Math.round(done / steps.length * 100) : 0) + '%';
-  const tools = visibleTools(w), prep = tools.filter((t) => t.prepared).length;
-  $('#toolsSummary').textContent = tools.length + '개 · 준비 ' + prep;
   const photos = S.photos[w.id] || [];
-  $('#photosSummary').textContent = photos.length + '장';
-  $('#pdfsSummary').textContent = currentPdfs(w).length + '개';
+  $('#photosSummary').textContent = photos.length ? photos.length + '장' : '';
+  const pdfs = currentPdfs(w);
+  $('#pdfsSummary').textContent = pdfs.length ? pdfs.length + '개' : '';
+}
+
+/* ──────────────────────────────────────────────────────────
+   유튜브 링크 자동 임베드 (본문 내용 안의 링크를 읽어 바로 재생)
+   · note 본문에 저장된 링크만 읽으므로 Firestore 규칙 수정 없이 호환됩니다.
+   · watch / youtu.be / shorts / m.youtube 링크 지원, 중복은 1번만, 최대 5개
+   ────────────────────────────────────────────────────────── */
+function extractYouTubeIds(text){
+  const src = String(text || '');
+  const out = [], seen = new Set();
+  const re = /(^|[^A-Za-z0-9@.\/_-])(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtube\.com|youtube-nocookie\.com)\/(?:watch\?(?:[^\s#<>]*?&)?v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{6,20})|(^|[^A-Za-z0-9@.\/_-])(?:https?:\/\/)?youtu\.be\/([A-Za-z0-9_-]{6,20})/gi;
+  let m;
+  while ((m = re.exec(src)) && out.length < 5) {
+    const id = m[2] || m[4];
+    if (id && !seen.has(id)) { seen.add(id); out.push(id); }
+  }
+  return out;
+}
+function renderYoutubeEmbeds(){
+  const w = activeWork();
+  const box = $('#ytEmbed'); if (!box) return;
+  const ta = $('#dNote');
+  const text = ta ? ta.value : (w ? w.note : '');
+  const ids = w ? extractYouTubeIds(text) : [];
+  const sig = ids.join(',');
+  if (sig === S.ytSignature) { box.hidden = !ids.length; return; }
+  S.ytSignature = sig;
+  if (!ids.length) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = ids.map((id) =>
+    '<div class="yt-card">' +
+      '<div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '" title="유튜브 영상" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe></div>' +
+      '<a class="yt-open" href="https://www.youtube.com/watch?v=' + encodeURIComponent(id) + '" target="_blank" rel="noopener">▶ 유튜브에서 보기 ↗</a>' +
+    '</div>'
+  ).join('');
+}
+function scheduleYoutubeRender(){
+  clearTimeout(S.ytTimer);
+  S.ytTimer = setTimeout(() => { S.ytTimer = null; renderYoutubeEmbeds(); }, 300);
 }
 /* ──────────────────────────────────────────────────────────
    PDF 도면 (R2 업로드 + Firestore pdfs 서브컬렉션 / pdfs 배열 폴백)
@@ -2325,7 +2226,7 @@ function renderPdfs(){
   if (!list.length) {
     el.innerHTML = '<button type="button" class="pdf-empty" data-act="addPdf">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 13h7M8.5 16.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
-      '<strong>PDF 도면·안내문 없음</strong><span>안내문·도면 PDF를 올리세요 (최대 25MB · 무료 10GB)</span></button>';
+      '<strong>PDF 올리기</strong><span>안내문·도면 PDF를 올리세요 (최대 25MB)</span></button>';
   } else {
     el.innerHTML = list.map((p) => (
       '<div class="pdf-row" data-id="' + esc(p.id) + '">' +
@@ -2339,7 +2240,7 @@ function renderPdfs(){
       '</div>'
     )).join('');
   }
-  $('#pdfsSummary').textContent = list.length + '개';
+  $('#pdfsSummary').textContent = list.length ? list.length + '개' : '';
 }
 function setPdfStatus(text){
   const el = $('#pdfStatus'); if (el) el.textContent = text || '';
@@ -2604,7 +2505,7 @@ async function createWork(){
   const kind = f.kind === 'doc' ? 'doc' : 'work';
   const now = Date.now();
   const w = {
-    id: uid('w'), title: kind === 'doc' ? '새 자료' : '새 작업', category: f.id, location: '', note: '',
+    id: uid('w'), title: '새 글', category: f.id, location: '', note: '',
     status: kind, steps: [], tools: [], photoCount: 0, archived: false, rev: 0,
     createdBy: S.userName, createdAt: now, updatedBy: S.userName, updatedAt: now
   };
@@ -2616,7 +2517,7 @@ async function createWork(){
   S.localRev = now;
   openWork(w.id);
   setTimeout(() => { const t = $('#dTitle'); if (t) { t.focus(); t.select(); } }, 80);
-  showToast(kind === 'doc' ? '새 자료를 올렸습니다 — 제목을 적어 보세요' : '새 작업을 올렸습니다 — 작업명을 적어 보세요');
+  showToast('새 글을 올렸습니다 — 제목을 적어 보세요');
 }
 
 async function archiveActiveWork(){
@@ -2659,132 +2560,6 @@ async function restoreWork(id){
   } catch (err) {
     console.error(err);
     showToast('다시 꺼내지 못했습니다 — 연결을 확인하세요', 3600);
-  }
-}
-
-/* ──────────────────────────────────────────────────────────
-   공정 단계
-   ────────────────────────────────────────────────────────── */
-function addStep(){
-  const w = activeWork(); if (!w) return;
-  if (!Array.isArray(w.steps)) w.steps = [];
-  if (visibleSteps(w).length >= 100) { showToast('공정은 100개까지 넣을 수 있습니다'); return; }
-  if (w.archived === true) { showToast('삭제한 글입니다 — 먼저 ‘복구하기’를 눌러 주세요'); return; }
-  const now = Date.now();
-  w.steps.push({ id: uid('s'), text: '', caution: '', done: false, updatedAt: now, updatedBy: S.userName });
-  touch(w); markDirty('steps'); scheduleSave(); renderSteps();
-  const ta = $('#stepsList .step:last-child .step-text');
-  if (ta) { ta.focus(); try { ta.scrollIntoView({ block: 'center' }); } catch (e) {} }
-}
-function onStepsInput(e){
-  const ta = e.target.closest('textarea[data-f]'); if (!ta) return;
-  const li = ta.closest('.step'); if (!li) return;
-  const w = activeWork(); if (!w) return;
-  const s = findStep(w, li.dataset.id); if (!s) return;
-  if (ta.dataset.f === 'text') s.text = ta.value;
-  else if (ta.dataset.f === 'caution') s.caution = ta.value;
-  s.updatedAt = Date.now(); s.updatedBy = S.userName;
-  autosize(ta); touch(w); markDirty('steps'); scheduleSave();
-}
-async function onStepsClick(e){
-  const btn = e.target.closest('[data-act]'); if (!btn) return;
-  const li = btn.closest('.step'); if (!li) return;
-  const w = activeWork(); if (!w) return;
-  const id = li.dataset.id;
-  const s = findStep(w, id); if (!s) return;
-  const act = btn.dataset.act;
-  if (act === 'stepToggle') {
-    s.done = !s.done; s.updatedAt = Date.now(); s.updatedBy = S.userName;
-    li.classList.toggle('done', s.done);
-    btn.setAttribute('aria-checked', s.done ? 'true' : 'false');
-    touch(w); markDirty('steps'); scheduleSave(); updateDetailCounters();
-  } else if (act === 'stepMenu') {
-    const open = !li.classList.contains('open');
-    closeStepMenus();
-    li.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  } else if (act === 'stepUp' || act === 'stepDown') {
-    const vis = visibleSteps(w);
-    const vi = vis.findIndex((x) => x.id === id);
-    const vj = act === 'stepUp' ? vi - 1 : vi + 1;
-    if (vi < 0 || vj < 0 || vj >= vis.length) return;
-    const a = vis[vi], b = vis[vj];
-    const ia = w.steps.indexOf(a), ib = w.steps.indexOf(b);
-    w.steps[ia] = b; w.steps[ib] = a;
-    const now = Date.now(); a.updatedAt = now; b.updatedAt = now;
-    touch(w); markDirty('steps'); scheduleSave(); renderSteps();
-    const moved = $('#stepsList .step[data-id="' + id + '"]');
-    if (moved) { moved.classList.add('open'); const b2 = moved.querySelector('.step-menu'); if (b2) b2.setAttribute('aria-expanded', 'true'); }
-  } else if (act === 'stepDel') {
-    closeStepMenus();
-    const idx = visibleSteps(w).findIndex((x) => x.id === id);
-    const txt = (s.text || '').trim();
-    const ok = await confirmModal({
-      title: (idx + 1) + '번 공정을 뺄까요?',
-      message: txt ? '‘' + (txt.length > 50 ? txt.slice(0, 50) + '…' : txt) + '’ 공정이 빠지고 뒤 번호가 하나씩 당겨집니다.' : '내용이 비어 있는 공정을 뺍니다.',
-      okLabel: '빼기', danger: true
-    });
-    if (!ok) return;
-    const w2 = activeWork(); if (!w2) return;
-    const s2 = findStep(w2, id); if (!s2) return;
-    const i2 = w2.steps.indexOf(s2);
-    // tombstone으로 바꿔 다른 기기의 수정과 합칠 때도 삭제가 유지되게 합니다.
-    w2.steps[i2] = { id: s2.id, _deleted: true, updatedAt: Date.now(), updatedBy: S.userName };
-    touch(w2); markDirty('steps'); scheduleSave(); renderSteps();
-  }
-}
-
-/* ──────────────────────────────────────────────────────────
-   공구·자재
-   ────────────────────────────────────────────────────────── */
-function openToolForm(){
-  if (activeWork() && activeWork().archived === true) { showToast('삭제한 글입니다 — 먼저 ‘복구하기’를 눌러 주세요'); return; }
-  const f = $('#toolForm'); f.hidden = false;
-  $('#tfName').value = ''; $('#tfSpec').value = ''; $('#tfQty').value = '';
-  $('#addToolBtn').hidden = true;
-  setTimeout(() => $('#tfName').focus(), 30);
-}
-function closeToolForm(){
-  $('#toolForm').hidden = true; $('#addToolBtn').hidden = false;
-}
-function addToolFromForm(){
-  const w = activeWork(); if (!w) return;
-  const name = $('#tfName').value.trim();
-  if (!name) { $('#tfName').focus(); showToast('공구·자재 이름을 먼저 적어 주세요'); return; }
-  if (visibleTools(w).length >= 100) { showToast('공구·자재는 100개까지 넣을 수 있습니다'); return; }
-  if (!Array.isArray(w.tools)) w.tools = [];
-  w.tools.push({ id: uid('t'), name: name, spec: $('#tfSpec').value.trim(), qty: $('#tfQty').value.trim(), prepared: false, updatedAt: Date.now(), updatedBy: S.userName });
-  touch(w); markDirty('tools'); scheduleSave(); closeToolForm(); renderTools();
-  showToast('‘' + name + '’을(를) 목록에 추가했습니다');
-}
-function onToolsInput(e){
-  const inp = e.target.closest('input[data-f]'); if (!inp) return;
-  const li = inp.closest('.tool'); if (!li) return;
-  const w = activeWork(); if (!w) return;
-  const t = findTool(w, li.dataset.id); if (!t) return;
-  t[inp.dataset.f] = inp.value; t.updatedAt = Date.now(); t.updatedBy = S.userName;
-  touch(w); markDirty('tools'); scheduleSave();
-}
-async function onToolsClick(e){
-  const btn = e.target.closest('[data-act]'); if (!btn) return;
-  const li = btn.closest('.tool'); if (!li) return;
-  const w = activeWork(); if (!w) return;
-  const id = li.dataset.id;
-  const t = findTool(w, id); if (!t) return;
-  const act = btn.dataset.act;
-  if (act === 'toolToggle') {
-    t.prepared = !t.prepared; t.updatedAt = Date.now(); t.updatedBy = S.userName;
-    li.classList.toggle('done', t.prepared);
-    btn.setAttribute('aria-checked', t.prepared ? 'true' : 'false');
-    touch(w); markDirty('tools'); scheduleSave(); updateDetailCounters();
-  } else if (act === 'toolDel') {
-    const ok = await confirmModal({ title: '공구·자재를 뺄까요?', message: '‘' + (t.name || '이름 없음') + '’ 항목을 목록에서 뺍니다.', okLabel: '빼기', danger: true });
-    if (!ok) return;
-    const w2 = activeWork(); if (!w2) return;
-    const t2 = findTool(w2, id); if (!t2) return;
-    const idx = w2.tools.indexOf(t2);
-    w2.tools[idx] = { id: t2.id, _deleted: true, updatedAt: Date.now(), updatedBy: S.userName };
-    touch(w2); markDirty('tools'); scheduleSave(); renderTools();
   }
 }
 
@@ -2906,15 +2681,13 @@ async function onPhotosClick(e){
   if (del) {
     const fig = del.closest('.photo'); const id = fig.dataset.id;
     const list = S.photos[S.activeId] || []; const p = list.find((x) => x.id === id); if (!p) return;
-    const ok = await confirmModal({ title: '이 사진을 뺄까요?', message: (p.tag || '사진') + ' · ' + (p.w || '?') + '×' + (p.h || '?') + ' 사진이 이 작업에서 빠집니다.', okLabel: '사진 빼기', danger: true });
+    const ok = await confirmModal({ title: '이 사진을 뺄까요?', message: (p.caption || '사진') + ' · ' + (p.w || '?') + '×' + (p.h || '?') + ' 사진이 이 글에서 빠집니다.', okLabel: '사진 빼기', danger: true });
     if (!ok) return;
     try { await S.store.deletePhoto(S.activeId, id, S.userName); showToast('사진을 뺐습니다'); }
     catch (err) { console.error(err); showToast('사진을 빼지 못했습니다 — 연결을 확인하세요'); }
   }
 }
 function onPhotosChange(e){
-  const sel = e.target.closest('.photo-tag');
-  if (sel) { updatePhotoField(sel.closest('.photo').dataset.id, 'tag', sel.value); return; }
   const cap = e.target.closest('.photo-caption');
   if (cap) { updatePhotoField(cap.closest('.photo').dataset.id, 'caption', cap.value.trim()); }
 }
@@ -2961,9 +2734,9 @@ function updateLightbox(){
   const p = photos[S.lbIndex]; if (!p) { closeLightbox(); return; }
   const token = ++S.lbToken;
   $('#lbImg').src = p.thumb || p.data || '';
-  $('#lbImg').alt = p.caption || p.tag || '작업 사진';
+  $('#lbImg').alt = p.caption || '사진';
   $('#lbCount').textContent = (S.lbIndex + 1) + ' / ' + photos.length;
-  $('#lbTag').textContent = p.tag || '';
+  $('#lbTag').textContent = '';
   $('#lbCaption').textContent = p.caption || '설명 없음';
   $('#lbPrev').disabled = S.lbIndex === 0;
   $('#lbNext').disabled = S.lbIndex === photos.length - 1;
@@ -2995,46 +2768,22 @@ function updateLightbox(){
    카톡 공유용 텍스트 복사
    ────────────────────────────────────────────────────────── */
 function buildShareText(w){
-  const kind = kindOfDoc(w);
   const f = folderOfDoc(w);
   const L = [];
   L.push('[' + (w.title || '제목 없음') + ']');
-  L.push('폴더: ' + (f ? f.name : '시설') + (kind === 'doc' ? ' (자료)' : ''));
+  L.push('게시판: ' + (f ? f.name : '시설'));
   if (w.location) L.push('위치: ' + w.location);
-  if (kind === 'work') {
-    // 작업 글: 공정·공구·사진 위주
-    const steps = visibleSteps(w), tools = visibleTools(w);
-    const done = steps.filter((s) => s.done).length;
-    L.push('');
-    L.push('■ 공정 (' + done + '/' + steps.length + ' 완료)');
-    if (steps.length) steps.forEach((s, i) => L.push((i + 1) + '. [' + (s.done ? '완료' : '    ') + '] ' + (s.text || '(내용 없음)')));
-    else L.push('(공정 없음)');
-    if (tools.length) {
-      L.push('');
-      L.push('■ 필요 공구·자재 (' + tools.length + ')');
-      tools.forEach((t) => {
-        const parts = [t.name || '(이름 없음)'];
-        if (t.spec) parts.push(t.spec);
-        if (t.qty) parts.push('×' + t.qty);
-        L.push('- ' + parts.join(' ') + (t.prepared ? ' (준비됨)' : ''));
-      });
-    }
-    L.push('');
-    L.push('사진 ' + (Number(w.photoCount) || 0) + '장');
-    if (w.note) L.push('', '※ ' + w.note);
-  } else {
-    // 자료 글: 메모·사진·PDF 링크 위주
-    if (w.note) { L.push(''); L.push('■ 메모'); L.push(w.note); }
-    const photos = S.photos[w.id] || [];
-    const pc = photos.length || (Number(w.photoCount) || 0);
-    L.push('');
-    L.push('■ 사진 ' + pc + '장');
+  if (w.note) L.push('', w.note);
+  const photos = S.photos[w.id] || [];
+  const pc = photos.length || (Number(w.photoCount) || 0);
+  if (pc > 0) {
+    L.push('', '사진 ' + pc + '장');
     photos.forEach((p) => { if (p && !p.deleted && p.caption) L.push('- ' + p.caption); });
-    const pdfs = currentPdfs(w);
-    L.push('');
-    L.push('■ PDF 도면·안내문 ' + pdfs.length + '개');
-    if (pdfs.length) pdfs.forEach((p) => L.push('- ' + (p.name || '안내문.pdf') + (p.url ? ' · ' + p.url : '')));
-    else L.push('(PDF 없음)');
+  }
+  const pdfs = currentPdfs(w);
+  if (pdfs.length) {
+    L.push('', 'PDF ' + pdfs.length + '개');
+    pdfs.forEach((p) => L.push('- ' + (p.name || '안내문.pdf') + (p.url ? ' · ' + p.url : '')));
   }
   return L.join('\n');
 }
@@ -3089,7 +2838,7 @@ async function exportJson(){
     a.href = url; a.download = '강서힐스테이트_설비노트_백업_' + ymd(new Date()) + '.json';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 6000);
-    showToast('글 ' + works.length + '건 · 폴더 ' + S.folders.length + '개 · 사진 ' + outPhotos.length + '장 · PDF ' + outPdfs.length + '개를 백업 파일로 저장했습니다', 3200);
+    showToast('글 ' + works.length + '건 · 게시판 ' + S.folders.length + '개 · 사진 ' + outPhotos.length + '장 · PDF ' + outPdfs.length + '개를 백업 파일로 저장했습니다', 3200);
   } catch (err) { console.error(err); showToast('백업을 저장하지 못했습니다 — 잠시 후 다시 시도해 주세요'); }
 }
 function dataUrlToImage(dataUrl){
@@ -3112,7 +2861,7 @@ async function onImportFile(e){
   const backFolders = Array.isArray(data.folders) ? sanitizeFolders(data.folders) : [];
   const ok = await confirmModal({
     title: '백업을 불러올까요?',
-    message: '글 ' + data.works.length + '건 · 사진 ' + photos.length + '장 · PDF ' + pdfs.length + '개' + (backFolders.length ? ' · 폴더 ' + backFolders.length + '개' : '') + '를 불러옵니다. 같은 글은 백업 내용으로 바꾸고 새 글은 목록에 추가합니다.',
+    message: '글 ' + data.works.length + '건 · 사진 ' + photos.length + '장 · PDF ' + pdfs.length + '개' + (backFolders.length ? ' · 게시판 ' + backFolders.length + '개' : '') + '를 불러옵니다. 같은 글은 백업 내용으로 바꾸고 새 글은 목록에 추가합니다.',
     okLabel: '불러오기', danger: false
   });
   if (!ok) return;
@@ -3360,6 +3109,7 @@ function wireEvents(){
   $('#dNote').addEventListener('input', (e) => {
     const w = activeWork(); if (!w) return;
     w.note = e.target.value; autosize(e.target); touch(w); markDirty('note'); scheduleSave();
+    scheduleYoutubeRender();
   });
   $('#detail').addEventListener('focusout', () => {
     setTimeout(() => {
@@ -3372,36 +3122,13 @@ function wireEvents(){
 
   // 하단 고정 액션 바
   $('#actPhoto').addEventListener('click', () => $('#cameraInput').click());
-  $('#actStep').addEventListener('click', addStep);
+  $('#actAlbum').addEventListener('click', () => $('#galleryInput').click());
   $('#actPdf').addEventListener('click', () => $('#pdfInput').click());
-
-  // 공정
-  $('#addStepBtn').addEventListener('click', addStep);
-  $('#stepsList').addEventListener('click', onStepsClick);
-  $('#stepsList').addEventListener('input', onStepsInput);
-
-  // 공구
-  $('#addToolBtn').addEventListener('click', openToolForm);
-  $('#tfCancel').addEventListener('click', closeToolForm);
-  $('#tfAdd').addEventListener('click', addToolFromForm);
-  ['#tfName', '#tfSpec', '#tfQty'].forEach((sel) => $(sel).addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addToolFromForm(); } }));
-  $('#toolsList').addEventListener('click', onToolsClick);
-  $('#toolsList').addEventListener('input', onToolsInput);
 
   // 사진
   $('#hqPhoto').addEventListener('change', (e) => {
     lsSet(LS.hq, e.target.checked ? '1' : '0');
     showToast(e.target.checked ? '고화질로 저장합니다 — 전화번호표·명판 같은 작은 글씨용' : '기본 화질로 저장합니다', 2400);
-  });
-  $('#tagPicker').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-tag]'); if (!b) return;
-    const w = activeWork(); const kind = w ? kindOfDoc(w) : 'work';
-    S.newTags[kind] = b.dataset.tag;
-    lsSet(LS.newTags, JSON.stringify(S.newTags));
-    Array.prototype.forEach.call($('#tagPicker').querySelectorAll('.seg-btn'), (el) => {
-      const on = el.dataset.tag === S.newTags[kind];
-      el.classList.toggle('is-on', on); el.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
   });
   $('#cameraBtn').addEventListener('click', () => $('#cameraInput').click());
   $('#galleryBtn').addEventListener('click', () => $('#galleryInput').click());
