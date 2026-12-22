@@ -27,7 +27,11 @@
 //      로고를 강서 힐스테이트 버건디(#6e1e1b) 필기체 H 마크로 교체(헤더·잠금·이름 모달 + icon-192/512.png).
 // v12: 아이콘 캐시 우회를 위해 H 마크 파일명을 hillstate-192/512.png로 새로 배포,
 //      글·사진 / 글·사진·PDF 게시판 양식 구분 제거 — 모든 게시판에서 글·사진·PDF를 함께 올림.
-const CACHE_NAME = 'field-worklog-v12';
+// v13: '해야할 일' 게시판 추가(✅, id: todo) — 월간 달력(이전/다음 달·오늘, 날짜 탭 필터,
+//      하루/기간 막대·점 표시), '＋ 할 일 추가' 시트(내용·날짜·종료일·메모),
+//      완료 체크박스(status open↔done) · 전체/미완료/완료 필터. 저장은 기존 field_worklog_works
+//      문서(category:'todo', workDate=시작일, assignee=종료일, note=메모, status) 그대로라 규칙 변경 없음.
+const CACHE_NAME = 'field-worklog-v13';
 const ASSETS = [
   './',
   './index.html',

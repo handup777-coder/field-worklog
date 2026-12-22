@@ -386,6 +386,7 @@ svg{flex:none;}
 .folder-card:active{transform:scale(.985);}
 .folder-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;font-size:22px;background:var(--accent-tint);color:var(--accent-strong);flex:none;}
 .folder-card[data-kind="doc"] .folder-ic{background:var(--amber-tint);color:var(--amber);}
+.folder-card[data-todo="1"] .folder-ic{background:var(--accent-tint);color:var(--accent-strong);}
 .folder-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
 .folder-foot{display:flex;align-items:center;gap:6px;margin-top:auto;width:100%;}
 .folder-count{margin-left:auto;font-size:14.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
@@ -401,6 +402,88 @@ svg{flex:none;}
 .row-folder{display:inline-flex;align-items:center;height:27px;padding:0 9px;border-radius:999px;font-size:13px;font-weight:800;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);white-space:nowrap;}
 .row-folder.work{border-color:var(--accent-line);color:var(--accent-strong);background:var(--accent-tint);}
 .row-folder.doc{border-color:var(--amber-line);color:var(--amber);background:var(--amber-tint);}
+
+/* ── v13: 해야할 일 (월간 달력 · 체크리스트) ── */
+.todo-wrap{display:flex;flex-direction:column;gap:8px;padding:6px 14px calc(20px + env(safe-area-inset-bottom));}
+.todo-cal-card{padding:6px 8px 4px;border:1px solid var(--line);border-radius:14px;background:var(--surface);}
+.todo-cal-head{display:flex;align-items:center;gap:2px;}
+.todo-nav{display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:10px;background:transparent;font-size:25px;font-weight:700;line-height:1;color:var(--accent);}
+.todo-nav:hover{background:var(--accent-tint);}
+.todo-month{flex:1;min-width:0;text-align:center;font-size:18.5px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;color:var(--ink);}
+.todo-today{flex:none;height:38px;padding:0 13px;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-tint);font-size:14.5px;font-weight:800;color:var(--accent-strong);}
+.todo-today:hover{background:#cfdfd6;}
+.todo-weekdays{display:grid;grid-template-columns:repeat(7,1fr);margin-top:3px;font-size:12.5px;font-weight:700;color:var(--muted);text-align:center;}
+.todo-weekdays .is-sun{color:var(--danger);}
+.todo-weekdays .is-sat{color:var(--accent-strong);}
+.todo-days{display:grid;grid-template-columns:repeat(7,1fr);margin-top:2px;}
+.todo-day{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:47px;padding:3px 0 3px;border:0;border-radius:10px;background:transparent;color:var(--ink);}
+.todo-day:hover{background:rgba(29,74,57,.06);}
+.todo-day .dnum{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:14.5px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;}
+.todo-day.is-sun .dnum{color:var(--danger);}
+.todo-day.is-sat .dnum{color:var(--accent-strong);}
+.todo-day.is-out .dnum{color:var(--muted-2);opacity:.55;}
+.todo-day.is-out .dinds{opacity:.6;}
+.todo-day.is-today .dnum{box-shadow:inset 0 0 0 2px var(--accent);font-weight:800;}
+.todo-day.is-sel{background:var(--accent-tint);box-shadow:inset 0 0 0 1.5px var(--accent-line);}
+.todo-day.is-sel .dnum{background:var(--accent);color:#fff !important;box-shadow:none;font-weight:800;opacity:1;}
+.todo-day.is-sel .todo-bar{background:var(--accent-strong);}
+.todo-day.is-sel .todo-bar.is-done{background:#93a79e;}
+.todo-day.is-sel .todo-dot.is-done{background:#9aada4;}
+.todo-day .dinds{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;min-height:11px;}
+.todo-bar{display:block;width:calc(100% - 4px);height:4px;border-radius:2px;background:var(--accent-line);}
+.todo-bar.is-done{background:#cfd5d0;}
+.todo-dots{display:flex;align-items:center;justify-content:center;gap:3px;height:7px;}
+.todo-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+.todo-dot.is-done{background:#b9bfba;}
+.todo-dot-num{font-size:11.5px;font-weight:800;line-height:1;color:var(--accent-strong);font-variant-numeric:tabular-nums;}
+.todo-bar-n{font-size:10.5px;font-weight:800;line-height:1;color:var(--accent-strong);}
+.todo-bar-row{display:flex;align-items:center;gap:8px;min-height:38px;}
+.todo-sel-badge{display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:999px;background:var(--accent-tint);font-size:15px;font-weight:800;color:var(--accent-strong);white-space:nowrap;}
+.todo-sel-badge.is-all{background:var(--surface-2);color:var(--ink-2);}
+.todo-sum{font-size:14px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.todo-hint{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap;}
+.todo-showall{margin-left:auto;flex:none;height:42px;padding:0 14px;border:1px solid var(--accent-line);border-radius:999px;background:var(--surface);font-size:15px;font-weight:800;color:var(--accent-strong);}
+.todo-showall:hover{background:var(--accent-tint);}
+.todo-add-btn{width:100%;height:52px;font-size:18.5px;border-radius:12px;box-shadow:0 6px 16px rgba(29,74,57,.22);}
+.todo-chips{display:flex;gap:6px;}
+.todo-chip{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:42px;padding:0 4px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15px;font-weight:800;color:var(--ink-2);white-space:nowrap;}
+.todo-chip.is-on{border-color:var(--accent);background:var(--accent);color:#fff;}
+.todo-chip-n{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;opacity:.75;}
+.todo-list{display:flex;flex-direction:column;}
+.todo-item{display:flex;align-items:flex-start;gap:2px;padding:7px 0 7px;border-top:1px solid var(--line-soft);}
+.todo-item .check{flex:none;margin:-4px 0 -4px -8px;}
+.todo-main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:4px 2px;border:0;border-radius:8px;background:transparent;text-align:left;}
+.todo-main:hover{background:rgba(29,74,57,.045);}
+.todo-main > span{max-width:100%;}
+.todo-title{font-size:17.5px;font-weight:800;line-height:1.4;letter-spacing:-0.015em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+.todo-item.is-done .todo-title{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted-2);font-weight:600;}
+.todo-when{display:inline-flex;align-items:center;height:25px;padding:0 8px;border-radius:999px;background:var(--accent-tint);font-size:13px;font-weight:800;color:var(--accent-strong);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.todo-item.is-done .todo-when{background:var(--surface-2);color:var(--muted);}
+.todo-memo{font-size:14.5px;line-height:1.45;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.todo-item.is-done .todo-memo{color:var(--muted-2);}
+.todo-side{flex:none;display:flex;align-items:center;gap:0;padding-top:4px;}
+.todo-side .mini{height:44px;padding:0 8px;font-size:14px;font-weight:700;color:var(--ink-2);}
+.todo-side .mini.danger{color:var(--danger);}
+.todo-side .mini:hover{background:var(--surface-2);}
+.todo-side .mini.danger:hover{background:var(--danger-tint);}
+/* 할 일 추가·수정 시트 */
+.todo-field{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.todo-label{font-size:14px;font-weight:800;color:var(--ink-2);padding-left:2px;}
+.todo-label em{font-style:normal;color:var(--danger);}
+.todo-label small{font-weight:600;color:var(--muted);font-size:12.5px;}
+.todo-input{display:block;width:100%;min-width:0;height:52px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:17px;font-weight:700;color:var(--ink);}
+.todo-input::placeholder{color:var(--muted-2);font-weight:500;}
+.todo-input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(29,74,57,.10);}
+.todo-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.todo-dates .todo-input{padding:0 8px;font-size:15.5px;font-weight:700;}
+.todo-note-input{display:block;width:100%;min-height:74px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;line-height:1.5;color:var(--ink);resize:vertical;}
+.todo-note-input::placeholder{color:var(--muted-2);}
+.todo-note-input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(29,74,57,.10);}
+.todo-form-err{padding:8px 10px;border-radius:8px;background:var(--danger-tint);font-size:14.5px;font-weight:700;color:var(--danger);word-break:keep-all;}
+.todo-form-actions{display:flex;gap:8px;margin-top:2px;}
+.todo-form-actions .btn-line{flex:none;height:54px;padding:0 18px;}
+.todo-form-actions .btn-primary{flex:1;height:54px;font-size:18px;}
+.todo-sheet .sheet-body{gap:12px;}
 
 /* ── v6: 폴더 관리 모달 (시트) ───────────── */
 .sheet-back{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(16,20,18,.46);}
@@ -457,6 +540,7 @@ svg{flex:none;}
   .folder-view{flex:1;min-height:0;display:flex;flex-direction:column;}
   .folder-top{padding-left:10px;}
   .work-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;}
+  .todo-wrap{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;}
   .list-foot{flex:none;max-height:46%;overflow-y:auto;}
   .detail-pane{display:block;min-height:0;overflow-y:auto;overscroll-behavior:contain;}
   .detail-empty{display:flex;align-items:center;min-height:100%;padding:48px 56px;}
@@ -532,7 +616,7 @@ svg{flex:none;}
           </button>
           <span class="folder-top-title"><span class="folder-top-ic" id="folderTopIcon" aria-hidden="true"></span><span class="folder-top-name" id="folderTopName"></span></span>
         </div>
-        <div class="list-meta">
+        <div class="list-meta" id="folderMeta">
           <div class="list-meta-top">
             <span class="list-count" id="listCount" role="status" aria-live="polite"></span>
             <span class="autosave-inline" id="autosaveInline" title="적은 내용은 저절로 저장됩니다 · 저장 버튼을 누르지 않아도 됩니다">
@@ -542,6 +626,24 @@ svg{flex:none;}
           <button type="button" class="btn-primary btn-new" id="newWorkBtn">＋ 새 글 올리기</button>
         </div>
         <div class="work-list" id="workList"></div>
+        <div class="todo-wrap" id="todoWrap" hidden>
+          <section class="todo-cal-card" aria-label="월간 달력">
+            <div class="todo-cal-head">
+              <button type="button" class="todo-nav" id="todoPrevBtn" data-act="todoPrevMonth" aria-label="이전 달">‹</button>
+              <strong class="todo-month" id="todoMonthLabel" aria-live="polite"></strong>
+              <button type="button" class="todo-nav" id="todoNextBtn" data-act="todoNextMonth" aria-label="다음 달">›</button>
+              <button type="button" class="todo-today" id="todoTodayBtn" data-act="todoToday">오늘</button>
+            </div>
+            <div class="todo-weekdays" aria-hidden="true">
+              <span class="is-sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="is-sat">토</span>
+            </div>
+            <div class="todo-days" id="todoDays" role="grid" aria-label="월간 달력"></div>
+          </section>
+          <div class="todo-bar-row" id="todoSelBar" aria-live="polite"></div>
+          <button type="button" class="btn-primary todo-add-btn" id="todoAddBtn" data-act="todoAdd">＋ 할 일 추가</button>
+          <div class="todo-chips" id="todoChips" role="tablist" aria-label="할 일 상태 필터"></div>
+          <div class="todo-list" id="todoList" role="list"></div>
+        </div>
       </div>
 
       <div class="list-foot">
@@ -715,6 +817,41 @@ svg{flex:none;}
   </div>
 </div>
 
+<!-- v13: 할 일 추가·수정 시트 -->
+<div class="sheet-back" id="todoModalBack" hidden>
+  <div class="sheet todo-sheet" role="dialog" aria-modal="true" aria-labelledby="todoModalTitle">
+    <div class="sheet-head">
+      <h3 id="todoModalTitle">＋ 할 일 추가</h3>
+      <button type="button" class="sheet-close" id="todoModalClose">닫기</button>
+    </div>
+    <div class="sheet-body">
+      <label class="todo-field">
+        <span class="todo-label">내용 <em>*</em></span>
+        <input id="tdTitle" class="todo-input" type="text" maxlength="120" placeholder="예: 지하 2층 배수펌프 점검" autocomplete="off" aria-label="할 일 내용">
+      </label>
+      <div class="todo-dates">
+        <label class="todo-field">
+          <span class="todo-label">날짜</span>
+          <input id="tdStart" class="todo-input" type="date" aria-label="날짜 (시작일)">
+        </label>
+        <label class="todo-field">
+          <span class="todo-label">종료일 <small>(기간이면 선택)</small></span>
+          <input id="tdEnd" class="todo-input" type="date" aria-label="종료일 (기간이면 선택)">
+        </label>
+      </div>
+      <label class="todo-field">
+        <span class="todo-label">간단 메모 <small>(선택)</small></span>
+        <textarea id="tdNote" class="todo-note-input" rows="2" maxlength="500" placeholder="예: 밸브 2개 교체 · 공구 챙기기" aria-label="간단 메모 (선택)"></textarea>
+      </label>
+      <p class="todo-form-err" id="tdErr" hidden role="alert"></p>
+      <div class="todo-form-actions">
+        <button type="button" class="btn-line" id="todoCancelBtn">취소</button>
+        <button type="button" class="btn-primary" id="todoSaveBtn">추가하기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- 사진 크게 보기 -->
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <div class="lb-top">
@@ -757,11 +894,14 @@ window.__WORKLOG_CONFIG_READY__ = (function(){
 /* ──────────────────────────────────────────────────────────
    상수 · 도우미
    ────────────────────────────────────────────────────────── */
+const TODO_CAT = 'todo';
+const TODO_FOLDER = { id: TODO_CAT, name: '해야할 일', kind: 'doc', hidden: false };
 const DEFAULT_FOLDERS = [
   { id: 'sisul', name: '시설', kind: 'work', hidden: false },
   { id: 'youngsun', name: '영선', kind: 'work', hidden: false },
   { id: 'winter', name: '동절기', kind: 'doc', hidden: false },
-  { id: 'docs', name: '자료실', kind: 'doc', hidden: false }
+  { id: 'docs', name: '자료실', kind: 'doc', hidden: false },
+  Object.assign({}, TODO_FOLDER)
 ];
 const FOLDERS_DOC_ID = '__folders_config__';
 const FOLDER_ALIASES = { '영선': 'youngsun', '배관': 'sisul', '난방': 'sisul', '전기': 'sisul', '승강기': 'sisul', '기타': 'sisul' };
@@ -867,6 +1007,10 @@ function sanitizeFolders(arr){
     if (out.some((x) => x.id === id)) return;
     out.push({ id: id, name: name, kind: f.kind === 'work' ? 'work' : 'doc', hidden: !!f.hidden });
   });
+  // v13: 라이브 Firestore의 __folders_config__에 저장된 예전 목록에도
+  //      '해야할 일'(id: todo) 게시판이 없으면 자동으로 목록 끝에 합칩니다.
+  //      (이미 이름을 바꿨거나 숨긴 폴더가 있으면 그대로 둡니다)
+  if (!out.some((x) => x.id === TODO_CAT)) out.push(Object.assign({}, TODO_FOLDER));
   return out.slice(0, 30);
 }
 function parseFoldersDoc(docData){
@@ -892,7 +1036,13 @@ function kindOfDoc(w){
   if (f) return f.kind === 'doc' ? 'doc' : 'work';
   return (w && w.status === 'doc') ? 'doc' : 'work';
 }
-function folderIcon(kind){ return kind === 'doc' ? '📄' : '📝'; }
+function folderIcon(kindOrFolder){
+  if (kindOrFolder && typeof kindOrFolder === 'object') {
+    if (kindOrFolder.id === TODO_CAT) return '✅';
+    return kindOrFolder.kind === 'doc' ? '📄' : '📝';
+  }
+  return kindOrFolder === 'doc' ? '📄' : '📝';
+}
 function newTagOf(kind){
   const tags = PHOTO_TAGS[kind] || PHOTO_TAGS.work;
   const cur = S.newTags && S.newTags[kind];
@@ -998,6 +1148,8 @@ function demoPdf(id, name, size, key, y, m, d, hh, mm, by){
   return { id: id, name: name, size: size, url: 'https://example.com/field-worklog/demo/' + key, key: 'demo/' + key, createdBy: by, createdAt: t, updatedAt: t, deleted: false };
 }
 function seedWorks(){
+  const nowMs = Date.now();
+  const off = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return ymd(d); };
   return [
     {
       id: 'w_insulation', title: '배관 보온재 보수', category: 'sisul',
@@ -1084,6 +1236,34 @@ function seedWorks(){
       status: 'doc', rev: 1, archived: false,
       steps: [], tools: [],
       photoCount: 1, createdBy: '권민철', createdAt: ts(2026, 12, 10, 11, 0), updatedBy: '권민철', updatedAt: ts(2026, 12, 15, 14, 20)
+    },
+    {
+      id: 'w_todo_pump', title: '지하 2층 배수펌프 점검', category: 'todo',
+      location: '', note: '밸브 2개 교체 · 공구 챙기기',
+      status: 'open', workDate: off(0), assignee: '',
+      rev: 1, archived: false, steps: [], tools: [],
+      photoCount: 0, createdBy: '권민철', createdAt: nowMs - 5 * 3600000, updatedBy: '권민철', updatedAt: nowMs - 5 * 3600000
+    },
+    {
+      id: 'w_todo_heater', title: '동절기 열선 작동 확인 (101~105동)', category: 'todo',
+      location: '', note: '외벽 노출 배관 위주로 확인 · 주차장 입구 포함',
+      status: 'open', workDate: off(0), assignee: off(3),
+      rev: 1, archived: false, steps: [], tools: [],
+      photoCount: 0, createdBy: '권민철', createdAt: nowMs - 4 * 3600000, updatedBy: '권민철', updatedAt: nowMs - 4 * 3600000
+    },
+    {
+      id: 'w_todo_fire', title: '소화전 압력 점검표 제출', category: 'todo',
+      location: '', note: '관리사무소 제출 완료',
+      status: 'done', workDate: off(0), assignee: '',
+      rev: 2, archived: false, steps: [], tools: [],
+      photoCount: 0, createdBy: '권민철', createdAt: nowMs - 26 * 3600000, updatedBy: '권민철', updatedAt: nowMs - 3600000
+    },
+    {
+      id: 'w_todo_tank', title: '옥상 물탱크 수위 확인', category: 'todo',
+      location: '', note: '수위 정상 · 보충 필요 없음',
+      status: 'done', workDate: off(-3), assignee: '',
+      rev: 1, archived: false, steps: [], tools: [],
+      photoCount: 0, createdBy: '권민철', createdAt: nowMs - 76 * 3600000, updatedBy: '권민철', updatedAt: nowMs - 70 * 3600000
     }
   ];
 }
@@ -1477,6 +1657,7 @@ const S = {
   works: [], photos: {}, pdfs: {}, pdfSubcol: null, activeId: null, view: 'list',
   folders: clone(DEFAULT_FOLDERS), foldersDoc: null, foldersUpdatedAt: 0, foldersLoaded: false, foldersSaving: false,
   folderId: null,
+  todoMonth: null, todoSelDate: '', todoFilter: 'all', todoEditingId: null, todoBusy: {},
   q: '', showArchived: false,
   renderedFor: null, pendingRemote: false,
   localRev: 0, lastSavedAt: 0, saveTimer: null, listTimer: null, savingPromise: null,
@@ -1599,7 +1780,8 @@ function workRowHtml(w, showFolder){
   // 게시판 안에서는 지금 보고 있는 게시판이 분명하므로 배지를 생략합니다.
   const badges = [];
   if (showFolder) {
-    badges.push('<span class="row-folder ' + (kind === 'doc' ? 'doc' : 'work') + '">' + esc(f ? f.name : '시설') + '</span>');
+    const badgeCls = (f && f.id === TODO_CAT) ? 'work' : (kind === 'doc' ? 'doc' : 'work');
+    badges.push('<span class="row-folder ' + badgeCls + '">' + esc(f ? f.name : '시설') + '</span>');
   }
   // 0인 항목은 아예 적지 않습니다 (사진·PDF 모두 1 이상일 때만)
   const statParts = [];
@@ -1610,6 +1792,7 @@ function workRowHtml(w, showFolder){
     '<div class="row-title">' + esc(w.title || '제목 없음') + '</div>' +
     (noteLine ? '<div class="row-note">' + esc(noteLine) + '</div>' : '') +
     (w.location ? '<div class="row-loc">' + esc(w.location) + '</div>' : '') +
+    (isTodoDoc(w) ? '<div class="row-stats">📅 ' + esc(todoRangeLabel(w)) + (todoDone(w) ? ' · 완료' : ' · 미완료') + '</div>' : '') +
     (statParts.length ? '<div class="row-stats">' + statParts.join(' · ') + '</div>' : '') +
     '<div class="row-rev">최근 수정: ' + esc(w.updatedBy || '-') + ' · ' + fmtShort(w.updatedAt) + '</div>';
   const rowBtn = '<button type="button" class="work-row' + (active ? ' is-active' : '') + '" data-work="' + esc(w.id) + '" aria-current="' + (active ? 'true' : 'false') + '">' + inner + '</button>';
@@ -1622,6 +1805,346 @@ function workRowHtml(w, showFolder){
 function countDocsInFolder(fid){
   return S.works.filter((w) => w.archived !== true && folderIdOf(w) === fid).length;
 }
+function countOpenTodos(){
+  return S.works.filter((w) => isTodoDoc(w) && w.archived !== true && !todoDone(w)).length;
+}
+
+/* ──────────────────────────────────────────────────────────
+   v13: 해야할 일(todo) 게시판 — 월간 달력 + 체크리스트
+   · field_worklog_works 문서에 category:'todo' 로 저장합니다. (firestore.rules 변경 없음)
+     title=할 일 내용, workDate=시작일(YYYY-MM-DD), assignee=종료일(기간일 때만, 하루면 ''),
+     note=간단 메모, status='open' | 'done', archived=false
+   · 달력에서 날짜를 누르면 그 날짜(기간 일정은 기간 전체 해당)의 할 일만 걸러 보여 줍니다.
+   ────────────────────────────────────────────────────────── */
+const WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+function isTodoDoc(w){ return !!(w && w.category === TODO_CAT); }
+function todoDone(w){ return !!w && w.status === 'done'; }
+function parseYmd(s){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  const dt = new Date(y, mo - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+  return dt;
+}
+function todoDateOf(w){
+  const s = String((w && w.workDate) || '');
+  if (parseYmd(s)) return s;
+  return ymd(new Date(Number(w && w.createdAt) || Date.now()));
+}
+function todoRange(w){
+  const start = todoDateOf(w);
+  let end = parseYmd(w && w.assignee) ? w.assignee : start;
+  if (end < start) end = start;
+  return { start: start, end: end };
+}
+function todoDayLabel(s){
+  const d = parseYmd(s); if (!d) return '';
+  const now = new Date();
+  return (d.getFullYear() !== now.getFullYear() ? d.getFullYear() + '/' : '') + (d.getMonth() + 1) + '/' + d.getDate();
+}
+function todoRangeLabel(w){
+  const r = todoRange(w);
+  return r.end > r.start ? todoDayLabel(r.start) + ' ~ ' + todoDayLabel(r.end) : todoDayLabel(r.start);
+}
+function todoKorDate(s){
+  const d = parseYmd(s); if (!d) return '';
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEKDAYS_KO[d.getDay()] + ')';
+}
+function todoInRange(w, day){ const r = todoRange(w); return r.start <= day && day <= r.end; }
+function todoItems(){
+  return (S.works || []).filter((w) => isTodoDoc(w) && w.archived !== true);
+}
+function todoSort(a, b){
+  const ad = todoDone(a) ? 1 : 0, bd = todoDone(b) ? 1 : 0;
+  if (ad !== bd) return ad - bd;
+  const ar = todoRange(a), br = todoRange(b);
+  if (ar.start !== br.start) return ar.start < br.start ? -1 : 1;
+  return (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0);
+}
+function todoRowHtml(w){
+  const done = todoDone(w);
+  const memo = noteFirstLine(w.note);
+  return '<div class="todo-item' + (done ? ' is-done' : '') + '" data-id="' + esc(w.id) + '" role="listitem">' +
+    '<button type="button" class="check" role="checkbox" aria-checked="' + (done ? 'true' : 'false') + '" aria-label="' + esc((w.title || '할 일') + (done ? ' 완료 해제' : ' 완료 표시')) + '" data-act="todoToggle" data-id="' + esc(w.id) + '"><span class="box">' + CHECK_SVG + '</span></button>' +
+    '<button type="button" class="todo-main" data-act="todoEdit" data-id="' + esc(w.id) + '" aria-label="' + esc((w.title || '할 일') + ' 수정') + '">' +
+      '<span class="todo-title">' + esc(w.title || '할 일') + '</span>' +
+      '<span class="todo-meta"><span class="todo-when">📅 ' + esc(todoRangeLabel(w)) + '</span></span>' +
+      (memo ? '<span class="todo-memo">' + esc(memo) + '</span>' : '') +
+    '</button>' +
+    '<div class="todo-side">' +
+      '<button type="button" class="mini" data-act="todoEdit" data-id="' + esc(w.id) + '">수정</button>' +
+      '<button type="button" class="mini danger" data-act="todoDel" data-id="' + esc(w.id) + '">삭제</button>' +
+    '</div>' +
+  '</div>';
+}
+function renderTodoCalendar(tasks){
+  const m = (S.todoMonth && typeof S.todoMonth.getFullYear === 'function') ? S.todoMonth : new Date();
+  const y = m.getFullYear(), mo = m.getMonth();
+  $('#todoMonthLabel').textContent = y + '년 ' + (mo + 1) + '월';
+  const first = new Date(y, mo, 1);
+  const lastDay = new Date(y, mo + 1, 0);
+  const start = new Date(y, mo, 1 - first.getDay());
+  const weeks = Math.ceil((first.getDay() + lastDay.getDate()) / 7);
+  const todayStr = ymd(new Date());
+  const sel = S.todoSelDate || '';
+  let html = '';
+  for (let i = 0; i < weeks * 7; i++) {
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    const ds = ymd(d);
+    const out = d.getMonth() !== mo;
+    const dow = d.getDay();
+    const dayTasks = tasks.filter((w) => todoInRange(w, ds));
+    const periods = dayTasks.filter((w) => { const r = todoRange(w); return r.end > r.start; });
+    const singles = dayTasks.filter((w) => { const r = todoRange(w); return r.end === r.start; });
+    let inds = '';
+    periods.slice(0, 2).forEach((w) => { inds += '<span class="todo-bar' + (todoDone(w) ? ' is-done' : '') + '"></span>'; });
+    if (periods.length > 2) inds += '<span class="todo-bar-n">+' + (periods.length - 2) + '</span>';
+    if (singles.length > 3) {
+      inds += '<span class="todo-dots"><span class="todo-dot-num">' + singles.length + '</span></span>';
+    } else if (singles.length) {
+      inds += '<span class="todo-dots">' + singles.map((w) => '<span class="todo-dot' + (todoDone(w) ? ' is-done' : '') + '"></span>').join('') + '</span>';
+    }
+    const openN = dayTasks.filter((w) => !todoDone(w)).length;
+    const label = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WEEKDAYS_KO[dow] + '요일' + (dayTasks.length ? ', 할 일 ' + dayTasks.length + '건 (미완료 ' + openN + '건)' : ', 할 일 없음');
+    const cls = 'todo-day' + (out ? ' is-out' : '') + (dow === 0 ? ' is-sun' : '') + (dow === 6 ? ' is-sat' : '') + (ds === todayStr ? ' is-today' : '') + (ds === sel ? ' is-sel' : '');
+    html += '<button type="button" class="' + cls + '" data-act="todoPickDate" data-date="' + ds + '" aria-label="' + esc(label) + '" aria-pressed="' + (ds === sel ? 'true' : 'false') + '">' +
+      '<span class="dnum">' + d.getDate() + '</span>' +
+      '<span class="dinds">' + inds + '</span>' +
+    '</button>';
+  }
+  $('#todoDays').innerHTML = html;
+}
+function renderTodoView(folder){
+  $('#folderMeta').hidden = true;
+  $('#workList').hidden = true;
+  $('#todoWrap').hidden = false;
+  $('#folderTopIcon').textContent = folderIcon(folder);
+  $('#folderTopName').textContent = folder.name;
+  const now = new Date();
+  if (!S.todoMonth) S.todoMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+  if (!S.todoFilter) S.todoFilter = 'all';
+  const tasks = todoItems();
+  renderTodoCalendar(tasks);
+  const sel = S.todoSelDate || '';
+  const scope = (sel ? tasks.filter((w) => todoInRange(w, sel)) : tasks.slice()).sort(todoSort);
+  const openN = scope.filter((w) => !todoDone(w)).length;
+  const doneN = scope.length - openN;
+  const filt = S.todoFilter || 'all';
+  const list = filt === 'open' ? scope.filter((w) => !todoDone(w)) : filt === 'done' ? scope.filter((w) => todoDone(w)) : scope;
+  const bar = $('#todoSelBar');
+  if (sel) {
+    bar.innerHTML = '<span class="todo-sel-badge">📅 ' + esc(todoKorDate(sel)) + '</span>' +
+      '<span class="todo-sum">' + list.length + '건</span>' +
+      '<button type="button" class="todo-showall" data-act="todoShowAll">전체 보기</button>';
+  } else {
+    bar.innerHTML = '<span class="todo-sel-badge is-all">전체 할 일</span>' +
+      '<span class="todo-sum">미완료 ' + openN + ' · 완료 ' + doneN + '</span>' +
+      '<span class="todo-hint">날짜를 누르면 그날만</span>';
+  }
+  const chips = [['all', '전체', scope.length], ['open', '미완료', openN], ['done', '완료', doneN]];
+  $('#todoChips').innerHTML = chips.map((c) =>
+    '<button type="button" class="todo-chip' + (filt === c[0] ? ' is-on' : '') + '" role="tab" aria-selected="' + (filt === c[0] ? 'true' : 'false') + '" data-act="todoFilter" data-filter="' + c[0] + '">' + c[1] + ' <span class="todo-chip-n">' + c[2] + '</span></button>'
+  ).join('');
+  const el = $('#todoList');
+  if (!list.length) {
+    let msg = '', sub = '';
+    if (sel) {
+      if (scope.length) msg = esc(todoKorDate(sel)) + '에는 ' + (filt === 'done' ? '완료한' : '미완료') + ' 할 일이 없습니다';
+      else msg = esc(todoKorDate(sel)) + '에는 할 일이 없습니다';
+      sub = '다른 날짜를 누르거나 <b>전체 보기</b>를 눌러 보세요.';
+    } else if (filt === 'done') {
+      msg = '완료한 할 일이 없습니다'; sub = '할 일을 끝내고 동그란 체크박스를 누르면 여기에 모입니다.';
+    } else if (filt === 'open') {
+      msg = '미완료 할 일이 없습니다'; sub = '모든 할 일을 끝냈습니다!';
+    } else {
+      msg = '할 일이 없습니다'; sub = '위의 <b>＋ 할 일 추가</b>를 눌러 첫 할 일을 적어 보세요.';
+    }
+    el.innerHTML = '<div class="list-empty" style="border-top:0"><strong>' + msg + '</strong><p>' + sub + '</p></div>';
+  } else {
+    el.innerHTML = list.map(todoRowHtml).join('');
+  }
+}
+function shiftTodoMonth(dir){
+  const m = S.todoMonth || new Date();
+  const next = new Date(m.getFullYear(), m.getMonth() + dir, 1);
+  S.todoMonth = next;
+  if (S.todoSelDate) {
+    const sd = parseYmd(S.todoSelDate);
+    if (!sd || sd.getMonth() !== next.getMonth() || sd.getFullYear() !== next.getFullYear()) S.todoSelDate = '';
+  }
+  renderList();
+}
+function goTodoToday(){
+  const d = new Date();
+  S.todoMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+  S.todoSelDate = ymd(d);
+  S.todoFilter = 'all';
+  renderList();
+}
+function pickTodoDate(ds){
+  if (!parseYmd(ds)) return;
+  if (S.todoSelDate === ds) { S.todoSelDate = ''; renderList(); return; }
+  S.todoSelDate = ds;
+  const d = parseYmd(ds);
+  S.todoMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+  renderList();
+}
+function onTodoClick(e){
+  const btn = e.target.closest('[data-act]'); if (!btn) return;
+  const act = btn.dataset.act;
+  if (act === 'todoToggle') { toggleTodo(btn.dataset.id); return; }
+  if (act === 'todoEdit') { openTodoModal(btn.dataset.id); return; }
+  if (act === 'todoDel') { deleteTodo(btn.dataset.id); return; }
+  if (act === 'todoAdd') { openTodoModal(null); return; }
+  if (act === 'todoPrevMonth') { shiftTodoMonth(-1); return; }
+  if (act === 'todoNextMonth') { shiftTodoMonth(1); return; }
+  if (act === 'todoToday') { goTodoToday(); return; }
+  if (act === 'todoPickDate') { pickTodoDate(btn.dataset.date); return; }
+  if (act === 'todoShowAll') { S.todoSelDate = ''; renderList(); return; }
+  if (act === 'todoFilter') { S.todoFilter = btn.dataset.filter || 'all'; renderList(); return; }
+}
+function openTodoModal(id){
+  const w = id ? (S.works.find((x) => x.id === id && isTodoDoc(x)) || null) : null;
+  S.todoEditingId = w ? w.id : null;
+  $('#todoModalTitle').textContent = w ? '할 일 수정' : '＋ 할 일 추가';
+  $('#todoSaveBtn').textContent = w ? '저장하기' : '추가하기';
+  const r = w ? todoRange(w) : null;
+  const def = S.todoSelDate || ymd(new Date());
+  $('#tdTitle').value = w ? (w.title || '') : '';
+  $('#tdStart').value = r ? r.start : def;
+  $('#tdEnd').value = (r && r.end > r.start) ? r.end : '';
+  $('#tdNote').value = w ? (w.note || '') : '';
+  $('#tdErr').hidden = true; $('#tdErr').textContent = '';
+  $('#todoModalBack').hidden = false;
+  document.body.classList.add('no-scroll');
+  setTimeout(() => { const el = $('#tdTitle'); if (el) { try { el.focus(); } catch (e) {} } }, 60);
+}
+function closeTodoModal(){
+  $('#todoModalBack').hidden = true;
+  document.body.classList.remove('no-scroll');
+  S.todoEditingId = null;
+}
+function afterTodoSaved(start, end){
+  const d = parseYmd(start);
+  if (d) S.todoMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+  if (S.todoFilter === 'done') S.todoFilter = 'all';
+  const last = end || start;
+  if (S.todoSelDate && !(S.todoSelDate >= start && S.todoSelDate <= last)) S.todoSelDate = '';
+  renderList();
+}
+async function submitTodo(){
+  const err = $('#tdErr');
+  function fail(msg, el){ err.textContent = msg; err.hidden = false; if (el) { try { el.focus(); } catch (e) {} } }
+  const title = ($('#tdTitle').value || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+  if (!title) { fail('할 일 내용을 적어 주세요', $('#tdTitle')); return; }
+  let start = ($('#tdStart').value || '').trim();
+  if (!start) start = ymd(new Date());
+  if (!parseYmd(start)) { fail('날짜를 다시 골라 주세요', $('#tdStart')); return; }
+  let end = ($('#tdEnd').value || '').trim();
+  if (end && !parseYmd(end)) { fail('종료일을 다시 골라 주세요', $('#tdEnd')); return; }
+  if (end && end < start) { fail('종료일은 날짜보다 빠를 수 없어요', $('#tdEnd')); return; }
+  if (end === start) end = '';
+  const note = ($('#tdNote').value || '').replace(/\r\n?/g, '\n').trim().slice(0, 500);
+  const editingId = S.todoEditingId;
+  const btn = $('#todoSaveBtn');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  try {
+    if (editingId) {
+      const w = S.works.find((x) => x.id === editingId);
+      if (!w) { closeTodoModal(); return; }
+      const now = Date.now();
+      const local = clone(w);
+      local.title = title; local.workDate = start; local.assignee = end; local.note = note;
+      local.updatedAt = now; local.updatedBy = S.userName || local.updatedBy || '';
+      Object.assign(w, { title: title, workDate: start, assignee: end, note: note, updatedAt: now, updatedBy: local.updatedBy });
+      const merged = await S.store.saveWork(local, new Set(['title', 'workDate', 'assignee', 'note']), S.userName);
+      if (merged) { const cur = S.works.find((x) => x.id === editingId); if (cur) Object.assign(cur, merged); }
+      closeTodoModal();
+      afterTodoSaved(start, end);
+      showToast('할 일을 수정했습니다');
+    } else {
+      const now = Date.now();
+      const w = {
+        id: uid('w'), title: title, category: TODO_CAT, location: '', note: note,
+        status: 'open', workDate: start, assignee: end,
+        steps: [], tools: [], photoCount: 0, archived: false, rev: 0,
+        createdBy: S.userName || '', createdAt: now, updatedBy: S.userName || '', updatedAt: now
+      };
+      const saved = await S.store.saveWork(clone(w), new Set(), S.userName);
+      const add = saved || w;
+      if (!S.works.find((x) => x.id === add.id)) S.works = sortWorks([add].concat(S.works));
+      closeTodoModal();
+      afterTodoSaved(start, end);
+      showToast('할 일을 추가했습니다');
+    }
+  } catch (e) {
+    console.error('[todo] 저장 실패', e);
+    fail('저장하지 못했습니다 — 연결을 확인하고 다시 눌러 주세요', null);
+  } finally {
+    btn.disabled = false;
+  }
+}
+async function toggleTodo(id){
+  const w = S.works.find((x) => x.id === id);
+  if (!w || !isTodoDoc(w)) return;
+  S.todoBusy = S.todoBusy || {};
+  if (S.todoBusy[id]) return;
+  S.todoBusy[id] = true;
+  const prevStatus = w.status, prevUpdatedAt = w.updatedAt, prevUpdatedBy = w.updatedBy;
+  const next = todoDone(w) ? 'open' : 'done';
+  const now = Date.now();
+  const local = clone(w);
+  local.status = next;
+  local.updatedAt = now;
+  local.updatedBy = S.userName || local.updatedBy || '';
+  w.status = next; w.updatedAt = now; w.updatedBy = local.updatedBy;
+  renderList();
+  try {
+    const merged = await S.store.saveWork(local, new Set(['status']), S.userName);
+    if (merged) { const cur = S.works.find((x) => x.id === id); if (cur && cur.updatedAt === now) Object.assign(cur, merged); }
+    renderList();
+    showToast(next === 'done' ? '✓ 완료로 표시했습니다' : '미완료로 되돌렸습니다', 1500);
+  } catch (e) {
+    console.error('[todo] 체크 저장 실패', e);
+    const cur = S.works.find((x) => x.id === id);
+    if (cur && cur.updatedAt === now) { cur.status = prevStatus; cur.updatedAt = prevUpdatedAt; cur.updatedBy = prevUpdatedBy; }
+    renderList();
+    showToast('저장하지 못했습니다 — 연결을 확인하세요', 3200);
+  } finally {
+    delete S.todoBusy[id];
+  }
+}
+async function deleteTodo(id){
+  const w = S.works.find((x) => x.id === id);
+  if (!w || !isTodoDoc(w)) return;
+  const ok = await confirmModal({
+    title: '이 할 일을 삭제할까요?',
+    message: '‘' + (w.title || '할 일') + '’을(를) 목록에서 지웁니다. 실수로 지웠다면 ‘백업·관리 → 삭제한 글 보기’에서 다시 살릴 수 있어요.',
+    okLabel: '삭제', danger: true
+  });
+  if (!ok) return;
+  const now = Date.now();
+  const local = clone(w);
+  local.archived = true; local.archivedAt = now; local.archivedBy = S.userName || '';
+  local.updatedAt = now; local.updatedBy = S.userName || local.updatedBy || '';
+  const prev = { archived: w.archived, archivedAt: w.archivedAt, archivedBy: w.archivedBy, updatedAt: w.updatedAt, updatedBy: w.updatedBy };
+  w.archived = true; w.archivedAt = now; w.archivedBy = local.archivedBy; w.updatedAt = now; w.updatedBy = local.updatedBy;
+  renderList();
+  try {
+    const merged = await S.store.saveWork(local, new Set(['archived', 'archivedAt', 'archivedBy']), S.userName);
+    if (merged) { const cur = S.works.find((x) => x.id === id); if (cur && cur.updatedAt === now) Object.assign(cur, merged); }
+    renderList();
+    showToast("할 일을 삭제했습니다 — '삭제한 글 보기'에서 복구할 수 있어요", 3000);
+  } catch (e) {
+    console.error('[todo] 삭제 실패', e);
+    const cur = S.works.find((x) => x.id === id);
+    if (cur) Object.assign(cur, prev);
+    renderList();
+    showToast('삭제하지 못했습니다 — 연결을 확인하세요', 3200);
+  }
+}
 
 function renderHome(){
   const vis = visibleFolders();
@@ -1633,16 +2156,20 @@ function renderHome(){
     return;
   }
   grid.innerHTML = vis.map((f) => {
-    const n = countDocsInFolder(f.id);
-    return '<button type="button" class="folder-card" data-folder="' + esc(f.id) + '" data-kind="' + f.kind + '">' +
-      '<span class="folder-ic" aria-hidden="true">' + folderIcon(f.kind) + '</span>' +
+    const isTodo = f.id === TODO_CAT;
+    const n = isTodo ? countOpenTodos() : countDocsInFolder(f.id);
+    return '<button type="button" class="folder-card" data-folder="' + esc(f.id) + '" data-kind="' + f.kind + '"' + (isTodo ? ' data-todo="1"' : '') + '>' +
+      '<span class="folder-ic" aria-hidden="true">' + folderIcon(f) + '</span>' +
       '<span class="folder-name">' + esc(f.name) + '</span>' +
-      '<span class="folder-foot"><span class="folder-count">' + n + '개</span></span>' +
+      '<span class="folder-foot"><span class="folder-count"' + (isTodo ? ' title="미완료 할 일 ' + n + '개"' : '') + '>' + n + '개</span></span>' +
       '</button>';
   }).join('');
 }
 
 function renderFolderView(q, archivedView, folder){
+  $('#folderMeta').hidden = false;
+  $('#workList').hidden = false;
+  $('#todoWrap').hidden = true;
   let base = S.works.filter((w) => archivedView ? w.archived === true : w.archived !== true);
   let list;
   if (q) list = base.filter((w) => matchesQuery(w, q));
@@ -1657,7 +2184,7 @@ function renderFolderView(q, archivedView, folder){
   } else if (archivedView) {
     ic = '🗑'; name = '삭제한 글'; countTxt = '삭제한 글 ' + list.length + '건';
   } else {
-    ic = folderIcon(folder.kind); name = folder.name; countTxt = list.length + '건';
+    ic = folderIcon(folder); name = folder.name; countTxt = list.length + '건';
     newBtn.textContent = '＋ 새 글 올리기';
   }
   $('#folderTopIcon').textContent = ic;
@@ -1686,7 +2213,9 @@ function renderList(){
   const home = !q && !S.showArchived && !S.folderId;
   $('#homeView').hidden = !home;
   $('#folderView').hidden = home;
+  const todoMode = !home && !q && !archivedView && !!folder && folder.id === TODO_CAT;
   if (home) renderHome();
+  else if (todoMode) renderTodoView(folder);
   else renderFolderView(q, archivedView, folder);
   updateUsage();
 }
@@ -1777,7 +2306,7 @@ function renderFolderManager(){
   const wrap = $('#hiddenFoldersWrap');
   wrap.innerHTML = hidden.length
     ? '<p class="fm-section-title">숨긴 게시판</p><div class="fm-hidden-list">' + hidden.map((f) =>
-        '<div class="fm-hidden-row" data-fid="' + esc(f.id) + '"><span>' + folderIcon(f.kind) + ' ' + esc(f.name) + ' (' + countDocsInFolder(f.id) + '개)</span>' +
+        '<div class="fm-hidden-row" data-fid="' + esc(f.id) + '"><span>' + folderIcon(f) + ' ' + esc(f.name) + ' (' + countDocsInFolder(f.id) + '개)</span>' +
         '<button type="button" class="fm-btn" data-act="fmShow" style="flex:none;padding:0 12px">다시 보이기</button></div>'
       ).join('') + '</div>'
     : '';
@@ -1998,7 +2527,7 @@ function renderFolderSelect(currentId){
   const sel = $('#dFolder');
   const folders = (S.folders || []).slice();
   sel.innerHTML = folders.map((f) =>
-    '<option value="' + esc(f.id) + '">' + esc(folderIcon(f.kind) + ' ' + f.name + (f.hidden ? ' (숨김)' : '')) + '</option>'
+    '<option value="' + esc(f.id) + '">' + esc(folderIcon(f) + ' ' + f.name + (f.hidden ? ' (숨김)' : '')) + '</option>'
   ).join('');
   if (currentId && !folders.some((f) => f.id === currentId)) {
     const o = document.createElement('option'); o.value = currentId; o.textContent = currentId; sel.appendChild(o);
@@ -3019,6 +3548,16 @@ function wireEvents(){
     const row = e.target.closest('[data-work]'); if (row) openWork(row.dataset.work);
   });
   $('#newWorkBtn').addEventListener('click', createWork);
+
+  // v13: 해야할 일 (달력 · 체크리스트 · 추가/수정 시트)
+  $('#todoWrap').addEventListener('click', onTodoClick);
+  $('#todoModalClose').addEventListener('click', closeTodoModal);
+  $('#todoCancelBtn').addEventListener('click', closeTodoModal);
+  $('#todoSaveBtn').addEventListener('click', submitTodo);
+  $('#todoModalBack').addEventListener('mousedown', (e) => { if (e.target === $('#todoModalBack')) closeTodoModal(); });
+  $('#tdTitle').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitTodo(); } });
+  $('#tdStart').addEventListener('change', () => { $('#tdErr').hidden = true; });
+  $('#tdEnd').addEventListener('change', () => { $('#tdErr').hidden = true; });
   $('#showArchived').addEventListener('change', (e) => {
     S.showArchived = !!e.target.checked;
     renderList();
@@ -3106,6 +3645,10 @@ function wireEvents(){
     }
     if (!$('#adminBack').hidden) {
       if (e.key === 'Escape') closeAdminModal();
+      return;
+    }
+    if (!$('#todoModalBack').hidden) {
+      if (e.key === 'Escape') closeTodoModal();
       return;
     }
     if (!$('#folderModalBack').hidden && e.key === 'Escape') closeFolderModal();
