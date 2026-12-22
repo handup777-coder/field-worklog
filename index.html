@@ -1873,6 +1873,7 @@ function confirmModal(opts){
       inp.placeholder = opts.input.placeholder || '';
     } else { inp.hidden = true; inp.value = ''; }
     const ok = $('#modalOk'); ok.textContent = opts.okLabel || '확인'; ok.classList.toggle('is-danger', !!opts.danger);
+    const cancel = $('#modalCancel'); cancel.textContent = opts.cancelLabel || '취소';
     $('#modalBack').hidden = false;
     document.body.classList.add('no-scroll');
     setTimeout(() => { (opts.input ? inp : $('#modalCancel')).focus(); if (opts.input) inp.select(); }, 30);
@@ -3534,19 +3535,64 @@ function flushActiveSave(){
   });
 }
 function syncView(){ $('#layout').dataset.view = S.view; }
+let curHistIdx = 0;
+function initHist(){
+  curHistIdx = 0;
+  try {
+    const base = Object.assign({}, (history.state && typeof history.state === 'object') ? history.state : {}, { wlApp: true, wlIdx: 0 });
+    history.replaceState(base, '', location.pathname + location.search);
+  } catch (e) {}
+}
+function histLevel(){
+  const next = curHistIdx + 1;
+  try {
+    history.pushState({ wlApp: true, wlIdx: next }, '', location.pathname + location.search + '#nav=' + next);
+    curHistIdx = next;
+    return true;
+  } catch (e) { return false; }
+}
 function histPush(id){
-  try { history.pushState({ work: id }, '', location.pathname + location.search + '#w=' + encodeURIComponent(id)); return true; }
-  catch (e) { return false; }
+  const next = curHistIdx + 1;
+  try {
+    history.pushState({ wlApp: true, wlIdx: next, work: id }, '', location.pathname + location.search + '#w=' + encodeURIComponent(id));
+    curHistIdx = next;
+    return true;
+  } catch (e) { return false; }
 }
 function histReplace(id){
-  try { history.replaceState(id ? { work: id } : null, '', location.pathname + location.search + (id ? '#w=' + encodeURIComponent(id) : '')); return true; }
-  catch (e) { return false; }
+  try {
+    const st = { wlApp: true, wlIdx: curHistIdx };
+    if (id) st.work = id;
+    history.replaceState(st, '', location.pathname + location.search + (id ? '#w=' + encodeURIComponent(id) : (curHistIdx > 0 ? '#nav=' + curHistIdx : '')));
+    return true;
+  } catch (e) { return false; }
+}
+function exitAppNow(){
+  S.exiting = true;
+  try { window.close(); } catch (e) {}
+  const steps = curHistIdx;
+  if (steps > 0) {
+    try { history.go(-steps); } catch (e) {}
+    setTimeout(() => {
+      try { window.close(); } catch (e) {}
+      try { history.back(); } catch (e) {}
+    }, 80);
+  } else {
+    try { history.back(); } catch (e) {}
+  }
+  setTimeout(() => {
+    if (!document.hidden) {
+      S.exiting = false;
+      showToast('브라우저 탭이라 자동 종료가 안 돼요. 홈 버튼으로 나가 주세요', 3000);
+    }
+  }, 450);
 }
 
 function openWork(id, opts){
   opts = opts || {};
   const w = S.works.find((x) => x.id === id); if (!w) return;
   if (S.activeId !== id) {
+    S.dongItemSel = null;
     if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; }
     flushActiveSave();
     S.dirty = new Set();
@@ -3587,8 +3633,6 @@ function goBackFromDetail(){
   renderList();
   window.scrollTo(0, 0);
 }
-let histSeq = 0;
-function histLevel(){ histSeq++; try { history.pushState({ level: histSeq }, '', location.pathname + location.search + '#nav=' + histSeq); } catch (e) {} }
 function goUpLevel(){
   if (S.view === 'detail') {
     if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; doSave(); }
@@ -3600,16 +3644,26 @@ function goUpLevel(){
   if (S.folderId || S.showArchived) { goHome(); return true; }
   return false;
 }
-function onPopState(){
+function onPopState(e){
+  if (e && e.state && typeof e.state.wlIdx === 'number') curHistIdx = e.state.wlIdx;
+  else if (curHistIdx > 0) curHistIdx--;
   if (S.exiting) return;
   // 뒤로가기/스와이프는 한 단계씩만 올라가고, 메인에서는 종료를 물어봅니다.
-  histLevel();
-  if (goUpLevel()) return;
+  if (goUpLevel()) {
+    if (curHistIdx === 0) histLevel();
+    return;
+  }
   if (S.exitAsking) return;
   S.exitAsking = true;
-  confirmModal({ title: '설비노트를 종료할까요?', body: '메인 화면에서 뒤로가기를 눌렀어요.', okText: '종료', cancelText: '계속 보기' }).then((ok) => {
+  confirmModal({
+    title: '설비노트를 종료할까요?',
+    message: '메인 화면에서 뒤로가기를 눌렀어요.',
+    okLabel: '종료',
+    cancelLabel: '계속 보기'
+  }).then((ok) => {
     S.exitAsking = false;
-    if (ok) { S.exiting = true; try { history.go(-(histSeq + 2)); } catch (e) { history.back(); } }
+    if (ok) { exitAppNow(); }
+    else { histLevel(); }
   });
 }
 
@@ -4633,11 +4687,15 @@ function wireEvents(){
     if (!$('#folderModalBack').hidden && e.key === 'Escape') closeFolderModal();
   });
   window.addEventListener('popstate', onPopState);
-  histLevel();
+  initHist();
   // 갤럭시 제스처 뒤로가기는 사용자 터치 없이 쌓은 기록을 건너뛰므로,
-  // 첫 터치 때 단계 기록을 다시 쌓아 둡니다.
+  // 첫 터치 때 단계 기록 1칸을 쌓아 둡니다.
   let histArmed = false;
-  const armHist = () => { if (histArmed) return; histArmed = true; histLevel(); histLevel(); };
+  const armHist = () => {
+    if (histArmed) return;
+    histArmed = true;
+    if (curHistIdx === 0) histLevel();
+  };
   document.addEventListener('pointerdown', armHist, { passive: true });
   document.addEventListener('touchstart', armHist, { passive: true });
   window.addEventListener('beforeunload', () => {
