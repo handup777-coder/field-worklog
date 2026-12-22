@@ -556,11 +556,11 @@ svg{flex:none;}
 
 /* ── v16: 동별 현황 (동 → 라인) ── */
 .dong-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px;}
-.dong-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:104px;padding:14px 12px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;}
+.dong-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:96px;padding:16px 14px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;}
 .dong-card:active{transform:scale(.985);}
 .dong-ic{font-size:24px;line-height:1;}
-.dong-name{font-size:21px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);word-break:keep-all;}
-.dong-sub{margin-top:auto;font-size:14px;font-weight:700;color:var(--muted);}
+.dong-name{font-size:27px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);word-break:keep-all;}
+.dong-sub{margin-top:auto;font-size:15.5px;font-weight:700;color:var(--muted);}
 .dong-head{display:flex;align-items:center;gap:8px;padding:12px 14px 4px;}
 .dong-back{height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15.5px;font-weight:800;color:var(--accent);}
 .dong-head-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;}
@@ -2649,7 +2649,6 @@ function renderDongView(folder){
       const pn = b.lines.reduce((n, x) => n + (x.doc ? pdfCountOf(x.doc) : 0), 0);
       const extra = [pc ? '사진 ' + pc + '장' : '', pn ? 'PDF ' + pn + '개' : ''].filter(Boolean).join(' · ');
       return '<button type="button" class="dong-card" data-dong="' + esc(b.name) + '">' +
-        '<span class="dong-ic" aria-hidden="true">🏢</span>' +
         '<span class="dong-name">' + esc(b.name) + '</span>' +
         '<span class="dong-sub">라인 ' + b.lines.length + '개' + (extra ? ' · ' + extra : '') + '</span></button>';
     }).join('') + '</div>';
