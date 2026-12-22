@@ -392,8 +392,6 @@ svg{flex:none;}
 .kind-pill.work{background:var(--accent-tint);border-color:var(--accent-line);color:var(--accent-strong);}
 .kind-pill.doc{background:var(--amber-tint);border-color:var(--amber-line);color:var(--amber);}
 .folder-count{margin-left:auto;font-size:14.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
-.btn-add-folder{display:flex;align-items:center;justify-content:center;width:100%;height:52px;margin-top:10px;border:1.5px dashed var(--accent-line);border-radius:12px;background:transparent;font-size:16.5px;font-weight:800;color:var(--accent);}
-.btn-add-folder:hover{background:var(--accent-tint);}
 
 .folder-top{display:flex;align-items:center;gap:4px;padding:4px 10px 0 6px;min-height:54px;}
 .folder-back{display:inline-flex;align-items:center;gap:1px;height:48px;padding:0 8px 0 4px;border:0;border-radius:8px;background:transparent;font-size:16px;font-weight:800;color:var(--accent);flex:none;}
@@ -441,6 +439,16 @@ svg{flex:none;}
   .layout[data-view="list"] .detail-pane{display:none;}
   .layout[data-view="detail"] .list-pane{display:none;}
   .detail-empty{display:none !important;}
+}
+
+/* ── v11: 모바일 상단 헤더 2줄 배치 — 앱 이름이 한 글자도 잘리지 않게 ── */
+@media (max-width:899px){
+  :root{--bar-h:92px;}
+  .topbar{height:auto;flex-wrap:wrap;align-items:center;row-gap:4px;padding:8px 12px;}
+  .brand{width:100%;}
+  .brand-mark{width:26px;height:26px;}
+  .brand-name{font-size:18px;line-height:1.25;overflow:visible;text-overflow:clip;}
+  .topbar-right{width:100%;margin-left:0;justify-content:space-between;}
 }
 
 /* ── PC: master-detail ──────────────────── */
@@ -523,7 +531,6 @@ svg{flex:none;}
           </div>
         </div>
         <div class="folder-grid" id="folderGrid"></div>
-        <button type="button" class="btn-add-folder" id="addFolderQuickBtn">＋ 새 게시판 만들기</button>
       </div>
 
       <div class="folder-view" id="folderView" hidden>
@@ -1646,7 +1653,7 @@ function renderHome(){
     return '<button type="button" class="folder-card" data-folder="' + esc(f.id) + '" data-kind="' + f.kind + '">' +
       '<span class="folder-ic" aria-hidden="true">' + folderIcon(f.kind) + '</span>' +
       '<span class="folder-name">' + esc(f.name) + '</span>' +
-      '<span class="folder-foot"><span class="kind-pill ' + f.kind + '">' + folderKindLabel(f.kind) + '</span><span class="folder-count">' + n + '개</span></span>' +
+      '<span class="folder-foot"><span class="folder-count">' + n + '개</span></span>' +
       '</button>';
   }).join('');
 }
@@ -2988,6 +2995,14 @@ async function startApp(){
 
 function wireEvents(){
   // 상단
+  // v11: 상단 헤더 실제 높이를 --bar-h에 반영 (모바일 2줄 헤더에서도 상세 화면 상단 고정 위치가 겹치지 않게)
+  const topbarEl = document.querySelector('#shell .topbar');
+  if (topbarEl && 'ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      const h = Math.round(topbarEl.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--bar-h', h + 'px');
+    }).observe(topbarEl);
+  }
   $('#userBtn').addEventListener('click', () => openNameModal(false));
   $('#nameStart').addEventListener('click', submitName);
   $('#nameCancel').addEventListener('click', closeNameModal);
@@ -3001,7 +3016,6 @@ function wireEvents(){
   });
   $('#folderBackBtn').addEventListener('click', goHome);
   $('#folderManageBtn').addEventListener('click', () => requestFolderAdmin(false));
-  $('#addFolderQuickBtn').addEventListener('click', () => requestFolderAdmin(true));
   $('#adminCancel').addEventListener('click', closeAdminModal);
   $('#adminOk').addEventListener('click', submitAdminPin);
   $('#adminBack').addEventListener('mousedown', (e) => { if (e.target === $('#adminBack')) closeAdminModal(); });

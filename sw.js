@@ -22,7 +22,9 @@
 // v10: 하단 고정 액션 바 제거(본문의 사진·파일 버튼과 중복), PDF 첨부 → '파일 첨부'
 //      점선 '파일 올리기' 박스 1개로 단순화(현재 PDF 지원 · 최대 25MB),
 //      내용 placeholder에 유튜브 링크 안내 추가.
-const CACHE_NAME = 'field-worklog-v10';
+// v11: 홈 초간단 정리 — 모바일 상단 헤더 2줄 배치(앱 이름 안 잘림),
+//      게시판 카드의 글·사진/글·사진·PDF 배지 제거, 홈 아래 '＋ 새 게시판 만들기' 버튼 제거(게시판 관리 모달에 유지).
+const CACHE_NAME = 'field-worklog-v11';
 const ASSETS = [
   './',
   './index.html',
