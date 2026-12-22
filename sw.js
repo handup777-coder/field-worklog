@@ -36,7 +36,11 @@
 //      확정 뒤 다른 날 톡=새 선택. '♾️ 기한 없음 (무제한)' 토글(달력 흐리게, workDate=''·assignee='').
 //      기한 없음 할 일은 달력 점 없이 목록 전체 보기에 항상 표시(정렬: 미완료→날짜순→기한 없음→완료).
 //      firestore.rules 변경 없음(빈 문자열 workDate·assignee는 기존 규칙 허용).
-const CACHE_NAME = 'field-worklog-v14';
+// v15: 글 상세(내용 아래)와 '해야할 일' 추가·수정 시트(간단 메모 아래)에 '🤖 AI 의견 받기' 버튼 —
+//      Cloudflare Worker POST /ai-feedback 으로 { board, title, location, workDate, note }를 보내
+//      AI 의견을 연한 초록 카드(줄바꿈 보존)에 보여 주고 '복사'·'내용에 추가'/'메모에 넣기'·'닫기' 제공.
+//      429는 '오늘 무료 한도를 다 썼어요. 내일 다시 이용해 주세요.' 안내. firestore.rules 변경 없음.
+const CACHE_NAME = 'field-worklog-v15';
 const ASSETS = [
   './',
   './index.html',
