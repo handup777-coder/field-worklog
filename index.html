@@ -115,6 +115,7 @@ svg{flex:none;}
 .track{display:block;width:46px;height:4px;border-radius:2px;background:var(--line);overflow:hidden;}
 .track i{display:block;height:100%;background:var(--accent);border-radius:2px;}
 .row-title{font-size:18.5px;font-weight:800;line-height:1.35;letter-spacing:-0.02em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+.row-note{margin-top:3px;font-size:15px;line-height:1.45;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .row-loc{margin-top:3px;font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .row-stats{margin-top:6px;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.45;word-break:keep-all;}
 .row-rev{margin-top:3px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -1638,6 +1639,15 @@ function matchesQuery(w, q){
   return q.split(/\s+/).filter(Boolean).every((tok) => hay.indexOf(tok) >= 0);
 }
 
+function noteFirstLine(note){
+  const lines = String(note == null ? '' : note).replace(/\r\n?/g, '\n').split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const t = lines[i].replace(/\s+/g, ' ').trim();
+    if (t) return t;
+  }
+  return '';
+}
+
 function workRowHtml(w, showFolder){
   const kind = kindOfDoc(w);
   const f = folderOfDoc(w);
@@ -1646,21 +1656,33 @@ function workRowHtml(w, showFolder){
   const pct = steps.length ? Math.round(done / steps.length * 100) : 0;
   const active = w.id === S.activeId;
   const pc = Number(w.photoCount) || 0;
-  let badges = '<div class="row-badges">';
-  if (showFolder) badges += '<span class="row-folder ' + (kind === 'doc' ? 'doc' : 'work') + '">' + esc(f ? f.name : '시설') + '</span>';
-  if (kind === 'work') {
-    badges += '<span class="row-prog"><span class="row-prog-txt">완료 ' + done + '/' + steps.length + '</span><span class="track"><i style="width:' + pct + '%"></i></span></span>';
-  } else {
-    badges += '<span class="kind-pill doc">자료</span>';
+  const pn = kind === 'doc' ? pdfCountOf(w) : 0;
+  // 게시판 스타일 목록: 여러 폴더가 섞여 보일 때(전체 검색·보관함)만 폴더명·유형 배지,
+  // 폴더 안에서는 지금 보고 있는 폴더가 분명하므로 배지를 생략합니다.
+  const badges = [];
+  if (showFolder) {
+    badges.push('<span class="row-folder ' + (kind === 'doc' ? 'doc' : 'work') + '">' + esc(f ? f.name : '시설') + '</span>');
+    badges.push('<span class="kind-pill ' + kind + '">' + folderKindLabel(kind) + '</span>');
   }
-  badges += '</div>';
-  const stats = kind === 'work'
-    ? ('공정 ' + steps.length + ' · 공구 ' + tools.length + ' · 사진 ' + pc + '장')
-    : ('사진 ' + pc + '장 · PDF ' + pdfCountOf(w) + '개');
-  const inner = badges +
+  if (kind === 'work' && steps.length) {
+    badges.push('<span class="row-prog"><span class="row-prog-txt">완료 ' + done + '/' + steps.length + '</span><span class="track"><i style="width:' + pct + '%"></i></span></span>');
+  }
+  // 0인 항목은 아예 적지 않습니다 (사진·PDF·공정·공구 모두 1 이상일 때만)
+  const statParts = [];
+  if (kind === 'work') {
+    if (steps.length) statParts.push('공정 ' + steps.length);
+    if (tools.length) statParts.push('공구 ' + tools.length);
+    if (pc > 0) statParts.push('사진 ' + pc + '장');
+  } else {
+    if (pc > 0) statParts.push('사진 ' + pc + '장');
+    if (pn > 0) statParts.push('PDF ' + pn + '개');
+  }
+  const noteLine = noteFirstLine(w.note);
+  const inner = (badges.length ? '<div class="row-badges">' + badges.join('') + '</div>' : '') +
     '<div class="row-title">' + esc(w.title || '제목 없음') + '</div>' +
+    (noteLine ? '<div class="row-note">' + esc(noteLine) + '</div>' : '') +
     (w.location ? '<div class="row-loc">' + esc(w.location) + '</div>' : '') +
-    '<div class="row-stats">' + stats + '</div>' +
+    (statParts.length ? '<div class="row-stats">' + statParts.join(' · ') + '</div>' : '') +
     '<div class="row-rev">최근 수정: ' + esc(w.updatedBy || '-') + ' · ' + fmtShort(w.updatedAt) + '</div>';
   const rowBtn = '<button type="button" class="work-row' + (active ? ' is-active' : '') + '" data-work="' + esc(w.id) + '" aria-current="' + (active ? 'true' : 'false') + '">' + inner + '</button>';
   if (w.archived === true) {

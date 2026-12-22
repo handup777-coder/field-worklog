@@ -11,7 +11,9 @@
 // v6: 폴더식 첫 화면(팀 공유 폴더: field_worklog_works/__folders_config__),
 //     폴더 관리(추가·이름 수정·양식 변경·순서·숨김), 작업 글/자료 글 양식 분리,
 //     전체 검색 폴더 배지, HEIC 안내 문구.
-const CACHE_NAME = 'field-worklog-v6';
+// v7: 목록 게시판화 — 0개 항목(사진 0장·PDF 0개·공정 0·공구 0) 숨김,
+//     제목 아래 메모 첫 줄 미리보기, 폴더 안에서는 중복 유형 배지 생략.
+const CACHE_NAME = 'field-worklog-v7';
 const ASSETS = [
   './',
   './index.html',
