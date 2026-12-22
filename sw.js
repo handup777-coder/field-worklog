@@ -25,14 +25,16 @@
 // v11: 홈 초간단 정리 — 모바일 상단 헤더 2줄 배치(앱 이름 안 잘림),
 //      게시판 카드의 글·사진/글·사진·PDF 배지 제거, 홈 아래 '＋ 새 게시판 만들기' 버튼 제거(게시판 관리 모달에 유지),
 //      로고를 강서 힐스테이트 버건디(#6e1e1b) 필기체 H 마크로 교체(헤더·잠금·이름 모달 + icon-192/512.png).
-const CACHE_NAME = 'field-worklog-v11';
+// v12: 아이콘 캐시 우회를 위해 H 마크 파일명을 hillstate-192/512.png로 새로 배포,
+//      글·사진 / 글·사진·PDF 게시판 양식 구분 제거 — 모든 게시판에서 글·사진·PDF를 함께 올림.
+const CACHE_NAME = 'field-worklog-v12';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './firebase-config.js',
-  './icon-192.png',
-  './icon-512.png'
+  './hillstate-192.png',
+  './hillstate-512.png'
 ];
 
 self.addEventListener('install', (event) => {

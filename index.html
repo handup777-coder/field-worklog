@@ -9,8 +9,8 @@
 <meta name="description" content="강서 힐스테이트 작업 기록 · 설비 정보 · 현장 팁을 팀원과 함께 모으는 노트">
 <title>강서 힐스테이트 설비노트</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./hillstate-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./hillstate-192.png">
 <style>
 :root{
   --bg:#f1efe9;
@@ -388,9 +388,6 @@ svg{flex:none;}
 .folder-card[data-kind="doc"] .folder-ic{background:var(--amber-tint);color:var(--amber);}
 .folder-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
 .folder-foot{display:flex;align-items:center;gap:6px;margin-top:auto;width:100%;}
-.kind-pill{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:999px;font-size:13px;font-weight:800;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);white-space:nowrap;}
-.kind-pill.work{background:var(--accent-tint);border-color:var(--accent-line);color:var(--accent-strong);}
-.kind-pill.doc{background:var(--amber-tint);border-color:var(--amber-line);color:var(--amber);}
 .folder-count{margin-left:auto;font-size:14.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
 
 .folder-top{display:flex;align-items:center;gap:4px;padding:4px 10px 0 6px;min-height:54px;}
@@ -417,7 +414,6 @@ svg{flex:none;}
 .fm-row{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);}
 .fm-top{display:flex;align-items:center;gap:8px;}
 .fm-name{flex:1;min-width:0;height:48px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:17px;font-weight:800;color:var(--ink);}
-.fm-kind{height:48px;padding:0 6px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14.5px;font-weight:700;color:var(--ink);flex:none;}
 .fm-actions{display:flex;gap:6px;}
 .fm-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;}
 .fm-btn:disabled{opacity:.4;pointer-events:none;}
@@ -428,9 +424,6 @@ svg{flex:none;}
 .fm-hidden-row span{flex:1;min-width:0;font-size:15.5px;font-weight:700;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .folder-form{grid-template-columns:1fr;}
 .folder-form .if-name{grid-column:auto;}
-.kind-pick{display:flex;flex-direction:column;gap:6px;}
-.kind-opt{display:flex;align-items:center;height:52px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-size:16px;font-weight:800;color:var(--ink-2);text-align:left;}
-.kind-opt.is-on{border-color:var(--accent);background:var(--accent-tint);color:var(--accent-strong);}
 .folder-new-btn{width:100%;}
 @media (min-width:600px){.sheet-back{align-items:center;padding:20px;}.sheet{border-radius:16px;}}
 
@@ -485,7 +478,7 @@ svg{flex:none;}
 <!-- 팀 접근 코드(PIN) 화면: firebase-config.js에 accessPin을 넣었을 때만 먼저 보입니다 -->
 <section class="lock" id="lockScreen" hidden aria-labelledby="lockTitle">
   <div class="lock-box">
-    <img class="lock-mark" src="./icon-192.png" alt="" aria-hidden="true" width="36" height="36">
+    <img class="lock-mark" src="./hillstate-192.png" alt="" aria-hidden="true" width="36" height="36">
     <h1 id="lockTitle">강서 힐스테이트 설비노트</h1>
     <p>팀에서 받은 접근 코드를 입력하세요.</p>
     <input id="pinInput" class="pin-input" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="••••" aria-label="팀 접근 코드">
@@ -497,7 +490,7 @@ svg{flex:none;}
 <div id="shell" hidden>
   <header class="topbar">
     <div class="brand">
-      <img class="brand-mark" src="./icon-192.png" alt="" aria-hidden="true" width="28" height="28">
+      <img class="brand-mark" src="./hillstate-192.png" alt="" aria-hidden="true" width="28" height="28">
       <span class="brand-name">강서 힐스테이트 설비노트</span>
     </div>
     <div class="topbar-right">
@@ -573,11 +566,10 @@ svg{flex:none;}
         <div class="empty-inner">
           <p class="empty-kicker">강서 힐스테이트 설비노트</p>
           <h2>게시판을 고르고 글을 보세요</h2>
-          <p class="empty-desc">왼쪽 <b>게시판</b>을 누르면 그 안의 글이 열립니다. 게시판에는 글과 사진을 올리고, PDF 게시판에서는 안내문·도면 PDF도 함께 올립니다.</p>
+          <p class="empty-desc">왼쪽 <b>게시판</b>을 누르면 그 안의 글이 열립니다. 어느 게시판이든 글·사진과 함께 안내문·도면 PDF도 올릴 수 있습니다.</p>
           <dl class="empty-stats">
             <div><dt>전체 글</dt><dd id="statWorks">0</dd></div>
             <div><dt>게시판</dt><dd id="statFolders">0</dd></div>
-            <div><dt>PDF 글</dt><dd id="statDocs">0</dd></div>
           </dl>
           <p class="empty-hint">새 글은 왼쪽 <strong>게시판 안</strong>의 <strong>＋ 새 글 올리기</strong> 버튼으로 시작합니다.</p>
         </div>
@@ -662,7 +654,7 @@ svg{flex:none;}
 <!-- 첫 실행 · 이름 바꾸기 모달 -->
 <div class="name-back" id="nameBack" hidden>
   <div class="name-modal" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
-    <img class="name-mark" src="./icon-192.png" alt="" aria-hidden="true" width="46" height="46">
+    <img class="name-mark" src="./hillstate-192.png" alt="" aria-hidden="true" width="46" height="46">
     <h2 id="nameTitle">성함을 입력해 주세요</h2>
     <p id="nameDesc">적는 글·사진 옆에 이 이름이 기록됩니다. 나중에 오른쪽 위 이름을 눌러 언제든 바꿀 수 있어요.</p>
     <input id="nameInput" class="name-input" type="text" placeholder="예: 홍길동" maxlength="20" autocomplete="name" enterkeyhint="done" aria-label="성함">
@@ -714,10 +706,6 @@ svg{flex:none;}
       <button type="button" class="btn-primary folder-new-btn" id="newFolderBtn">＋ 새 게시판 만들기</button>
       <div class="inline-form folder-form" id="folderForm" hidden>
         <input id="nfName" class="if-name" type="text" placeholder="게시판 이름 (예: 전기)" autocomplete="off" aria-label="새 게시판 이름" maxlength="12">
-        <div class="kind-pick" role="radiogroup" aria-label="게시판 양식">
-          <button type="button" class="kind-opt is-on" id="nfKindWork" data-kind="work" role="radio" aria-checked="true">📝 글·사진</button>
-          <button type="button" class="kind-opt" id="nfKindDoc" data-kind="doc" role="radio" aria-checked="false">📄 글·사진·PDF</button>
-        </div>
         <div class="if-actions">
           <button type="button" class="btn-line" id="nfCancel">취소</button>
           <button type="button" class="btn-primary sm" id="nfAdd">만들기</button>
@@ -877,7 +865,7 @@ function sanitizeFolders(arr){
     const name = sanitizeFolderName(f.name);
     if (!id || !name) return;
     if (out.some((x) => x.id === id)) return;
-    out.push({ id: id, name: name, kind: f.kind === 'doc' ? 'doc' : 'work', hidden: !!f.hidden });
+    out.push({ id: id, name: name, kind: f.kind === 'work' ? 'work' : 'doc', hidden: !!f.hidden });
   });
   return out.slice(0, 30);
 }
@@ -904,7 +892,6 @@ function kindOfDoc(w){
   if (f) return f.kind === 'doc' ? 'doc' : 'work';
   return (w && w.status === 'doc') ? 'doc' : 'work';
 }
-function folderKindLabel(kind){ return kind === 'doc' ? '글·사진·PDF' : '글·사진'; }
 function folderIcon(kind){ return kind === 'doc' ? '📄' : '📝'; }
 function newTagOf(kind){
   const tags = PHOTO_TAGS[kind] || PHOTO_TAGS.work;
@@ -1489,7 +1476,7 @@ const S = {
   userName: '',
   works: [], photos: {}, pdfs: {}, pdfSubcol: null, activeId: null, view: 'list',
   folders: clone(DEFAULT_FOLDERS), foldersDoc: null, foldersUpdatedAt: 0, foldersLoaded: false, foldersSaving: false,
-  folderId: null, newFolderKind: 'work',
+  folderId: null,
   q: '', showArchived: false,
   renderedFor: null, pendingRemote: false,
   localRev: 0, lastSavedAt: 0, saveTimer: null, listTimer: null, savingPromise: null,
@@ -1583,8 +1570,7 @@ function setModeChip(mode, text){
 
 function workHaystack(w){
   const f = folderOfDoc(w);
-  const kind = kindOfDoc(w);
-  const parts = [w.title, w.category, f ? f.name : '', folderKindLabel(kind), w.location, w.note];
+  const parts = [w.title, w.category, f ? f.name : '', w.location, w.note];
   (w.pdfs || []).forEach((p) => { if (p && !p.deleted) parts.push(p.name); });
   return parts.filter(Boolean).join(' ').toLowerCase();
 }
@@ -1609,12 +1595,11 @@ function workRowHtml(w, showFolder){
   const active = w.id === S.activeId;
   const pc = Number(w.photoCount) || 0;
   const pn = pdfCountOf(w);
-  // 게시판 스타일 목록: 여러 게시판이 섞여 보일 때(전체 검색·삭제한 글)만 게시판명·유형 배지,
+  // 게시판 스타일 목록: 여러 게시판이 섞여 보일 때(전체 검색·삭제한 글)만 게시판명 배지,
   // 게시판 안에서는 지금 보고 있는 게시판이 분명하므로 배지를 생략합니다.
   const badges = [];
   if (showFolder) {
     badges.push('<span class="row-folder ' + (kind === 'doc' ? 'doc' : 'work') + '">' + esc(f ? f.name : '시설') + '</span>');
-    badges.push('<span class="kind-pill ' + kind + '">' + folderKindLabel(kind) + '</span>');
   }
   // 0인 항목은 아예 적지 않습니다 (사진·PDF 모두 1 이상일 때만)
   const statParts = [];
@@ -1672,7 +1657,7 @@ function renderFolderView(q, archivedView, folder){
   } else if (archivedView) {
     ic = '🗑'; name = '삭제한 글'; countTxt = '삭제한 글 ' + list.length + '건';
   } else {
-    ic = folderIcon(folder.kind); name = folder.name; countTxt = list.length + '건 · ' + folderKindLabel(folder.kind);
+    ic = folderIcon(folder.kind); name = folder.name; countTxt = list.length + '건';
     newBtn.textContent = '＋ 새 글 올리기';
   }
   $('#folderTopIcon').textContent = ic;
@@ -1780,10 +1765,6 @@ function renderFolderManager(){
     return '<div class="fm-row" data-fid="' + esc(f.id) + '">' +
       '<div class="fm-top">' +
         '<input class="fm-name" type="text" value="' + esc(f.name) + '" maxlength="12" aria-label="게시판 이름" autocomplete="off">' +
-        '<select class="fm-kind" aria-label="게시판 양식">' +
-          '<option value="work"' + (f.kind !== 'doc' ? ' selected' : '') + '>📝 글·사진</option>' +
-          '<option value="doc"' + (f.kind === 'doc' ? ' selected' : '') + '>📄 글·사진·PDF</option>' +
-        '</select>' +
       '</div>' +
       '<div class="fm-actions">' +
         '<button type="button" class="fm-btn" data-act="fmUp"' + (i === 0 ? ' disabled' : '') + '>↑ 위로</button>' +
@@ -1796,11 +1777,11 @@ function renderFolderManager(){
   const wrap = $('#hiddenFoldersWrap');
   wrap.innerHTML = hidden.length
     ? '<p class="fm-section-title">숨긴 게시판</p><div class="fm-hidden-list">' + hidden.map((f) =>
-        '<div class="fm-hidden-row" data-fid="' + esc(f.id) + '"><span>' + folderIcon(f.kind) + ' ' + esc(f.name) + ' · ' + folderKindLabel(f.kind) + ' (' + countDocsInFolder(f.id) + '개)</span>' +
+        '<div class="fm-hidden-row" data-fid="' + esc(f.id) + '"><span>' + folderIcon(f.kind) + ' ' + esc(f.name) + ' (' + countDocsInFolder(f.id) + '개)</span>' +
         '<button type="button" class="fm-btn" data-act="fmShow" style="flex:none;padding:0 12px">다시 보이기</button></div>'
       ).join('') + '</div>'
     : '';
-  $('#fmHint').textContent = '🔒 관리자 전용 — 게시판 이름·양식을 바꾸면 바로 팀 전체에 저장됩니다. 숨긴 게시판의 글은 지워지지 않고 전체 검색에서 찾을 수 있어요.';
+  $('#fmHint').textContent = '🔒 관리자 전용 — 게시판 이름·순서를 바꾸면 바로 팀 전체에 저장됩니다. 숨긴 게시판의 글은 지워지지 않고 전체 검색에서 찾을 수 있어요.';
 }
 /* ── 관리자 번호(PIN) 확인 — 폴더 관리에만 적용 ─────────── */
 function adminPinFallback(pin){
@@ -1871,21 +1852,10 @@ function closeFolderModal(){
 }
 function hideNewFolderForm(){ $('#folderForm').hidden = true; $('#newFolderBtn').hidden = false; }
 function showNewFolderForm(){
-  S.newFolderKind = 'work';
   $('#nfName').value = '';
   $('#folderForm').hidden = false;
   $('#newFolderBtn').hidden = true;
-  updateNewFolderKindUI();
   setTimeout(() => { const el = $('#nfName'); if (el) { try { el.focus(); } catch (e) {} } }, 40);
-}
-function updateNewFolderKindUI(){
-  const mk = S.newFolderKind === 'doc' ? 'doc' : 'work';
-  [$('#nfKindWork'), $('#nfKindDoc')].forEach((b) => {
-    if (!b) return;
-    const on = b.dataset.kind === mk;
-    b.classList.toggle('is-on', on);
-    b.setAttribute('aria-checked', on ? 'true' : 'false');
-  });
 }
 function addFolderFromForm(){
   const name = sanitizeFolderName($('#nfName').value);
@@ -1898,13 +1868,14 @@ function addFolderFromForm(){
     if (cand.length <= 20 && !folderById(cand)) { id = cand; break; }
   }
   if (!id) { showToast('게시판을 만들지 못했습니다 — 다시 눌러 주세요'); return; }
-  const kind = S.newFolderKind === 'doc' ? 'doc' : 'work';
-  S.folders.push({ id: id, name: name, kind: kind, hidden: false });
+  // v12: 게시판 양식 구분이 없어져 모든 게시판이 글·사진·PDF를 함께 받습니다.
+  // kind 필드는 Firestore·백업 호환을 위해 남겨 두고 기본값 'doc'으로 저장합니다.
+  S.folders.push({ id: id, name: name, kind: 'doc', hidden: false });
   persistFolders();
   hideNewFolderForm();
   renderFolderManager();
   renderList();
-  showToast('‘' + name + '’ 게시판을 만들었습니다 (' + folderKindLabel(kind) + ')');
+  showToast('‘' + name + '’ 게시판을 만들었습니다');
 }
 function renameFolder(fid, raw){
   const f = folderById(fid); if (!f) return;
@@ -1919,17 +1890,6 @@ function renameFolder(fid, raw){
   renderList();
   if (S.activeId) { const w = activeWork(); if (w) renderFolderSelect(folderIdOf(w)); }
   showToast('게시판 이름을 ‘' + old + '’에서 ‘' + name + '’(으)로 바꿨습니다');
-}
-function setFolderKind(fid, kind){
-  const f = folderById(fid); if (!f) return;
-  const k = kind === 'doc' ? 'doc' : 'work';
-  if (f.kind === k) return;
-  f.kind = k;
-  persistFolders();
-  renderFolderManager();
-  renderList();
-  if (S.activeId) { const w = activeWork(); if (w && folderIdOf(w) === fid) renderDetailState(); }
-  showToast('‘' + f.name + '’ 게시판 양식을 ' + folderKindLabel(k) + '(으)로 바꿨습니다');
 }
 function moveFolder(fid, dir){
   const visIdx = S.folders.map((f, i) => f.hidden ? -1 : i).filter((i) => i >= 0);
@@ -2012,7 +1972,6 @@ function renderDetailEmpty(){
   const live = S.works.filter((w) => w.archived !== true);
   $('#statWorks').textContent = live.length;
   $('#statFolders').textContent = visibleFolders().length;
-  $('#statDocs').textContent = live.filter((w) => kindOfDoc(w) === 'doc').length;
 }
 function updateRevLine(){
   const w = activeWork(); if (!w) return;
@@ -2072,7 +2031,8 @@ function renderDetailState(){
   const kind = kindOfDoc(w);
   const fid = folderIdOf(w);
   $('#detailBody').dataset.kind = kind;
-  $('#secPdfs').hidden = kind !== 'doc';
+  // v12: 양식 구분 없이 모든 글에서 파일 첨부(PDF)를 올릴 수 있습니다.
+  $('#secPdfs').hidden = false;
   renderFolderSelect(fid);
   $('#dTitle').value = w.title || '';
   $('#dLocation').value = w.location || '';
@@ -2114,7 +2074,6 @@ function autosizeAll(root){
 
 function renderPhotos(){
   const w = activeWork(); if (!w) return;
-  const kind = kindOfDoc(w);
   const photos = S.photos[w.id] || [];
   const grid = $('#photoGrid');
   if (!photos.length) {
@@ -2126,7 +2085,7 @@ function renderPhotos(){
         '<button type="button" class="photo-thumb" data-act="openPhoto" aria-label="' + esc(p.caption || '사진') + ' 크게 보기"><img src="' + (p.thumb || p.data || '') + '" alt="' + esc(p.caption || '사진') + '" loading="lazy"></button>' +
         '<figcaption class="photo-cap">' +
           '<div class="photo-row">' +
-            '<textarea class="auto photo-caption" rows="1" data-f="caption" placeholder="' + (kind === 'doc' ? '설명 한 줄 (예: 101동 현관 안내문)' : '설명 한 줄 (선택)') + '" aria-label="사진 설명" maxlength="200">' + esc(p.caption || '') + '</textarea>' +
+            '<textarea class="auto photo-caption" rows="1" data-f="caption" placeholder="설명 한 줄 (선택)" aria-label="사진 설명" maxlength="200">' + esc(p.caption || '') + '</textarea>' +
             '<button type="button" class="icon-btn" data-act="photoDel" aria-label="사진 빼기">' + X_SVG + '</button>' +
           '</div>' +
         '</figcaption>' +
@@ -3026,9 +2985,6 @@ function wireEvents(){
   $('#nfCancel').addEventListener('click', hideNewFolderForm);
   $('#nfAdd').addEventListener('click', addFolderFromForm);
   $('#nfName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addFolderFromForm(); } });
-  [$('#nfKindWork'), $('#nfKindDoc')].forEach((b) => {
-    if (b) b.addEventListener('click', () => { S.newFolderKind = b.dataset.kind === 'doc' ? 'doc' : 'work'; updateNewFolderKindUI(); });
-  });
   $('#folderManageList').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-act]'); if (!btn) return;
     const row = btn.closest('.fm-row'); if (!row) return;
@@ -3042,7 +2998,6 @@ function wireEvents(){
     const row = e.target.closest('.fm-row'); if (!row) return;
     const fid = row.dataset.fid;
     if (e.target.classList.contains('fm-name')) renameFolder(fid, e.target.value);
-    else if (e.target.classList.contains('fm-kind')) setFolderKind(fid, e.target.value);
   });
   $('#folderManageList').addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('fm-name')) { e.preventDefault(); e.target.blur(); }
