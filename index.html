@@ -430,7 +430,9 @@ svg{flex:none;}
 .todo-day.is-sel .todo-bar.is-done{background:#93a79e;}
 .todo-day.is-sel .todo-dot.is-done{background:#9aada4;}
 .todo-day .dinds{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;min-height:11px;}
-.todo-bar{display:block;width:calc(100% - 4px);height:4px;border-radius:2px;background:var(--accent-line);}
+.todo-bar{display:block;width:100%;height:4px;border-radius:2px;background:var(--accent-line);}
+.todo-bar.cont-l{border-top-left-radius:0;border-bottom-left-radius:0;}
+.todo-bar.cont-r{border-top-right-radius:0;border-bottom-right-radius:0;}
 .todo-bar.is-done{background:#cfd5d0;}
 .todo-dots{display:flex;align-items:center;justify-content:center;gap:3px;height:7px;}
 .todo-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
@@ -442,6 +444,7 @@ svg{flex:none;}
 .todo-sel-badge.is-all{background:var(--surface-2);color:var(--ink-2);}
 .todo-sum{font-size:14px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
 .todo-hint{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap;}
+@media (max-width:380px){.todo-hint{display:none;}}
 .todo-showall{margin-left:auto;flex:none;height:42px;padding:0 14px;border:1px solid var(--accent-line);border-radius:999px;background:var(--surface);font-size:15px;font-weight:800;color:var(--accent-strong);}
 .todo-showall:hover{background:var(--accent-tint);}
 .todo-add-btn{width:100%;height:52px;font-size:18.5px;border-radius:12px;box-shadow:0 6px 16px rgba(29,74,57,.22);}
@@ -450,9 +453,9 @@ svg{flex:none;}
 .todo-chip.is-on{border-color:var(--accent);background:var(--accent);color:#fff;}
 .todo-chip-n{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;opacity:.75;}
 .todo-list{display:flex;flex-direction:column;}
-.todo-item{display:flex;align-items:flex-start;gap:2px;padding:7px 0 7px;border-top:1px solid var(--line-soft);}
+.todo-item{display:flex;align-items:flex-start;gap:2px;padding:6px 0 6px;border-top:1px solid var(--line-soft);}
 .todo-item .check{flex:none;margin:-4px 0 -4px -8px;}
-.todo-main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:4px 2px;border:0;border-radius:8px;background:transparent;text-align:left;}
+.todo-main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:3px 2px;border:0;border-radius:8px;background:transparent;text-align:left;}
 .todo-main:hover{background:rgba(29,74,57,.045);}
 .todo-main > span{max-width:100%;}
 .todo-title{font-size:17.5px;font-weight:800;line-height:1.4;letter-spacing:-0.015em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
@@ -462,7 +465,7 @@ svg{flex:none;}
 .todo-memo{font-size:14.5px;line-height:1.45;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .todo-item.is-done .todo-memo{color:var(--muted-2);}
 .todo-side{flex:none;display:flex;align-items:center;gap:0;padding-top:4px;}
-.todo-side .mini{height:44px;padding:0 8px;font-size:14px;font-weight:700;color:var(--ink-2);}
+.todo-side .mini{height:44px;padding:0 7px;font-size:14px;font-weight:700;color:var(--ink-2);}
 .todo-side .mini.danger{color:var(--danger);}
 .todo-side .mini:hover{background:var(--surface-2);}
 .todo-side .mini.danger:hover{background:var(--danger-tint);}
@@ -1898,7 +1901,10 @@ function renderTodoCalendar(tasks){
     const periods = dayTasks.filter((w) => { const r = todoRange(w); return r.end > r.start; });
     const singles = dayTasks.filter((w) => { const r = todoRange(w); return r.end === r.start; });
     let inds = '';
-    periods.slice(0, 2).forEach((w) => { inds += '<span class="todo-bar' + (todoDone(w) ? ' is-done' : '') + '"></span>'; });
+    periods.slice(0, 2).forEach((w) => {
+      const r = todoRange(w);
+      inds += '<span class="todo-bar' + (todoDone(w) ? ' is-done' : '') + (r.start < ds ? ' cont-l' : '') + (r.end > ds ? ' cont-r' : '') + '"></span>';
+    });
     if (periods.length > 2) inds += '<span class="todo-bar-n">+' + (periods.length - 2) + '</span>';
     if (singles.length > 3) {
       inds += '<span class="todo-dots"><span class="todo-dot-num">' + singles.length + '</span></span>';
