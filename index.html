@@ -96,6 +96,7 @@ svg{flex:none;}
 .btn-line{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:16px;font-weight:700;color:var(--ink);white-space:nowrap;}
 .btn-line svg{width:20px;height:20px;color:var(--ink-2);}
 .btn-line:hover{border-color:var(--accent-line);}
+.btn-line:disabled{opacity:.55;pointer-events:none;}
 .btn-quiet{display:inline-flex;align-items:center;height:48px;padding:0 10px;margin-right:-6px;border:0;border-radius:8px;background:transparent;font-size:15.5px;font-weight:800;color:var(--accent);white-space:nowrap;}
 .btn-quiet:hover{background:var(--accent-tint);}
 
@@ -168,9 +169,10 @@ svg{flex:none;}
 .detail-head{order:1;padding:14px 0 14px;border-bottom:1px solid var(--line);}
 #secSteps{order:2;}
 #secTools{order:3;}
-#secPhotos{order:4;}
-#secNote{order:5;border-bottom:0;padding-bottom:0;}
-.danger-zone{order:6;}
+#secPdfs{order:4;}
+#secPhotos{order:5;}
+#secNote{order:6;border-bottom:0;padding-bottom:0;}
+.danger-zone{order:7;}
 
 .archived-banner{margin-bottom:12px;padding:12px 14px;border-radius:10px;background:var(--amber-tint);border:1px solid var(--amber-line);color:var(--amber);font-size:14.5px;font-weight:700;line-height:1.5;word-break:keep-all;}
 .cat-row{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;}
@@ -290,6 +292,25 @@ svg{flex:none;}
 .quiet-line{min-height:18px;margin-top:8px;font-size:13.5px;color:var(--muted);word-break:keep-all;}
 .quiet-line:empty{display:none;}
 
+/* pdf 도면 */
+.pdf-list{display:flex;flex-direction:column;gap:8px;}
+.pdf-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:116px;padding:16px;border:2px dashed var(--accent-line);border-radius:10px;background:transparent;color:var(--accent);}
+.pdf-empty svg{width:30px;height:30px;margin-bottom:2px;}
+.pdf-empty strong{font-size:16px;font-weight:800;}
+.pdf-empty span{font-size:14px;color:var(--muted);word-break:keep-all;}
+.pdf-row{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 12px;border:1px solid var(--line-soft);border-radius:10px;background:var(--surface);}
+.pdf-badge{flex:none;display:grid;place-items:center;width:42px;height:48px;border-radius:8px;background:var(--danger-tint);color:var(--danger);font-size:12px;font-weight:800;letter-spacing:.02em;}
+.pdf-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.pdf-name{font-size:16px;font-weight:800;line-height:1.35;color:var(--ink);word-break:break-all;overflow-wrap:anywhere;}
+.pdf-meta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pdf-open{flex:none;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 15px;border-radius:10px;background:var(--accent);color:#fff;font-size:16px;font-weight:800;text-decoration:none;white-space:nowrap;}
+.pdf-open:hover{background:var(--accent-strong);}
+.pdf-del{flex:none;height:44px;padding:0 8px;border:0;border-radius:8px;background:transparent;font-size:14.5px;font-weight:700;color:var(--muted);white-space:nowrap;}
+.pdf-del:hover{background:var(--danger-tint);color:var(--danger);}
+.pdf-add-row{display:flex;margin-top:10px;}
+.pdf-add-row .btn-line{flex:1;height:54px;font-size:16.5px;font-weight:800;border-width:1.5px;border-color:var(--accent-line);color:var(--accent-strong);background:var(--surface);}
+.pdf-add-row .btn-line svg{width:22px;height:22px;color:var(--accent-strong);}
+
 .note-input{display:block;width:100%;min-height:110px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:17px;line-height:1.6;color:var(--ink);resize:none;overflow:hidden;word-break:keep-all;}
 .note-input::placeholder{color:var(--muted-2);}
 
@@ -348,6 +369,8 @@ svg{flex:none;}
 .lb-bottom{padding:10px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:3px;}
 .lb-caption{font-size:16px;font-weight:700;word-break:keep-all;}
 .lb-meta{font-size:13px;color:#a7aea8;font-variant-numeric:tabular-nums;}
+.lb-open{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;height:46px;margin-top:8px;padding:0 16px;border:1.5px solid rgba(255,255,255,.55);border-radius:10px;color:#fff;font-size:15.5px;font-weight:800;text-decoration:none;}
+.lb-open:hover{background:rgba(255,255,255,.12);}
 
 /* ── toast ──────────────────────────────── */
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:150;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:10px;background:#1c221e;color:#f3f5f1;font-size:15px;font-weight:600;line-height:1.45;box-shadow:0 10px 28px rgba(0,0,0,.24);word-break:keep-all;overflow-wrap:anywhere;}
@@ -578,13 +601,27 @@ svg{flex:none;}
               </div>
             </section>
 
+            <section class="sec" id="secPdfs" aria-labelledby="hPdfs">
+              <div class="sec-head">
+                <h2 id="hPdfs">PDF 도면 <span class="sec-sub" id="pdfsSummary"></span></h2>
+              </div>
+              <div class="pdf-list" id="pdfList"></div>
+              <div class="pdf-add-row">
+                <button type="button" class="btn-line" id="pdfBtn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11.5v5M9.5 14h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>+ PDF 도면 올리기
+                </button>
+              </div>
+              <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
+              <p class="quiet-line" id="pdfStatus" role="status" aria-live="polite"></p>
+            </section>
+
             <section class="sec" id="secPhotos" aria-labelledby="hPhotos">
               <div class="sec-head">
                 <h2 id="hPhotos">작업 사진 <span class="sec-sub" id="photosSummary"></span></h2>
               </div>
               <label class="hq-toggle" for="hqPhoto">
                 <input type="checkbox" id="hqPhoto">
-                <span class="hq-text"><b>글씨·명판 선명하게</b><small>전화번호표·명판처럼 작은 글씨는 체크하세요 (고화질 · 용량 조금 큼)</small></span>
+                <span class="hq-text"><b>글씨·명판 선명하게</b><small>전화번호표·명판처럼 작은 글씨는 체크하세요 (최대 2400px 고화질 · R2 원본 보관)</small></span>
               </label>
               <div class="tag-picker" id="tagPicker"></div>
               <div class="photo-grid" id="photoGrid"></div>
@@ -654,6 +691,7 @@ svg{flex:none;}
   <div class="lb-bottom">
     <p class="lb-caption" id="lbCaption"></p>
     <p class="lb-meta" id="lbMeta"></p>
+    <a class="lb-open" id="lbOpen" target="_blank" rel="noopener" hidden>원본 크게 보기 ↗</a>
   </div>
 </div>
 
@@ -715,6 +753,31 @@ function fmtBytes(b){
   if (b >= 1048576) return (b / 1048576).toFixed(1) + 'MB';
   return Math.max(1, Math.round(b / 1024)) + 'KB';
 }
+function fmtBytesSpaced(b){ return fmtBytes(b).replace(/([0-9])(KB|MB|GB)$/, '$1 $2'); }
+function r2UploadBase(){
+  const cfg = (window.FIREBASE_CONFIG || {});
+  return (cfg.r2UploadUrl || '').replace(/\/+$/, '');
+}
+function dataUrlToBlob(dataUrl){
+  const parts = String(dataUrl || '').split(',');
+  const mime = ((parts[0] || '').match(/data:([^;]+)/) || [])[1] || 'application/octet-stream';
+  const bin = atob(parts[1] || '');
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+/* R2 Worker 업로드: multipart/form-data 의 'file' 필드로 POST /upload */
+async function r2Upload(blob, filename){
+  const base = r2UploadBase();
+  if (!base) throw new Error('r2UploadUrl이 설정되지 않았습니다');
+  const fd = new FormData();
+  fd.append('file', blob, filename || ('file_' + Date.now()));
+  const res = await fetch(base + '/upload', { method: 'POST', body: fd });
+  if (!res.ok) throw new Error('R2 업로드 실패 (' + res.status + ')');
+  const data = await res.json();
+  if (!data || !data.ok || !data.url || !data.key) throw new Error('R2 응답 오류');
+  return data;
+}
 function isMobile(){ try { return window.matchMedia('(max-width: 899px)').matches; } catch (e) { return window.innerWidth < 900; } }
 function lsGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v){ try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
@@ -728,6 +791,7 @@ function findStep(w, id){ return (w.steps || []).find((s) => s && s.id === id &&
 function findTool(w, id){ return (w.tools || []).find((t) => t && t.id === id && !t._deleted) || null; }
 function sortWorks(list){ return list.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)); }
 function sortPhotos(list){ return list.slice().sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)); }
+function sortPdfs(list){ return list.slice().sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)); }
 
 /* ──────────────────────────────────────────────────────────
    동시 수정 합치기 (충돌 방지)
@@ -753,6 +817,22 @@ function mergeItemList(remoteList, localList, now){
   (localList || []).forEach((it) => { if (it && it.id && !seen.has(it.id)) { seen.add(it.id); out.push(resolve(it.id)); } });
   (remoteList || []).forEach((it) => { if (it && it.id && !seen.has(it.id)) { seen.add(it.id); out.push(clone(remoteById.get(it.id))); } });
   return out.filter((it) => !(it && it._deleted && (now - (Number(it.updatedAt) || 0)) > TOMBSTONE_TTL));
+}
+/* PDF 도면 목록(fallback: 작업 문서 내 pdfs 배열) 합치기 — id + updatedAt 기준 */
+function mergePdfList(remoteList, localList, now){
+  const rMap = new Map(), lMap = new Map(), ids = [], seen = new Set();
+  (remoteList || []).forEach((p) => { if (p && p.id) rMap.set(p.id, p); });
+  (localList || []).forEach((p) => { if (p && p.id) lMap.set(p.id, p); });
+  (localList || []).forEach((p) => { if (p && p.id && !seen.has(p.id)) { seen.add(p.id); ids.push(p.id); } });
+  (remoteList || []).forEach((p) => { if (p && p.id && !seen.has(p.id)) { seen.add(p.id); ids.push(p.id); } });
+  const out = [];
+  ids.forEach((id) => {
+    const r = rMap.get(id), l = lMap.get(id);
+    if (!r) out.push(clone(l));
+    else if (!l) out.push(clone(r));
+    else out.push((Number(l.updatedAt) || 0) > (Number(r.updatedAt) || 0) ? clone(l) : clone(r));
+  });
+  return out.slice(-60);
 }
 function mergeWorkDoc(remote, local, dirty, user, now){
   dirty = dirty || new Set();
@@ -782,6 +862,10 @@ function mergeWorkDoc(remote, local, dirty, user, now){
   out.tools = mergeItemList(remote.tools || [], local.tools || [], now);
   out.photoCount = dirty.has('photoCount') ? (Number(local.photoCount) || 0)
     : (remote.photoCount != null ? remote.photoCount : (Number(local.photoCount) || 0));
+  out.pdfs = mergePdfList(remote.pdfs || [], local.pdfs || [], now);
+  if (!out.pdfs.length) delete out.pdfs;
+  out.pdfCount = dirty.has('pdfCount') ? (Number(local.pdfCount) || 0)
+    : (remote.pdfCount != null ? remote.pdfCount : (Number(local.pdfCount) || 0));
   out.rev = (Number(remote.rev) || 0) + 1;
   out.updatedAt = Number(local.updatedAt) || now;
   out.updatedBy = local.updatedBy || user || '';
@@ -959,6 +1043,10 @@ function makeDemoStore(){
       p.deleted = true; p.deletedAt = Date.now(); p.deletedBy = user || '';
       await PhotoDB.put(p); await emitPhotos(workId);
     },
+    // PDF 도면: 데모 모드는 작업 문서의 pdfs 배열로 저장합니다.
+    subscribePdfs(workId, cb){ cb(null); return () => {}; },
+    async addPdf(){ return { fallback: true }; },
+    async deletePdf(){ return { fallback: true }; },
     async loadFullPhoto(workId, photo){ return photo.data || photo.thumb || null; },
     async getAllPhotos(works){
       const out = [];
@@ -979,6 +1067,7 @@ function makeFirebaseStore(cfg, fsMod, db){
   const colName = cfg.collection || 'field_worklog_works';
   const { collection, doc, onSnapshot, getDoc, setDoc, updateDoc, getDocs, runTransaction } = fsMod;
   let legacyRules = false;
+  let pdfSubOk = null; // null: 아직 모름 / true: pdfs 서브컬렉션 사용 / false: 작업 문서 pdfs 배열로 대체
   return {
     mode: 'firebase',
     subscribeWorks(cb){
@@ -1011,7 +1100,72 @@ function makeFirebaseStore(cfg, fsMod, db){
       });
       return mergedOut ? Object.assign({}, mergedOut, { id: work.id }) : null;
     },
+    subscribePdfs(workId, cb){
+      if (pdfSubOk === false) { cb(null); return () => {}; }
+      return onSnapshot(collection(db, colName, workId, 'pdfs'), (snap) => {
+        pdfSubOk = true;
+        cb(sortPdfs(snap.docs.map((d) => Object.assign({}, d.data(), { id: d.id }))));
+      }, (err) => {
+        if (err && err.code === 'permission-denied') { pdfSubOk = false; cb(null); return; }
+        console.warn('[firestore] pdfs 구독 오류 — 작업 문서 pdfs 배열로 대체합니다', err);
+        cb(null);
+      });
+    },
+    async addPdf(workId, pdf){
+      if (pdfSubOk === false) return { fallback: true };
+      try {
+        await setDoc(doc(db, colName, workId, 'pdfs', pdf.id), pdf);
+        pdfSubOk = true;
+        return { ok: true };
+      } catch (err) {
+        if (err && err.code === 'permission-denied') { pdfSubOk = false; return { fallback: true }; }
+        throw err;
+      }
+    },
+    async deletePdf(workId, pdfId, user){
+      if (pdfSubOk === false) return { fallback: true };
+      try {
+        await updateDoc(doc(db, colName, workId, 'pdfs', pdfId), { deleted: true, deletedAt: Date.now(), deletedBy: user || '', updatedAt: Date.now(), updatedBy: user || '' });
+        return { ok: true };
+      } catch (err) {
+        if (err && err.code === 'permission-denied') { pdfSubOk = false; return { fallback: true }; }
+        throw err;
+      }
+    },
     async addPhoto(workId, photo){
+      // 1) R2 고화질 원본 업로드 (r2UploadUrl이 설정되어 있으면)
+      let r2res = null;
+      if (r2UploadBase()) {
+        try {
+          r2res = await r2Upload(dataUrlToBlob(photo.data), photo.id + '.jpg');
+        } catch (err) {
+          console.warn('[r2] 사진 원본 업로드 실패 — Firestore 저장으로 대체합니다', err);
+          r2res = null;
+        }
+      }
+      if (r2res) {
+        // R2에 원본이 있으므로 Firestore에는 가벼운 썸네일 문서만 저장합니다.
+        const main = Object.assign({}, photo);
+        delete main.data;
+        main.fullUrl = r2res.url;
+        main.fullKey = r2res.key;
+        main.r2 = true;
+        main.hasFull = false;
+        if (legacyRules) main.data = photo.thumb; // v2 규칙: data 필수 → 썸네일로 채움
+        try {
+          await setDoc(doc(db, colName, workId, 'photos', photo.id), main);
+          return;
+        } catch (err) {
+          if (err && err.code === 'permission-denied' && !legacyRules) {
+            legacyRules = true;
+            main.data = photo.thumb;
+            await setDoc(doc(db, colName, workId, 'photos', photo.id), main);
+            return;
+          }
+          throw err;
+        }
+      }
+      // 2) R2 실패(또는 미설정) → 기존 Firestore 저장으로 폴백
       let hasFull = false;
       if (!legacyRules) {
         try {
@@ -1043,6 +1197,7 @@ function makeFirebaseStore(cfg, fsMod, db){
       await updateDoc(doc(db, colName, workId, 'photos', photoId), { deleted: true, deletedAt: Date.now(), deletedBy: user || '', updatedAt: Date.now(), updatedBy: user || '' });
     },
     async loadFullPhoto(workId, photo){
+      if (photo.fullUrl) return photo.fullUrl;
       if (photo.hasFull && !legacyRules) {
         try {
           const s = await getDoc(doc(db, colName, workId, 'photos', photo.id, 'full', 'main'));
@@ -1068,13 +1223,13 @@ function makeFirebaseStore(cfg, fsMod, db){
 const S = {
   store: null, mode: 'demo',
   userName: '',
-  works: [], photos: {}, activeId: null, view: 'list',
+  works: [], photos: {}, pdfs: {}, pdfSubcol: null, activeId: null, view: 'list',
   cat: '전체', q: '', showArchived: false,
   renderedFor: null, pendingRemote: false,
   localRev: 0, lastSavedAt: 0, saveTimer: null, listTimer: null, savingPromise: null,
   dirty: new Set(),
-  _unsubPhotos: null,
-  newTag: '작업 전', lbIndex: -1, lbToken: 0, fullCache: {},
+  _unsubPhotos: null, _unsubPdfs: null,
+  newTag: '작업 전', lbIndex: -1, lbToken: 0, fullCache: {}, lbOpenBlob: null,
   unlocked: false, pin: '',
   toastTimer: null, modalResolve: null, nameFirst: false
 };
@@ -1247,7 +1402,7 @@ function updateUsage(){
   const kb = total / 1024;
   const sizeTxt = kb >= 1024 ? (kb / 1024).toFixed(2) + ' MB' : (kb < 1 ? '0 KB' : Math.round(kb) + ' KB');
   const el = $('#usageLine');
-  if (el) el.textContent = '현재 저장량: 작업 ' + works.length + '건 · 사진 ' + photoCount + '장 · 대략 ' + sizeTxt + ' / 무료 1GB (추정)';
+  if (el) el.textContent = '현재 저장량: 작업 ' + works.length + '건 · 사진 ' + photoCount + '장 · 대략 ' + sizeTxt + ' / Firestore 1GB + Cloudflare R2(무료 10GB) 저장 (추정)';
 }
 
 /* ──────────────────────────────────────────────────────────
@@ -1258,6 +1413,7 @@ function revOf(w){
   return [
     w.updatedAt || 0, w.updatedBy || '', w.title || '', w.category || '', w.location || '', w.note || '',
     w.status || '', w.workDate || '', w.assignee || '', w.archived ? 1 : 0, w.rev || 0, w.photoCount || 0,
+    (w.pdfs || []).filter((p) => p && !p.deleted).map((p) => [p.id, p.name || '', p.url || ''].join('~')).join('|'), w.pdfCount || 0,
     visibleSteps(w).map((s) => [s.id, s.done ? 1 : 0, s.text || '', s.caution || ''].join('~')).join('|'),
     visibleTools(w).map((t) => [t.id, t.prepared ? 1 : 0, t.name || '', t.spec || '', t.qty || ''].join('~')).join('|')
   ].join('§');
@@ -1322,9 +1478,10 @@ function renderDetailState(){
     ? '지금은 목록에 보이지 않는 보관 상태입니다. 다시 꺼내면 목록에 다시 나타나고 팀원도 볼 수 있어요.'
     : '이 작업을 목록에서 숨깁니다. 기록은 그대로 남고 ‘백업·관리 → 보관한 작업 보기’에서 다시 꺼낼 수 있어요.';
   updateRevLine();
-  renderSteps(); renderTools(); renderPhotos(); renderTagPicker(); updateDetailCounters();
+  renderSteps(); renderTools(); renderPhotos(); renderPdfs(); renderTagPicker(); updateDetailCounters();
   autosize($('#dNote'));
   $('#compressStatus').textContent = '';
+  $('#pdfStatus').textContent = '';
   S.lastSavedAt = 0;
   setSaveState('saved');
   document.title = (w.title || '현장 노트') + ' · 현장 작업노트';
@@ -1437,6 +1594,116 @@ function updateDetailCounters(){
   $('#toolsSummary').textContent = tools.length + '개 · 준비 ' + prep;
   const photos = S.photos[w.id] || [];
   $('#photosSummary').textContent = photos.length + '장';
+  $('#pdfsSummary').textContent = currentPdfs(w).length + '개';
+}
+/* ──────────────────────────────────────────────────────────
+   PDF 도면 (R2 업로드 + Firestore pdfs 서브컬렉션 / pdfs 배열 폴백)
+   ────────────────────────────────────────────────────────── */
+function currentPdfs(w){
+  if (!w) return [];
+  if (S.pdfSubcol === false) return sortPdfs((w.pdfs || []).filter((p) => p && !p.deleted));
+  const list = S.pdfs[w.id];
+  if (list == null) return [];
+  return sortPdfs(list.filter((p) => p && !p.deleted));
+}
+function onPdfs(workId, rawList){
+  if (rawList === null) { S.pdfSubcol = false; S.pdfs[workId] = null; }
+  else { S.pdfSubcol = true; S.pdfs[workId] = sortPdfs((rawList || []).filter((p) => p && !p.deleted)); }
+  if (workId === S.activeId) renderPdfs();
+}
+function renderPdfs(){
+  const w = activeWork(); if (!w) return;
+  const list = currentPdfs(w);
+  const el = $('#pdfList');
+  if (!list.length) {
+    el.innerHTML = '<button type="button" class="pdf-empty" data-act="addPdf">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 13h7M8.5 16.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+      '<strong>PDF 도면 없음</strong><span>배관·전기·평면도 PDF를 올리세요 (최대 25MB · 무료 10GB)</span></button>';
+  } else {
+    el.innerHTML = list.map((p) => (
+      '<div class="pdf-row" data-id="' + esc(p.id) + '">' +
+        '<span class="pdf-badge" aria-hidden="true">PDF</span>' +
+        '<div class="pdf-info">' +
+          '<div class="pdf-name">' + esc(p.name || '도면.pdf') + '</div>' +
+          '<div class="pdf-meta">' + esc(fmtBytesSpaced(Number(p.size) || 0)) + ' · ' + esc(p.createdBy || '') + ' · ' + esc(fmtShort(p.createdAt)) + '</div>' +
+        '</div>' +
+        (p.url ? '<a class="pdf-open" href="' + esc(p.url) + '" target="_blank" rel="noopener">열기</a>' : '') +
+        '<button type="button" class="pdf-del" data-act="pdfDel" aria-label="' + esc(p.name || '도면') + ' 빼기">빼기</button>' +
+      '</div>'
+    )).join('');
+  }
+  $('#pdfsSummary').textContent = list.length + '개';
+}
+function setPdfStatus(text){
+  const el = $('#pdfStatus'); if (el) el.textContent = text || '';
+}
+async function handlePdfFiles(fileList){
+  const files = Array.prototype.slice.call(fileList || []);
+  const inp = $('#pdfInput'); if (inp) inp.value = '';
+  if (!files.length) return;
+  const w = activeWork(); if (!w) return;
+  if (w.archived === true) { setPdfStatus('보관한 작업입니다 — 먼저 ‘다시 꺼내기’를 눌러 주세요'); return; }
+  if (!r2UploadBase()) { setPdfStatus('R2 업로드 주소(r2UploadUrl)가 설정되어 있지 않습니다'); return; }
+  const btn = $('#pdfBtn'); if (btn) btn.disabled = true;
+  const total = files.length; let ok = 0, fail = 0, lastErr = '';
+  try {
+    for (let i = 0; i < total; i++) {
+      const f = files[i];
+      const isPdf = (f && f.type === 'application/pdf') || /\.pdf$/i.test((f && f.name) || '');
+      if (!isPdf) { fail++; lastErr = 'PDF 파일만 올릴 수 있습니다'; continue; }
+      if (f.size > 25 * 1024 * 1024) { fail++; lastErr = '‘' + (f.name || '파일') + '’은(는) 25MB를 넘어 올릴 수 없습니다'; continue; }
+      setPdfStatus(total === 1 ? '도면 올리는 중…' : '도면 올리는 중… (' + (i + 1) + '/' + total + ')');
+      try {
+        const res = await r2Upload(f, f.name || ('도면_' + Date.now() + '.pdf'));
+        const now = Date.now();
+        const pdf = {
+          id: uid('pdf'), name: res.name || f.name || '도면.pdf', size: Number(res.size) || f.size || 0,
+          url: res.url, key: res.key, createdBy: S.userName, createdAt: now, updatedAt: now, deleted: false
+        };
+        const out = await S.store.addPdf(w.id, pdf);
+        if (!out || out.fallback) {
+          const w2 = activeWork(); if (!w2) throw new Error('작업을 찾지 못했습니다');
+          if (!Array.isArray(w2.pdfs)) w2.pdfs = [];
+          w2.pdfs.push(pdf);
+          w2.pdfCount = w2.pdfs.filter((p) => p && !p.deleted).length;
+          touch(w2); markDirty('pdfs', 'pdfCount'); scheduleSave(); renderPdfs();
+        }
+        ok++;
+      } catch (err) { console.warn('[pdf] 업로드 실패', f && f.name, err); fail++; lastErr = '도면을 올리지 못했습니다 — 연결을 확인하세요'; }
+    }
+  } finally { if (btn) btn.disabled = false; }
+  if (fail && !ok) setPdfStatus(lastErr || '도면을 올리지 못했습니다 — 연결을 확인하세요');
+  else if (fail) setPdfStatus('도면 ' + ok + '개 올림 · ' + fail + '개는 올리지 못했습니다' + (lastErr ? ' (' + lastErr + ')' : ''));
+  else setPdfStatus('도면 ' + ok + '개를 올렸습니다');
+  if (ok) showToast('PDF 도면 ' + ok + '개를 올렸습니다');
+}
+async function onPdfsClick(e){
+  const add = e.target.closest('[data-act="addPdf"]');
+  if (add) { const inp = $('#pdfInput'); if (inp) inp.click(); return; }
+  const del = e.target.closest('[data-act="pdfDel"]');
+  if (!del) return;
+  const row = del.closest('.pdf-row'); if (!row) return;
+  const id = row.dataset.id;
+  const w = activeWork(); if (!w) return;
+  const p = currentPdfs(w).find((x) => x.id === id); if (!p) return;
+  const ok = await confirmModal({
+    title: '도면을 뺄까요?',
+    message: '‘' + (p.name || '도면.pdf') + '’을(를) 이 작업의 도면 목록에서 뺍니다. 올린 파일은 지워지지 않습니다.',
+    okLabel: '빼기', danger: true
+  });
+  if (!ok) return;
+  try {
+    const out = await S.store.deletePdf(S.activeId, id, S.userName);
+    if (!out || out.fallback) {
+      const w2 = activeWork(); if (!w2) return;
+      const arr = Array.isArray(w2.pdfs) ? w2.pdfs : [];
+      const t = arr.find((x) => x && x.id === id); if (!t) { renderPdfs(); return; }
+      t.deleted = true; t.deletedAt = Date.now(); t.deletedBy = S.userName; t.updatedAt = Date.now();
+      w2.pdfCount = arr.filter((x) => x && !x.deleted).length;
+      touch(w2); markDirty('pdfs', 'pdfCount'); scheduleSave(); renderPdfs();
+    }
+    showToast('도면을 뺐습니다');
+  } catch (err) { console.error(err); showToast('도면을 빼지 못했습니다 — 연결을 확인하세요'); }
 }
 /* ──────────────────────────────────────────────────────────
    저장 · 작업 열기/닫기
@@ -1520,6 +1787,8 @@ function openWork(id, opts){
     if (S._unsubPhotos) { try { S._unsubPhotos(); } catch (e) {} S._unsubPhotos = null; }
     if (!S.photos[id]) S.photos[id] = [];
     try { S._unsubPhotos = S.store.subscribePhotos(id, (list) => onPhotos(id, list)); } catch (e) { console.error(e); }
+    if (S._unsubPdfs) { try { S._unsubPdfs(); } catch (e) {} S._unsubPdfs = null; }
+    try { S._unsubPdfs = S.store.subscribePdfs(id, (list) => onPdfs(id, list)); } catch (e) { console.error(e); }
   }
   S.view = 'detail';
   syncView();
@@ -1533,6 +1802,7 @@ function closeActive(){
   if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; doSave(); }
   S.dirty = new Set();
   if (S._unsubPhotos) { try { S._unsubPhotos(); } catch (e) {} S._unsubPhotos = null; }
+  if (S._unsubPdfs) { try { S._unsubPdfs(); } catch (e) {} S._unsubPdfs = null; }
   S.activeId = null; S.renderedFor = null; S.pendingRemote = false;
   S.view = 'list'; syncView();
   histReplace(null);
@@ -1806,8 +2076,8 @@ async function onToolsClick(e){
 /* ──────────────────────────────────────────────────────────
    사진: 압축(썸네일 + 크게 보기용 분리) · 업로드 · 라이트박스
    · 썸네일 320px / q 0.65 → photos/{photoId} (약 15~30KB)
-   · 크게 보기용 기본 1000px / q 0.72 (25만 자 이하)
-   · ‘글씨·명판 선명하게’ 체크 시 1800px / q 0.80 (65만 자 이하)
+   · R2 설정 시 크게 보기용 원본은 R2에: 일반 1400px / q 0.78, 고화질 2400px / q 0.86
+   · R2 미설정·실패 시 Firestore로 대체(기본 1000px q 0.72 / 고화질 1800px q 0.80)
    ────────────────────────────────────────────────────────── */
 function loadImageFile(file){
   return new Promise((resolve, reject) => {
@@ -1843,6 +2113,9 @@ function setCompressStatus(text){
 }
 function photoQualitySettings(){
   const hq = !!($('#hqPhoto') && $('#hqPhoto').checked);
+  if (r2UploadBase()) {
+    return hq ? { hq: true, maxDim: 2400, quality: 0.86, maxChars: 12000000 } : { hq: false, maxDim: 1400, quality: 0.78, maxChars: 6000000 };
+  }
   return hq ? { hq: true, maxDim: 1800, quality: 0.80, maxChars: 650000 } : { hq: false, maxDim: 1000, quality: 0.72, maxChars: 250000 };
 }
 async function handlePhotoFiles(fileList, tag){
@@ -1927,6 +2200,7 @@ function openLightbox(i){
 function closeLightbox(){
   $('#lightbox').hidden = true;
   document.body.classList.remove('no-scroll');
+  setLbOpen(null);
   S.lbIndex = -1; S.lbToken++;
 }
 function stepLightbox(d){
@@ -1936,7 +2210,20 @@ function stepLightbox(d){
   S.lbIndex = n; updateLightbox();
 }
 function lbMetaText(p, loading){
-  return (p.w || '?') + '×' + (p.h || '?') + ' · ' + fmtBytes(p.bytes) + (p.hq ? ' · 고화질' : '') + (loading ? ' · 불러오는 중…' : '') + ' · ' + (p.createdBy || '') + ' · ' + fmtShort(p.createdAt);
+  return (p.w || '?') + '×' + (p.h || '?') + ' · ' + fmtBytes(p.bytes) + (p.r2 ? ' · 원본(R2)' : (p.hq ? ' · 고화질' : '')) + (loading ? ' · 불러오는 중…' : '') + ' · ' + (p.createdBy || '') + ' · ' + fmtShort(p.createdAt);
+}
+/* 라이트박스 ‘원본 크게 보기’ 링크: R2 URL 또는 data URL → blob URL */
+function setLbOpen(url){
+  const a = $('#lbOpen');
+  if (S.lbOpenBlob) { try { URL.revokeObjectURL(S.lbOpenBlob); } catch (e) {} S.lbOpenBlob = null; }
+  if (!url) { a.hidden = true; a.removeAttribute('href'); return; }
+  if (/^data:/i.test(url)) {
+    try { S.lbOpenBlob = URL.createObjectURL(dataUrlToBlob(url)); a.href = S.lbOpenBlob; }
+    catch (e) { a.hidden = true; return; }
+  } else {
+    a.href = url;
+  }
+  a.hidden = false;
 }
 function updateLightbox(){
   const photos = S.photos[S.activeId] || [];
@@ -1949,15 +2236,23 @@ function updateLightbox(){
   $('#lbCaption').textContent = p.caption || '설명 없음';
   $('#lbPrev').disabled = S.lbIndex === 0;
   $('#lbNext').disabled = S.lbIndex === photos.length - 1;
+  // R2 고화질 원본이 있으면 우선 표시
+  if (p.fullUrl) {
+    $('#lbImg').src = p.fullUrl;
+    setLbOpen(p.fullUrl);
+    $('#lbMeta').textContent = lbMetaText(p, false);
+    return;
+  }
   const cached = S.fullCache[p.id];
-  if (cached) { $('#lbImg').src = cached; $('#lbMeta').textContent = lbMetaText(p, false); return; }
+  if (cached) { $('#lbImg').src = cached; setLbOpen(cached); $('#lbMeta').textContent = lbMetaText(p, false); return; }
   // 구버전·이전 규칙 사진은 문서에 큰 사진(data)이 이미 들어 있음
-  if (!p.hasFull && p.data) { $('#lbImg').src = p.data; $('#lbMeta').textContent = lbMetaText(p, false); return; }
+  if (!p.hasFull && p.data) { $('#lbImg').src = p.data; setLbOpen(p.data); $('#lbMeta').textContent = lbMetaText(p, false); return; }
+  setLbOpen(null);
   $('#lbMeta').textContent = lbMetaText(p, true);
   if (!p.hasFull) return;
   S.store.loadFullPhoto(S.activeId, p).then((full) => {
     if (token !== S.lbToken) return;
-    if (full) { S.fullCache[p.id] = full; $('#lbImg').src = full; }
+    if (full) { S.fullCache[p.id] = full; $('#lbImg').src = full; setLbOpen(full); }
     $('#lbMeta').textContent = lbMetaText(p, false);
   }).catch(() => { $('#lbMeta').textContent = lbMetaText(p, false); });
 }
@@ -1990,7 +2285,8 @@ function buildShareText(w){
     });
   }
   L.push('');
-  L.push('사진 ' + (Number(w.photoCount) || 0) + '장');
+  L.push('사진 ' + (Number(w.photoCount) || 0) + '장 · PDF 도면 ' + currentPdfs(w).length + '개');
+  currentPdfs(w).forEach((p) => L.push('- ' + (p.name || '도면.pdf') + (p.url ? ' · ' + p.url : '')));
   if (w.note) L.push('', '※ ' + w.note);
   return L.join('\n');
 }
@@ -2292,6 +2588,11 @@ function wireEvents(){
   $('#photoGrid').addEventListener('change', onPhotosChange);
   $('#photoGrid').addEventListener('input', (e) => { const ta = e.target.closest('.photo-caption'); if (ta) autosize(ta); });
   $('#photoGrid').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList.contains('photo-caption')) { e.preventDefault(); e.target.blur(); } });
+
+  // PDF 도면
+  $('#pdfBtn').addEventListener('click', () => $('#pdfInput').click());
+  $('#pdfInput').addEventListener('change', (e) => handlePdfFiles(e.target.files));
+  $('#pdfList').addEventListener('click', onPdfsClick);
 
   // 라이트박스
   $('#lbClose').addEventListener('click', closeLightbox);
