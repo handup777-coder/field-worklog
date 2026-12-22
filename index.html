@@ -1589,8 +1589,8 @@ function onWorks(list){
     if (isEditingDetail()) { S.pendingRemote = true; }
     else { renderDetailState(); showToast('팀원이 수정한 내용을 반영했습니다'); }
   } else if (changed && ownEcho) {
-    if (isEditingDetail()) { S.pendingRemote = true; }
-    else { renderDetailState(); }
+    // 내 저장의 메아리: 편집 중에는 방해하지 않고, 아니면 화면을 맞춥니다.
+    if (!isEditingDetail()) { renderDetailState(); } else { updateDetailCounters(); }
   } else {
     updateDetailCounters();
   }
