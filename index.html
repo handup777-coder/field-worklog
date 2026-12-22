@@ -3601,7 +3601,7 @@ function goUpLevel(){
   return false;
 }
 function onPopState(){
-  if (S.exiting) { history.back(); return; }
+  if (S.exiting) return;
   // 뒤로가기/스와이프는 한 단계씩만 올라가고, 메인에서는 종료를 물어봅니다.
   histLevel();
   if (goUpLevel()) return;
@@ -3609,7 +3609,7 @@ function onPopState(){
   S.exitAsking = true;
   confirmModal({ title: '설비노트를 종료할까요?', body: '메인 화면에서 뒤로가기를 눌렀어요.', okText: '종료', cancelText: '계속 보기' }).then((ok) => {
     S.exitAsking = false;
-    if (ok) { S.exiting = true; history.back(); }
+    if (ok) { S.exiting = true; try { history.go(-(histSeq + 2)); } catch (e) { history.back(); } }
   });
 }
 
