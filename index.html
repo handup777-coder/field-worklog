@@ -554,6 +554,18 @@ svg{flex:none;}
 .folder-new-btn{width:100%;}
 @media (min-width:600px){.sheet-back{align-items:center;padding:20px;}.sheet{border-radius:16px;}}
 
+/* ── v16: 동별 현황 (동 → 라인) ── */
+.dong-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px;}
+.dong-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:104px;padding:14px 12px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;}
+.dong-card:active{transform:scale(.985);}
+.dong-ic{font-size:24px;line-height:1;}
+.dong-name{font-size:21px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);word-break:keep-all;}
+.dong-sub{margin-top:auto;font-size:14px;font-weight:700;color:var(--muted);}
+.dong-head{display:flex;align-items:center;gap:8px;padding:12px 14px 4px;}
+.dong-back{height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15.5px;font-weight:800;color:var(--accent);}
+.dong-head-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;}
+.dong-guide{padding:8px 16px 2px;font-size:14.5px;line-height:1.55;color:var(--muted);word-break:keep-all;}
+
 /* ── v15: 🤖 AI 의견 받기 ────────────────── */
 .ai-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;}
 .btn-ai{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 auto;min-height:48px;padding:0 16px;border:1.5px solid var(--accent-line);border-radius:12px;background:var(--accent-tint);font-size:15.5px;font-weight:800;letter-spacing:-0.01em;color:var(--accent-strong);white-space:nowrap;}
@@ -1004,12 +1016,15 @@ window.__WORKLOG_CONFIG_READY__ = (function(){
    상수 · 도우미
    ────────────────────────────────────────────────────────── */
 const TODO_CAT = 'todo';
+const DONG_CAT = 'dong';
+const DONG_FOLDER = { id: DONG_CAT, name: '동별 현황', kind: 'doc', hidden: false };
 const TODO_FOLDER = { id: TODO_CAT, name: '해야할 일', kind: 'doc', hidden: false };
 const DEFAULT_FOLDERS = [
   { id: 'sisul', name: '시설', kind: 'work', hidden: false },
   { id: 'youngsun', name: '영선', kind: 'work', hidden: false },
   { id: 'winter', name: '동절기', kind: 'doc', hidden: false },
   { id: 'docs', name: '자료실', kind: 'doc', hidden: false },
+  Object.assign({}, DONG_FOLDER),
   Object.assign({}, TODO_FOLDER)
 ];
 const FOLDERS_DOC_ID = '__folders_config__';
@@ -1119,6 +1134,7 @@ function sanitizeFolders(arr){
   // v13: 라이브 Firestore의 __folders_config__에 저장된 예전 목록에도
   //      '해야할 일'(id: todo) 게시판이 없으면 자동으로 목록 끝에 합칩니다.
   //      (이미 이름을 바꿨거나 숨긴 폴더가 있으면 그대로 둡니다)
+  if (!out.some((x) => x.id === DONG_CAT)) out.splice(Math.max(0, out.length - 1), 0, Object.assign({}, DONG_FOLDER));
   if (!out.some((x) => x.id === TODO_CAT)) out.push(Object.assign({}, TODO_FOLDER));
   return out.slice(0, 30);
 }
@@ -1148,6 +1164,7 @@ function kindOfDoc(w){
 function folderIcon(kindOrFolder){
   if (kindOrFolder && typeof kindOrFolder === 'object') {
     if (kindOrFolder.id === TODO_CAT) return '✅';
+    if (kindOrFolder.id === DONG_CAT) return '🏢';
     return kindOrFolder.kind === 'doc' ? '📄' : '📝';
   }
   return kindOrFolder === 'doc' ? '📄' : '📝';
@@ -1765,7 +1782,7 @@ const S = {
   userName: '',
   works: [], photos: {}, pdfs: {}, pdfSubcol: null, activeId: null, view: 'list',
   folders: clone(DEFAULT_FOLDERS), foldersDoc: null, foldersUpdatedAt: 0, foldersLoaded: false, foldersSaving: false,
-  folderId: null,
+  folderId: null, dongSel: null,
   todoMonth: null, todoSelDate: '', todoFilter: 'all', todoEditingId: null, todoBusy: {}, todoPick: null,
   q: '', showArchived: false,
   renderedFor: null, pendingRemote: false,
@@ -2411,6 +2428,135 @@ async function deleteTodo(id){
   }
 }
 
+/* ──────────────────────────────────────────────────────────
+   v16: 동별 현황 게시판 — 동 → 라인 → 항목
+   · 라인 1개 = 글 1개. category:'dong', location=동 이름(예: 101동),
+     assignee=라인 이름(예: 1·2라인), title='101동 1·2라인'
+   · 항목(층수·고층부·소방·전기 등)은 내용(note) 양식으로 채우고,
+     소방·전기 도면은 사진·파일 첨부(PDF)로 올립니다. (규칙 변경 없음)
+   ────────────────────────────────────────────────────────── */
+function isDongDoc(w){ return !!(w && w.category === DONG_CAT); }
+function dongDocs(){ return S.works.filter((w) => isDongDoc(w) && w.archived !== true); }
+function dongNameOf(w){ return String((w && w.location) || '').trim() || '동 미입력'; }
+function lineNameOf(w){
+  const a = String((w && w.assignee) || '').trim();
+  if (a) return a;
+  const t = String((w && w.title) || '').trim();
+  const d = dongNameOf(w);
+  return (d !== '동 미입력' && t.indexOf(d) === 0) ? (t.slice(d.length).trim() || t) : (t || '라인');
+}
+function dongSortKey(name){ const m = /(\d+)/.exec(String(name || '')); return m ? parseInt(m[1], 10) : 99999; }
+function dongBuildings(){
+  const map = new Map();
+  dongDocs().forEach((w) => {
+    const d = dongNameOf(w);
+    if (!map.has(d)) map.set(d, []);
+    map.get(d).push(w);
+  });
+  return Array.from(map.entries())
+    .map(([name, lines]) => ({ name: name, lines: lines.slice().sort((a, b) => dongSortKey(lineNameOf(a)) - dongSortKey(lineNameOf(b)) || lineNameOf(a).localeCompare(lineNameOf(b), 'ko')) }))
+    .sort((a, b) => dongSortKey(a.name) - dongSortKey(b.name) || a.name.localeCompare(b.name, 'ko'));
+}
+function dongTemplateNote(){
+  return [
+    '■ 기본 현황',
+    '- 최고층: ',
+    '- 고층부: 층부터',
+    '- 세대수·라인 구성: ',
+    '',
+    '■ 소방',
+    '- 소방 도면: (아래 파일 첨부·사진에 올리기)',
+    '- 소화전·스프링클러: ',
+    '- 감지기·수신반: ',
+    '',
+    '■ 전기',
+    '- 전기 도면: (아래 파일 첨부·사진에 올리기)',
+    '- 분전반·계량기 위치: ',
+    '',
+    '■ 급수·난방',
+    '- ',
+    '',
+    '■ 승강기',
+    '- ',
+    '',
+    '■ 특이사항·팁',
+    '- '
+  ].join('\n');
+}
+function renderDongView(folder){
+  $('#folderMeta').hidden = false;
+  $('#workList').hidden = false;
+  $('#todoWrap').hidden = true;
+  $('#folderTopIcon').textContent = folderIcon(folder);
+  $('#folderTopName').textContent = folder.name;
+  const newBtn = $('#newWorkBtn');
+  newBtn.hidden = false;
+  const buildings = dongBuildings();
+  const el = $('#workList');
+  const sel = S.dongSel ? buildings.find((b) => b.name === S.dongSel) : null;
+  if (S.dongSel && !sel) S.dongSel = null;
+  if (!sel) {
+    newBtn.textContent = '＋ 동·라인 추가';
+    $('#listCount').textContent = buildings.length ? ('동 ' + buildings.length + '개 · 라인 ' + dongDocs().length + '개') : '아직 등록된 동이 없습니다';
+    if (!buildings.length) {
+      el.innerHTML = '<div class="list-empty"><strong>동별 현황이 비어 있습니다</strong><p>위의 <b>＋ 동·라인 추가</b>를 눌러<br>예: 101동 → 1·2라인 순서로 만들어 보세요.<br>층수·고층부·소방·전기 도면 항목 양식이 자동으로 들어갑니다.</p></div>';
+      return;
+    }
+    el.innerHTML = '<p class="dong-guide">동을 누르면 라인별 현황이 나옵니다.</p><div class="dong-grid">' + buildings.map((b) => {
+      const pc = b.lines.reduce((n, w) => n + (Number(w.photoCount) || 0), 0);
+      const pn = b.lines.reduce((n, w) => n + pdfCountOf(w), 0);
+      const extra = [pc ? '사진 ' + pc + '장' : '', pn ? 'PDF ' + pn + '개' : ''].filter(Boolean).join(' · ');
+      return '<button type="button" class="dong-card" data-dong="' + esc(b.name) + '">' +
+        '<span class="dong-ic" aria-hidden="true">🏢</span>' +
+        '<span class="dong-name">' + esc(b.name) + '</span>' +
+        '<span class="dong-sub">라인 ' + b.lines.length + '개' + (extra ? ' · ' + extra : '') + '</span></button>';
+    }).join('') + '</div>';
+    return;
+  }
+  newBtn.textContent = '＋ ' + sel.name + ' 라인 추가';
+  $('#listCount').textContent = sel.name + ' · 라인 ' + sel.lines.length + '개';
+  el.innerHTML = '<div class="dong-head"><button type="button" class="dong-back" data-act="dongBack">‹ 동 목록</button>' +
+    '<span class="dong-head-name">🏢 ' + esc(sel.name) + '</span></div>' +
+    sel.lines.map((w) => {
+      const pc = Number(w.photoCount) || 0, pn = pdfCountOf(w);
+      const stats = [pc ? '사진 ' + pc + '장' : '', pn ? 'PDF ' + pn + '개' : ''].filter(Boolean).join(' · ');
+      const first = String(w.note || '').split('\n').map((x) => x.trim()).filter((x) => x && x.indexOf('■') !== 0 && x !== '-')[0] || '';
+      return '<button type="button" class="work-row' + (w.id === S.activeId ? ' is-active' : '') + '" data-work="' + esc(w.id) + '">' +
+        '<div class="row-title">' + esc(lineNameOf(w)) + '</div>' +
+        (first ? '<div class="row-note">' + esc(first.replace(/^-\s*/, '')) + '</div>' : '') +
+        (stats ? '<div class="row-stats">' + stats + '</div>' : '') +
+        '<div class="row-rev">최근 수정: ' + esc(w.updatedBy || '-') + ' · ' + fmtShort(w.updatedAt) + '</div></button>';
+    }).join('');
+}
+async function addDongFlow(){
+  if (!S.userName) { openNameModal(true); return; }
+  let dong = S.dongSel || '';
+  if (!dong) {
+    const v = await confirmModal({ title: '어느 동인가요?', message: '예: 101동', input: { value: '', placeholder: '101동' }, okLabel: '다음' });
+    if (typeof v !== 'string' || !v.trim()) return;
+    dong = v.trim().slice(0, 30);
+    if (!/동$/.test(dong) && /^\d+$/.test(dong)) dong = dong + '동';
+  }
+  const lv = await confirmModal({ title: dong + ' 몇 라인인가요?', message: '예: 1·2라인, 3·4라인', input: { value: '', placeholder: '1·2라인' }, okLabel: '만들기' });
+  if (typeof lv !== 'string' || !lv.trim()) return;
+  let line = lv.trim().slice(0, 30);
+  if (/^[\d·,\s]+$/.test(line)) line = line.replace(/\s+/g, '') + '라인';
+  const dup = dongDocs().find((w) => dongNameOf(w) === dong && lineNameOf(w) === line);
+  if (dup) { S.dongSel = dong; renderList(); openWork(dup.id); showToast('이미 있는 라인이에요 — 그 글을 열었습니다', 3000); return; }
+  const now = Date.now();
+  const w = {
+    id: uid('w'), title: dong + ' ' + line, category: DONG_CAT, location: dong, assignee: line,
+    note: dongTemplateNote(), status: 'doc', steps: [], tools: [], photoCount: 0, archived: false, rev: 0,
+    createdBy: S.userName, createdAt: now, updatedBy: S.userName, updatedAt: now
+  };
+  try { await S.store.saveWork(clone(w), new Set(), S.userName); }
+  catch (err) { console.error(err); showToast('라인을 만들지 못했습니다 — 연결을 확인하세요', 3600); return; }
+  if (!S.works.find((x) => x.id === w.id)) S.works = sortWorks([w].concat(S.works));
+  S.dongSel = dong; S.localRev = now;
+  renderList(); openWork(w.id);
+  showToast(dong + ' ' + line + '을(를) 만들었습니다 — 항목을 채워 보세요', 3200);
+}
+
 function renderHome(){
   const vis = visibleFolders();
   const total = S.works.filter((w) => w.archived !== true).length;
@@ -2422,11 +2568,12 @@ function renderHome(){
   }
   grid.innerHTML = vis.map((f) => {
     const isTodo = f.id === TODO_CAT;
-    const n = isTodo ? countOpenTodos() : countDocsInFolder(f.id);
+    const isDong = f.id === DONG_CAT;
+    const n = isTodo ? countOpenTodos() : (isDong ? dongBuildings().length : countDocsInFolder(f.id));
     return '<button type="button" class="folder-card" data-folder="' + esc(f.id) + '" data-kind="' + f.kind + '"' + (isTodo ? ' data-todo="1"' : '') + '>' +
       '<span class="folder-ic" aria-hidden="true">' + folderIcon(f) + '</span>' +
       '<span class="folder-name">' + esc(f.name) + '</span>' +
-      '<span class="folder-foot"><span class="folder-count"' + (isTodo ? ' title="미완료 할 일 ' + n + '개"' : '') + '>' + n + '개</span></span>' +
+      '<span class="folder-foot"><span class="folder-count">' + n + (isDong ? '동' : '개') + '</span></span>' +
       '</button>';
   }).join('');
 }
@@ -2479,20 +2626,22 @@ function renderList(){
   $('#homeView').hidden = !home;
   $('#folderView').hidden = home;
   const todoMode = !home && !q && !archivedView && !!folder && folder.id === TODO_CAT;
+  const dongMode = !home && !q && !archivedView && !!folder && folder.id === DONG_CAT;
   if (home) renderHome();
   else if (todoMode) renderTodoView(folder);
+  else if (dongMode) renderDongView(folder);
   else renderFolderView(q, archivedView, folder);
   updateUsage();
 }
 function openFolder(id){
   const f = folderById(id); if (!f) return;
-  S.folderId = f.id; S.q = ''; const si = $('#searchInput'); if (si) si.value = '';
+  S.folderId = f.id; S.dongSel = null; S.q = ''; const si = $('#searchInput'); if (si) si.value = '';
   if (S.showArchived) { S.showArchived = false; $('#showArchived').checked = false; }
   renderList();
   window.scrollTo(0, 0);
 }
 function goHome(){
-  S.folderId = null; S.q = ''; const si = $('#searchInput'); if (si) si.value = '';
+  S.folderId = null; S.dongSel = null; S.q = ''; const si = $('#searchInput'); if (si) si.value = '';
   if (S.showArchived) { S.showArchived = false; $('#showArchived').checked = false; }
   renderList();
   window.scrollTo(0, 0);
@@ -2835,7 +2984,9 @@ function renderDetailState(){
   $('#dNote').value = w.note || '';
   $('#dTitle').placeholder = '제목을 적어 주세요';
   $('#dLocation').placeholder = '예: 101동 기계실';
-  $('#dNote').placeholder = '여기에 내용을 편하게 적어 주세요\n(유튜브 링크를 붙여넣으면 아래에 영상이 바로 뜹니다)';
+  $('#dNote').placeholder = (fid === DONG_CAT)
+    ? '층수·고층부·소방·전기 항목을 적어 주세요'
+    : '여기에 내용을 편하게 적어 주세요\n(유튜브 링크를 붙여넣으면 아래에 영상이 바로 뜹니다)';
   $('#dCreated').textContent = '작성 ' + (w.createdBy || '-') + ' · ' + fmtShort(w.createdAt);
   const arch = w.archived === true;
   $('#archivedBanner').hidden = !arch;
@@ -3941,7 +4092,10 @@ function wireEvents(){
   $('#folderGrid').addEventListener('click', (e) => {
     const card = e.target.closest('[data-folder]'); if (card) openFolder(card.dataset.folder);
   });
-  $('#folderBackBtn').addEventListener('click', goHome);
+  $('#folderBackBtn').addEventListener('click', () => {
+    if (S.folderId === DONG_CAT && S.dongSel) { S.dongSel = null; renderList(); window.scrollTo(0, 0); return; }
+    goHome();
+  });
   $('#folderManageBtn').addEventListener('click', () => requestFolderAdmin(false));
   $('#adminCancel').addEventListener('click', closeAdminModal);
   $('#adminOk').addEventListener('click', submitAdminPin);
@@ -3983,11 +4137,14 @@ function wireEvents(){
     if (rst) { restoreWork(rst.dataset.restore); return; }
     const clear = e.target.closest('[data-act="clearFilter"]');
     if (clear) { S.q = ''; $('#searchInput').value = ''; renderList(); return; }
+    const dongCard = e.target.closest('[data-dong]');
+    if (dongCard) { S.dongSel = dongCard.dataset.dong; renderList(); window.scrollTo(0, 0); return; }
+    if (e.target.closest('[data-act="dongBack"]')) { S.dongSel = null; renderList(); window.scrollTo(0, 0); return; }
     const nf = e.target.closest('[data-act="newInFolder"]');
     if (nf) { createWork(); return; }
     const row = e.target.closest('[data-work]'); if (row) openWork(row.dataset.work);
   });
-  $('#newWorkBtn').addEventListener('click', createWork);
+  $('#newWorkBtn').addEventListener('click', () => { if (S.folderId === DONG_CAT) addDongFlow(); else createWork(); });
 
   // v13: 해야할 일 (달력 · 체크리스트 · 추가/수정 시트) — v14: 시트 한 달력 기한 선택기
   $('#todoWrap').addEventListener('click', onTodoClick);
