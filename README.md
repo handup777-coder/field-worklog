@@ -1,8 +1,25 @@
-# 현장 작업노트 (v4)
+# 현장 작업노트 (v6)
 
-현장 시설 관리 팀이 **작업별 작업 사진 + PDF 도면 + 공정(절차) + 필요 공구**를 함께 올리고 수정하는 웹앱(PWA)입니다.
+현장 시설 관리 팀이 **폴더별로 작업 글(공정·공구·작업 사진)과 자료 글(사진·PDF 안내문·메모)**을 함께 올리고 수정하는 웹앱(PWA)입니다.
 GitHub Pages에 올려 쓰고, `firebase-config.js`에 설정값이 들어 있으면 실시간 공동 편집(Firebase Firestore)으로 동작합니다.
 (설정을 비워 두면 이 기기에만 저장하는 데모 모드로 열립니다.)
+
+## v6에서 달라진 점
+
+- **폴더식 첫 화면** — 기본 폴더 4개: `시설`(작업) · `영선`(작업) · `동절기`(자료) · `자료실`(자료).
+  - 첫 화면은 폴더 카드(아이콘·이름·유형 라벨 `작업`/`자료`·글 개수) 그리드 + **전체 검색** + **폴더 관리**.
+  - 폴더 안에 들어가면 `< 전체 폴더` 뒤로가기, 폴더 이름, **`＋ 새 작업 올리기` / `＋ 새 자료 올리기`** 큰 버튼, 그 폴더의 글 목록.
+  - **폴더 관리 모달**: `＋ 새 폴더 만들기`(이름 + 양식 `🔧 작업` / `📄 자료`), 이름 수정, 양식 변경, 순서 이동(위/아래), 숨김·다시 보이기.
+  - 폴더 목록은 `field_worklog_works/__folders_config__` 문서 하나(`note`에 JSON, ≤5000자)에 저장해 팀 전체에 실시간 반영됩니다. **기존 v4 Firestore 규칙을 그대로 씁니다(콘솔 규칙 다시 수정 불필요).**
+- **작업 글 / 자료 글 양식 분리** — 글의 양식은 `status` 필드(`work` | `doc`), 폴더는 `category` 필드(폴더 ID, ≤20자)에 저장합니다.
+  - 🔧 **작업 글**: 제목 · 폴더 이동 · 위치 · **공정**(체크 + 내용 + 주의) · **작업 사진** · **필요 공구** · 메모. `PDF 도면·안내문` 섹션과 `상태·작업일·담당자` 칸은 숨김. 하단 바 `📷 사진 찍기` / `＋ 공정 추가`.
+  - 📄 **자료 글**: 제목 · 폴더 이동 · 위치 · **사진·안내문** · **PDF 도면·안내문**(R2 업로드 · 열기 · 빼기) · 간단 메모. `공정` · `필요 공구` 섹션과 `상태·작업일·담당자` 칸은 숨김. 하단 바 `📷 사진 찍기` / `📄 PDF 올리기`.
+- **전체 검색** — 모든 폴더의 글에서 제목·공정·공구·메모·PDF 이름을 찾고, 결과에 어느 폴더 글인지 배지로 표시합니다.
+- **카톡 공유용 복사** — 작업 글은 공정·공구·사진 위주, 자료 글은 메모·사진·PDF 링크 위주로 만듭니다.
+- **백업 v3** — `전체 백업 저장` 파일에 `folders`(폴더 목록)를 함께 저장하고, 불러올 때 있으면 함께 복원합니다(예전 백업도 그대로 호환).
+- **HEIC 안내** — 아이폰 `.heic`/`.heif` 사진 변환 실패 시 “아이폰(HEIC) 사진은 크롬에서 안 열릴 수 있어요. 카메라로 새로 찍거나 JPG로 바꿔 올려 주세요.”라고 안내합니다.
+- **예전 분류 호환** — v5의 `category`(`배관`·`난방`·`전기`·`승강기`·`영선`·`기타`) 글도 `시설`(영선은 `영선`) 폴더로 안전하게 매핑해 보입니다.
+- `sw.js` 캐시 이름: `field-worklog-v6`.
 
 ## v4에서 달라진 점
 
@@ -27,7 +44,7 @@ GitHub Pages에 올려 쓰고, `firebase-config.js`에 설정값이 들어 있�
 | `index.html` | 앱 전체 (화면·스타일·동작이 이 파일 하나에 들어 있음) |
 | `firebase-config.js` | Firebase 키, 컬렉션 이름, R2 Worker 주소(`r2UploadUrl`), 접근 코드(PIN) 설정. 비어 있으면 데모 모드 |
 | `manifest.json` | PWA 설치 정보 (앱 이름·아이콘·테마색) |
-| `sw.js` | 오프라인 캐시 서비스 워커 (`CACHE_NAME = field-worklog-v4`) |
+| `sw.js` | 오프라인 캐시 서비스 워커 (`CACHE_NAME = field-worklog-v6`) |
 | `icon-192.png` · `icon-512.png` | 홈 화면 아이콘 |
 | `preview-mobile.html` | PC에서 390×844 모바일 미리보기 |
 | `firestore.rules` | Firestore에 붙여 넣을 보안 규칙 (v4 — 아래 저장 구조 참고) |
@@ -48,10 +65,15 @@ GitHub Pages에 올려 쓰고, `firebase-config.js`에 설정값이 들어 있�
   - `DELETE /file/<key>` — 405 (삭제 불가. 앱의 `빼기`는 `deleted: true` 표시만)
 - Worker 호출은 원시 본문(`Content-Type: application/pdf` 등)이 아니라 **FormData(`file`)** 로 보내야 동작합니다. 앱은 `FormData`로 업로드합니다.
 
-## Firestore 저장 구조 (v4)
+## Firestore 저장 구조 (v6)
 
-- `field_worklog_works/{작업ID}` — 작업 문서
-  `id, title, category, location, note, status, workDate, assignee, steps[], tools[], photoCount, archived, archivedAt?, archivedBy?, rev, createdBy, createdAt, updatedBy, updatedAt, pdfs[]?(폴백), pdfCount?(폴백)`
+- `field_worklog_works/__folders_config__` — **팀 공유 폴더 목록** 문서 하나
+  `title: "__folders_config__"`, `archived: true`, `note: JSON.stringify([{id,name,kind,hidden}, ...])` (≤5000자), `createdBy, updatedBy, createdAt, updatedAt, rev`
+  - 앱은 목록·보관함·백업·검색·저장량에서 이 문서(`id === '__folders_config__'`)를 완전히 제외합니다.
+  - v4 `validWork` 규칙을 그대로 통과합니다.
+- `field_worklog_works/{작업ID}` — 글 문서
+  `id, title, category(폴더 ID ≤20자, 예: sisul/youngsun/winter/docs/f_xxxxxx), status('work' | 'doc'), location, note, steps[], tools[], photoCount, archived, archivedAt?, archivedBy?, rev, createdBy, createdAt, updatedBy, updatedAt, pdfs[]?(폴백), pdfCount?(폴백)`
+  - 작업 글은 `steps[]`/`tools[]`를, 자료 글은 `pdfs`를 주로 씁니다. 양식과 무관하게 데이터는 보존됩니다.
   - `steps[]` / `tools[]` 항목은 `{ id, ..., updatedAt, updatedBy }`, 지운 항목은 `{ id, _deleted: true, updatedAt }` (7일 뒤 정리)
 - `field_worklog_works/{작업ID}/photos/{사진ID}` — **썸네일 문서** (긴 변 320px, JPEG q=0.65, 약 15~30KB)
   `id, workId, thumb, tag, caption, w, h, bytes, createdAt, createdBy, updatedAt, updatedBy, hasFull, hq?, deleted?, fullUrl?(R2), fullKey?(R2), r2?(R2)`
@@ -72,9 +94,9 @@ GitHub Pages에 올려 쓰고, `firebase-config.js`에 설정값이 들어 있�
 ### 알려진 한계
 
 - `firestore.rules`는 링크를 아는 사람이면 쓰게 되어 있습니다. 외부에 넓게 공개할 때는 Firebase Authentication과 규칙을 추가하세요.
-- HEIC 등 브라우저가 못 읽는 사진 형식은 추가되지 않습니다. (JPG·PNG·WebP 권장)
+- HEIC 등 브라우저가 못 읽는 사진 형식은 추가되지 않습니다. (JPG·PNG·WebP 권장 — HEIC는 안내 문구를 보여 줍니다)
 - R2에 올린 파일은 Worker가 삭제를 허용하지 않으므로 앱에서 `빼기`만 되고 R2 원본은 남습니다. (Firebase 콘솔의 Cloudflare R2에서 직접 정리)
-- JSON 백업(`전체 백업 저장`)은 Firestore 문서 기준이라, 서브컬렉션에 있는 PDF 도면 메타데이터는 포함되지 않습니다. (pdfs 배열 폴백일 때는 작업 문서와 함께 백업됩니다)
+- JSON 백업(`전체 백업 저장`)은 글·사진·PDF 메타데이터·폴더 목록(`folders`)을 포함합니다(v3).
 - 공정·공구 삭제 표시(tombstone)는 저장 후 7일 뒤 흔적이 정리됩니다.
 - 저장량 표시는 추정치입니다.
 
