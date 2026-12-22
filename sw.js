@@ -1,0 +1,90 @@
+// 현장 작업노트 - 오프라인 지원 서비스 워커
+// 범위: self.registration.scope (GitHub Pages에서는 /저장소이름/)
+// v1: 첫 배포. index.html·manifest·아이콘을 캐시해 오프라인에서도 앱 껍데기를 연다.
+//     HTML과 firebase-config.js는 네트워크 우선(최신 설정 반영), 나머지는 캐시 우선.
+// v2: Firebase(wnote-eadad) 실시간 연결 설정 반영 · 컬렉션 field_worklog_works.
+const CACHE_NAME = 'field-worklog-v2';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './firebase-config.js',
+  './icon-192.png',
+  './icon-512.png'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.all(ASSETS.map((url) =>
+        fetch(new Request(url, { cache: 'reload' }))
+          .then((res) => (res && res.ok ? cache.put(url, res) : null))
+          .catch(() => null)
+      )))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((key) => key.startsWith('field-worklog-') && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  if (!req.url.startsWith(self.location.origin)) return; // Firebase·gstatic 요청은 그대로 통과
+
+  const scopePath = new URL(self.registration.scope).pathname;
+  const url = new URL(req.url);
+  if (!url.pathname.startsWith(scopePath)) return; // 같은 도메인의 다른 앱은 건드리지 않음
+
+  const isHTML = req.mode === 'navigate' ||
+    url.pathname === scopePath ||
+    url.pathname === scopePath + 'index.html';
+  const isConfig = url.pathname === scopePath + 'firebase-config.js';
+
+  if (isHTML || isConfig) {
+    // 네트워크 우선: 최신 HTML·설정을 받아 캐시에 넣고, 오프라인이면 캐시 사용
+    event.respondWith(
+      fetch(req.url, { cache: 'no-cache' })
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              if (isHTML) { cache.put('./', copy.clone()); cache.put('./index.html', copy); }
+              else { cache.put(req.url, copy); }
+            });
+            return res;
+          }
+          return caches.match(req, { ignoreSearch: true }).then((cached) => cached || res);
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true })
+          .then((cached) => cached || (isHTML ? caches.match('./index.html') : null))
+          .then((cached) => cached || (isHTML ? caches.match('./') : null))
+          .then((cached) => cached || new Response('오프라인 상태입니다.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }))
+        )
+    );
+    return;
+  }
+
+  // 정적 자산은 캐시 우선
+  event.respondWith(
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
+      if (cached) return cached;
+      return fetch(req).then((res) => {
+        if (res && res.ok && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      }).catch(() => new Response('오프라인 상태입니다.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }));
+    })
+  );
+});
