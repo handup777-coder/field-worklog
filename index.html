@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="theme-color" content="#1d4a39">
-<meta name="description" content="현장 작업의 공정 순서, 필요 공구, 작업 사진을 팀원과 함께 기록하는 작업 노트">
-<title>현장 작업노트</title>
+<meta name="description" content="강서 힐스테이트 작업 기록 · 설비 정보 · 현장 팁을 팀원과 함께 모으는 노트">
+<title>강서 힐스테이트 설비노트</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -54,7 +54,7 @@ svg{flex:none;}
 .topbar{position:sticky;top:0;z-index:30;height:var(--bar-h);display:flex;align-items:center;gap:6px;padding:0 10px;background:rgba(241,239,233,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
 .brand{display:flex;align-items:center;gap:6px;min-width:0;}
 .brand-mark{width:24px;height:24px;}
-.brand-name{font-size:16.5px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;}
+.brand-name{font-size:16.5px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .topbar-right{margin-left:auto;display:flex;align-items:center;gap:6px;}
 .mode-chip{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;background:var(--surface);}
 .mode-chip i{width:8px;height:8px;border-radius:50%;background:#a5a094;flex:none;}
@@ -115,7 +115,6 @@ svg{flex:none;}
 .track{display:block;width:46px;height:4px;border-radius:2px;background:var(--line);overflow:hidden;}
 .track i{display:block;height:100%;background:var(--accent);border-radius:2px;}
 .row-title{font-size:18.5px;font-weight:800;line-height:1.35;letter-spacing:-0.02em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
-.row-note{margin-top:3px;font-size:15px;line-height:1.45;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .row-loc{margin-top:3px;font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .row-stats{margin-top:6px;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.45;word-break:keep-all;}
 .row-rev{margin-top:3px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -302,7 +301,7 @@ svg{flex:none;}
 .pdf-row{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 12px;border:1px solid var(--line-soft);border-radius:10px;background:var(--surface);}
 .pdf-badge{flex:none;display:grid;place-items:center;width:42px;height:48px;border-radius:8px;background:var(--danger-tint);color:var(--danger);font-size:12px;font-weight:800;letter-spacing:.02em;}
 .pdf-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
-.pdf-name{font-size:16px;font-weight:800;line-height:1.35;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+.pdf-name{font-size:16px;font-weight:800;line-height:1.35;color:var(--ink);word-break:break-all;overflow-wrap:anywhere;}
 .pdf-meta{font-size:13px;line-height:1.35;color:var(--muted);font-variant-numeric:tabular-nums;white-space:normal;word-break:keep-all;}
 .pdf-open{flex:none;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 15px;border-radius:10px;background:var(--accent);color:#fff;font-size:16px;font-weight:800;text-decoration:none;white-space:nowrap;}
 .pdf-open:hover{background:var(--accent-strong);}
@@ -338,8 +337,8 @@ svg{flex:none;}
 .modal-input{display:block;width:100%;height:54px;margin-top:12px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:20px;font-weight:700;}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;}
 .modal-actions button{height:50px;padding:0 18px;border-radius:10px;font-size:16.5px;font-weight:700;}
-#modalCancel,#adminCancel{border:1px solid var(--line);background:var(--surface);color:var(--ink);}
-#modalOk,#adminOk{border:0;background:var(--accent);color:#fff;font-weight:800;}
+#modalCancel{border:1px solid var(--line);background:var(--surface);color:var(--ink);}
+#modalOk{border:0;background:var(--accent);color:#fff;font-weight:800;}
 #modalOk.is-danger{background:var(--danger);}
 
 /* ── 첫 실행 이름 입력 모달 ──────────────── */
@@ -392,9 +391,6 @@ svg{flex:none;}
 .home-title{font-size:21px;font-weight:800;letter-spacing:-0.02em;}
 .home-sub{margin-top:2px;font-size:14px;color:var(--muted);}
 .btn-folder-manage{height:46px;padding:0 11px;font-size:14.5px;flex:none;}
-.home-manage{display:flex;flex-direction:column;align-items:flex-end;flex:none;}
-.admin-hint{margin-top:2px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.01em;}
-.admin-err{margin-top:8px;font-size:14.5px;font-weight:700;line-height:1.5;color:var(--danger);word-break:keep-all;}
 .folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
 .folder-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:112px;padding:14px 12px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;}
 .folder-card:hover{border-color:var(--accent-line);background:#fff;}
@@ -510,7 +506,7 @@ svg{flex:none;}
 <section class="lock" id="lockScreen" hidden aria-labelledby="lockTitle">
   <div class="lock-box">
     <svg class="lock-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1d4a39"/><path d="M6.5 12.4l3.4 3.4L17.5 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h1 id="lockTitle">현장 작업노트</h1>
+    <h1 id="lockTitle">강서 힐스테이트 설비노트</h1>
     <p>팀에서 받은 접근 코드를 입력하세요.</p>
     <input id="pinInput" class="pin-input" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="••••" aria-label="팀 접근 코드">
     <button type="button" class="btn-primary" id="pinBtn">들어가기</button>
@@ -522,7 +518,7 @@ svg{flex:none;}
   <header class="topbar">
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1d4a39"/><path d="M6.5 12.4l3.4 3.4L17.5 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="brand-name">현장 작업노트</span>
+      <span class="brand-name">강서 힐스테이트 설비노트</span>
     </div>
     <div class="topbar-right">
       <span class="mode-chip" id="modeChip" data-mode="loading" title="Firebase에 연결하는 중입니다"><i></i><span id="modeChipText">연결 중…</span></span>
@@ -534,7 +530,7 @@ svg{flex:none;}
   </header>
 
   <div class="layout" id="layout" data-view="list">
-    <aside class="list-pane" id="listPane" aria-label="현장 작업노트">
+    <aside class="list-pane" id="listPane" aria-label="강서 힐스테이트 설비노트">
       <div class="list-head">
         <div class="search-wrap">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -548,10 +544,7 @@ svg{flex:none;}
             <h2 class="home-title">폴더</h2>
             <p class="home-sub" id="homeSub"></p>
           </div>
-          <div class="home-manage">
-            <button type="button" class="btn-line btn-folder-manage" id="folderManageBtn">📁 폴더 관리</button>
-            <span class="admin-hint">🔒 관리자 전용</span>
-          </div>
+          <button type="button" class="btn-line btn-folder-manage" id="folderManageBtn">📁 폴더 관리</button>
         </div>
         <div class="folder-grid" id="folderGrid"></div>
         <button type="button" class="btn-add-folder" id="addFolderQuickBtn">＋ 새 폴더 만들기</button>
@@ -596,7 +589,7 @@ svg{flex:none;}
     <main class="detail-pane" id="detailPane">
       <div class="detail-empty" id="detailEmpty">
         <div class="empty-inner">
-          <p class="empty-kicker">현장 작업노트</p>
+          <p class="empty-kicker">강서 힐스테이트 설비노트</p>
           <h2>폴더를 고르고 글을 보세요</h2>
           <p class="empty-desc">왼쪽 <b>폴더</b>를 누르면 그 안의 글이 열립니다. 작업 글에는 공정·공구·작업 사진을, 자료 글에는 사진·PDF 안내문·메모를 담습니다.</p>
           <dl class="empty-stats">
@@ -756,20 +749,6 @@ svg{flex:none;}
   </div>
 </div>
 
-<!-- 관리자 확인 모달 (폴더 관리 전용) -->
-<div class="modal-back" id="adminBack" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-    <h3 id="adminTitle">🔒 관리자 확인</h3>
-    <p>폴더 관리는 관리자만 할 수 있어요. 관리자 번호 4자리를 입력해 주세요.</p>
-    <input id="adminPin" class="modal-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="관리자 번호">
-    <p class="admin-err" id="adminErr" hidden>번호가 맞지 않습니다. 관리자만 폴더를 수정할 수 있어요.</p>
-    <div class="modal-actions">
-      <button type="button" id="adminCancel">취소</button>
-      <button type="button" id="adminOk">확인</button>
-    </div>
-  </div>
-</div>
-
 <!-- 폴더 관리 모달 -->
 <div class="sheet-back" id="folderModalBack" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="folderModalTitle">
@@ -852,12 +831,6 @@ const PHOTO_TAGS = {
   doc: ['안내문','위치 사진','연락처표','도면','기타']
 };
 const HEIC_MSG = '아이폰(HEIC) 사진은 크롬에서 안 열릴 수 있어요. 카메라로 새로 찍거나 JPG로 바꿔 올려 주세요.';
-/* 관리자 번호(PIN) — 평문을 저장하지 않고 SHA-256 해시로 비교합니다.
-   · crypto.subtle을 못 쓰는 환경(비보안 컨텍스트 등)에서는 아래 폴백 해시로 같은 비교를 합니다.
-   · 폴더 관리(폴더 추가·수정·양식·순서·숨김)에만 쓰이고, 일반 글 작성·조회는 묻지 않습니다. */
-const ADMIN_PIN_SHA256 = '10817df0e1576683281c68a35157e456c39ec64bd3887c0c8ca94b7a0fc38cc9';
-const ADMIN_PIN_FALLBACK = '3b98554bb03acbdd';
-const ADMIN_SESSION_KEY = 'worklog.adminUnlocked.v1';
 const LS = {
   works: 'worklog.demo.works.v1',
   user: 'worklog.user.v1',
@@ -1665,15 +1638,6 @@ function matchesQuery(w, q){
   return q.split(/\s+/).filter(Boolean).every((tok) => hay.indexOf(tok) >= 0);
 }
 
-function noteFirstLine(note){
-  const lines = String(note == null ? '' : note).replace(/\r\n?/g, '\n').split('\n');
-  for (let i = 0; i < lines.length; i++) {
-    const t = lines[i].replace(/\s+/g, ' ').trim();
-    if (t) return t;
-  }
-  return '';
-}
-
 function workRowHtml(w, showFolder){
   const kind = kindOfDoc(w);
   const f = folderOfDoc(w);
@@ -1682,33 +1646,21 @@ function workRowHtml(w, showFolder){
   const pct = steps.length ? Math.round(done / steps.length * 100) : 0;
   const active = w.id === S.activeId;
   const pc = Number(w.photoCount) || 0;
-  const pn = kind === 'doc' ? pdfCountOf(w) : 0;
-  // 게시판 스타일 목록: 여러 폴더가 섞여 보일 때(전체 검색·보관함)만 폴더명·유형 배지,
-  // 폴더 안에서는 지금 보고 있는 폴더가 분명하므로 배지를 생략합니다.
-  const badges = [];
-  if (showFolder) {
-    badges.push('<span class="row-folder ' + (kind === 'doc' ? 'doc' : 'work') + '">' + esc(f ? f.name : '시설') + '</span>');
-    badges.push('<span class="kind-pill ' + kind + '">' + folderKindLabel(kind) + '</span>');
-  }
-  if (kind === 'work' && steps.length) {
-    badges.push('<span class="row-prog"><span class="row-prog-txt">완료 ' + done + '/' + steps.length + '</span><span class="track"><i style="width:' + pct + '%"></i></span></span>');
-  }
-  // 0인 항목은 아예 적지 않습니다 (사진·PDF·공정·공구 모두 1 이상일 때만)
-  const statParts = [];
+  let badges = '<div class="row-badges">';
+  if (showFolder) badges += '<span class="row-folder ' + (kind === 'doc' ? 'doc' : 'work') + '">' + esc(f ? f.name : '시설') + '</span>';
   if (kind === 'work') {
-    if (steps.length) statParts.push('공정 ' + steps.length);
-    if (tools.length) statParts.push('공구 ' + tools.length);
-    if (pc > 0) statParts.push('사진 ' + pc + '장');
+    badges += '<span class="row-prog"><span class="row-prog-txt">완료 ' + done + '/' + steps.length + '</span><span class="track"><i style="width:' + pct + '%"></i></span></span>';
   } else {
-    if (pc > 0) statParts.push('사진 ' + pc + '장');
-    if (pn > 0) statParts.push('PDF ' + pn + '개');
+    badges += '<span class="kind-pill doc">자료</span>';
   }
-  const noteLine = noteFirstLine(w.note);
-  const inner = (badges.length ? '<div class="row-badges">' + badges.join('') + '</div>' : '') +
+  badges += '</div>';
+  const stats = kind === 'work'
+    ? ('공정 ' + steps.length + ' · 공구 ' + tools.length + ' · 사진 ' + pc + '장')
+    : ('사진 ' + pc + '장 · PDF ' + pdfCountOf(w) + '개');
+  const inner = badges +
     '<div class="row-title">' + esc(w.title || '제목 없음') + '</div>' +
-    (noteLine ? '<div class="row-note">' + esc(noteLine) + '</div>' : '') +
     (w.location ? '<div class="row-loc">' + esc(w.location) + '</div>' : '') +
-    (statParts.length ? '<div class="row-stats">' + statParts.join(' · ') + '</div>' : '') +
+    '<div class="row-stats">' + stats + '</div>' +
     '<div class="row-rev">최근 수정: ' + esc(w.updatedBy || '-') + ' · ' + fmtShort(w.updatedAt) + '</div>';
   const rowBtn = '<button type="button" class="work-row' + (active ? ' is-active' : '') + '" data-work="' + esc(w.id) + '" aria-current="' + (active ? 'true' : 'false') + '">' + inner + '</button>';
   if (w.archived === true) {
@@ -1884,64 +1836,8 @@ function renderFolderManager(){
         '<button type="button" class="fm-btn" data-act="fmShow" style="flex:none;padding:0 12px">다시 보이기</button></div>'
       ).join('') + '</div>'
     : '';
-  $('#fmHint').textContent = '🔒 관리자 전용 — 폴더 이름·양식을 바꾸면 바로 팀 전체에 저장됩니다. 숨긴 폴더의 글은 지워지지 않고 전체 검색에서 찾을 수 있어요.';
+  $('#fmHint').textContent = '폴더 이름·양식을 바꾸면 바로 팀 전체에 저장됩니다. 숨긴 폴더의 글은 지워지지 않고 전체 검색에서 찾을 수 있어요.';
 }
-/* ── 관리자 번호(PIN) 확인 — 폴더 관리에만 적용 ─────────── */
-function adminPinFallback(pin){
-  function fnv(s){
-    let h = 0x811c9dc5;
-    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
-    return (h >>> 0).toString(16).padStart(8, '0');
-  }
-  return fnv('wl-admin:' + pin) + fnv(pin + ':wl');
-}
-async function verifyAdminPin(pin){
-  const v = String(pin || '').trim();
-  if (!/^\d{4}$/.test(v)) return false;
-  try {
-    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
-      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
-      const arr = new Uint8Array(buf);
-      let hex = '';
-      for (let i = 0; i < arr.length; i++) hex += arr[i].toString(16).padStart(2, '0');
-      return hex === ADMIN_PIN_SHA256;
-    }
-  } catch (e) {}
-  return adminPinFallback(v) === ADMIN_PIN_FALLBACK;
-}
-function isAdminUnlocked(){ return ssGet(ADMIN_SESSION_KEY) === '1'; }
-function requestFolderAdmin(withNew){
-  if (isAdminUnlocked()) { openFolderModal(!!withNew); return; }
-  S.adminPendingWithNew = !!withNew;
-  $('#adminPin').value = '';
-  $('#adminErr').hidden = true;
-  $('#adminBack').hidden = false;
-  document.body.classList.add('no-scroll');
-  setTimeout(() => { const el = $('#adminPin'); if (el) { try { el.focus(); } catch (e) {} } }, 40);
-}
-function closeAdminModal(){
-  $('#adminBack').hidden = true;
-  if ($('#folderModalBack').hidden) document.body.classList.remove('no-scroll');
-}
-async function submitAdminPin(){
-  const inp = $('#adminPin');
-  const v = (inp.value || '').replace(/\D/g, '').slice(0, 4);
-  const ok = await verifyAdminPin(v);
-  if (!ok) {
-    $('#adminErr').hidden = false;
-    inp.value = '';
-    try { inp.focus(); } catch (e) {}
-    return;
-  }
-  ssSet(ADMIN_SESSION_KEY, '1');
-  const withNew = S.adminPendingWithNew;
-  $('#adminBack').hidden = true;
-  $('#adminPin').value = '';
-  document.body.classList.remove('no-scroll');
-  showToast('관리자 확인됨 — 이 탭에서는 다시 묻지 않아요', 2200);
-  openFolderModal(withNew);
-}
-
 function openFolderModal(withNew){
   $('#folderModalBack').hidden = false;
   document.body.classList.add('no-scroll');
@@ -2185,7 +2081,7 @@ function renderDetailState(){
   $('#pdfStatus').textContent = '';
   S.lastSavedAt = 0;
   setSaveState('saved');
-  document.title = (w.title || '현장 노트') + ' · 현장 작업노트';
+  document.title = (w.title || '설비노트') + ' · 강서 힐스테이트 설비노트';
 }
 
 function autosize(ta){
@@ -2516,7 +2412,7 @@ function closeActive(){
   histReplace(null);
   renderDetailState();
   renderList();
-  document.title = '현장 작업노트';
+  document.title = '강서 힐스테이트 설비노트';
   if (isMobile()) window.scrollTo(0, 0);
 }
 function goBackFromDetail(){
@@ -2579,7 +2475,7 @@ function onWorks(list){
   } else {
     updateDetailCounters();
   }
-  if (cur.title && document.title.indexOf(cur.title) !== 0) document.title = cur.title + ' · 현장 작업노트';
+  if (cur.title && document.title.indexOf(cur.title) !== 0) document.title = cur.title + ' · 강서 힐스테이트 설비노트';
 }
 
 function onPhotos(workId, rawList){
@@ -3086,7 +2982,7 @@ async function exportJson(){
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = '현장작업노트_백업_' + ymd(new Date()) + '.json';
+    a.href = url; a.download = '강서힐스테이트_설비노트_백업_' + ymd(new Date()) + '.json';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 6000);
     showToast('글 ' + works.length + '건 · 폴더 ' + S.folders.length + '개 · 사진 ' + outPhotos.length + '장 · PDF ' + outPdfs.length + '개를 백업 파일로 저장했습니다', 3200);
@@ -3106,7 +3002,7 @@ async function onImportFile(e){
   if (!file) return;
   let data = null;
   try { data = JSON.parse(await file.text()); } catch (err) { data = null; }
-  if (!data || !Array.isArray(data.works)) { showToast('백업 파일을 읽지 못했습니다 — 현장 작업노트에서 저장한 파일인지 확인하세요'); return; }
+  if (!data || !Array.isArray(data.works)) { showToast('백업 파일을 읽지 못했습니다 — 강서 힐스테이트 설비노트에서 저장한 파일인지 확인하세요'); return; }
   const photos = Array.isArray(data.photos) ? data.photos.filter((p) => p && !p.deleted) : [];
   const pdfs = Array.isArray(data.pdfs) ? data.pdfs.filter((p) => p && !p.deleted && p.id && p.workId) : [];
   const backFolders = Array.isArray(data.folders) ? sanitizeFolders(data.folders) : [];
@@ -3283,13 +3179,8 @@ function wireEvents(){
     const card = e.target.closest('[data-folder]'); if (card) openFolder(card.dataset.folder);
   });
   $('#folderBackBtn').addEventListener('click', goHome);
-  $('#folderManageBtn').addEventListener('click', () => requestFolderAdmin(false));
-  $('#addFolderQuickBtn').addEventListener('click', () => requestFolderAdmin(true));
-  $('#adminCancel').addEventListener('click', closeAdminModal);
-  $('#adminOk').addEventListener('click', submitAdminPin);
-  $('#adminBack').addEventListener('mousedown', (e) => { if (e.target === $('#adminBack')) closeAdminModal(); });
-  $('#adminPin').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitAdminPin(); } });
-  $('#adminPin').addEventListener('input', () => { $('#adminErr').hidden = true; });
+  $('#folderManageBtn').addEventListener('click', () => openFolderModal(false));
+  $('#addFolderQuickBtn').addEventListener('click', () => openFolderModal(true));
   $('#folderModalClose').addEventListener('click', closeFolderModal);
   $('#folderModalBack').addEventListener('mousedown', (e) => { if (e.target === $('#folderModalBack')) closeFolderModal(); });
   $('#newFolderBtn').addEventListener('click', showNewFolderForm);
@@ -3350,7 +3241,7 @@ function wireEvents(){
   $('#dTitle').addEventListener('input', (e) => {
     const w = activeWork(); if (!w) return;
     w.title = e.target.value; touch(w); markDirty('title'); scheduleSave(); scheduleListRefresh();
-    document.title = (w.title || '현장 작업노트') + ' · 현장 작업노트';
+    document.title = (w.title || '강서 힐스테이트 설비노트') + ' · 강서 힐스테이트 설비노트';
   });
   $('#dFolder').addEventListener('change', (e) => { moveDocToFolder(e.target.value); });
   $('#dLocation').addEventListener('input', (e) => {
@@ -3445,10 +3336,6 @@ function wireEvents(){
     }
     if (!$('#modalBack').hidden) {
       if (e.key === 'Escape') closeModal(false);
-      return;
-    }
-    if (!$('#adminBack').hidden) {
-      if (e.key === 'Escape') closeAdminModal();
       return;
     }
     if (!$('#folderModalBack').hidden && e.key === 'Escape') closeFolderModal();
