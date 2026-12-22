@@ -338,8 +338,8 @@ svg{flex:none;}
 .modal-input{display:block;width:100%;height:54px;margin-top:12px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:20px;font-weight:700;}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;}
 .modal-actions button{height:50px;padding:0 18px;border-radius:10px;font-size:16.5px;font-weight:700;}
-#modalCancel,#adminCancel{border:1px solid var(--line);background:var(--surface);color:var(--ink);}
-#modalOk,#adminOk{border:0;background:var(--accent);color:#fff;font-weight:800;}
+#modalCancel{border:1px solid var(--line);background:var(--surface);color:var(--ink);}
+#modalOk{border:0;background:var(--accent);color:#fff;font-weight:800;}
 #modalOk.is-danger{background:var(--danger);}
 
 /* ── 첫 실행 이름 입력 모달 ──────────────── */
@@ -392,9 +392,6 @@ svg{flex:none;}
 .home-title{font-size:21px;font-weight:800;letter-spacing:-0.02em;}
 .home-sub{margin-top:2px;font-size:14px;color:var(--muted);}
 .btn-folder-manage{height:46px;padding:0 11px;font-size:14.5px;flex:none;}
-.home-manage{display:flex;flex-direction:column;align-items:flex-end;flex:none;}
-.admin-hint{margin-top:2px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.01em;}
-.admin-err{margin-top:8px;font-size:14.5px;font-weight:700;line-height:1.5;color:var(--danger);word-break:keep-all;}
 .folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
 .folder-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:112px;padding:14px 12px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;}
 .folder-card:hover{border-color:var(--accent-line);background:#fff;}
@@ -548,10 +545,7 @@ svg{flex:none;}
             <h2 class="home-title">폴더</h2>
             <p class="home-sub" id="homeSub"></p>
           </div>
-          <div class="home-manage">
-            <button type="button" class="btn-line btn-folder-manage" id="folderManageBtn">📁 폴더 관리</button>
-            <span class="admin-hint">🔒 관리자 전용</span>
-          </div>
+          <button type="button" class="btn-line btn-folder-manage" id="folderManageBtn">📁 폴더 관리</button>
         </div>
         <div class="folder-grid" id="folderGrid"></div>
         <button type="button" class="btn-add-folder" id="addFolderQuickBtn">＋ 새 폴더 만들기</button>
@@ -756,20 +750,6 @@ svg{flex:none;}
   </div>
 </div>
 
-<!-- 관리자 확인 모달 (폴더 관리 전용) -->
-<div class="modal-back" id="adminBack" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-    <h3 id="adminTitle">🔒 관리자 확인</h3>
-    <p>폴더 관리는 관리자만 할 수 있어요. 관리자 번호 4자리를 입력해 주세요.</p>
-    <input id="adminPin" class="modal-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="관리자 번호">
-    <p class="admin-err" id="adminErr" hidden>번호가 맞지 않습니다. 관리자만 폴더를 수정할 수 있어요.</p>
-    <div class="modal-actions">
-      <button type="button" id="adminCancel">취소</button>
-      <button type="button" id="adminOk">확인</button>
-    </div>
-  </div>
-</div>
-
 <!-- 폴더 관리 모달 -->
 <div class="sheet-back" id="folderModalBack" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="folderModalTitle">
@@ -852,12 +832,6 @@ const PHOTO_TAGS = {
   doc: ['안내문','위치 사진','연락처표','도면','기타']
 };
 const HEIC_MSG = '아이폰(HEIC) 사진은 크롬에서 안 열릴 수 있어요. 카메라로 새로 찍거나 JPG로 바꿔 올려 주세요.';
-/* 관리자 번호(PIN) — 평문을 저장하지 않고 SHA-256 해시로 비교합니다.
-   · crypto.subtle을 못 쓰는 환경(비보안 컨텍스트 등)에서는 아래 폴백 해시로 같은 비교를 합니다.
-   · 폴더 관리(폴더 추가·수정·양식·순서·숨김)에만 쓰이고, 일반 글 작성·조회는 묻지 않습니다. */
-const ADMIN_PIN_SHA256 = '10817df0e1576683281c68a35157e456c39ec64bd3887c0c8ca94b7a0fc38cc9';
-const ADMIN_PIN_FALLBACK = '3b98554bb03acbdd';
-const ADMIN_SESSION_KEY = 'worklog.adminUnlocked.v1';
 const LS = {
   works: 'worklog.demo.works.v1',
   user: 'worklog.user.v1',
@@ -1884,64 +1858,8 @@ function renderFolderManager(){
         '<button type="button" class="fm-btn" data-act="fmShow" style="flex:none;padding:0 12px">다시 보이기</button></div>'
       ).join('') + '</div>'
     : '';
-  $('#fmHint').textContent = '🔒 관리자 전용 — 폴더 이름·양식을 바꾸면 바로 팀 전체에 저장됩니다. 숨긴 폴더의 글은 지워지지 않고 전체 검색에서 찾을 수 있어요.';
+  $('#fmHint').textContent = '폴더 이름·양식을 바꾸면 바로 팀 전체에 저장됩니다. 숨긴 폴더의 글은 지워지지 않고 전체 검색에서 찾을 수 있어요.';
 }
-/* ── 관리자 번호(PIN) 확인 — 폴더 관리에만 적용 ─────────── */
-function adminPinFallback(pin){
-  function fnv(s){
-    let h = 0x811c9dc5;
-    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
-    return (h >>> 0).toString(16).padStart(8, '0');
-  }
-  return fnv('wl-admin:' + pin) + fnv(pin + ':wl');
-}
-async function verifyAdminPin(pin){
-  const v = String(pin || '').trim();
-  if (!/^\d{4}$/.test(v)) return false;
-  try {
-    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
-      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
-      const arr = new Uint8Array(buf);
-      let hex = '';
-      for (let i = 0; i < arr.length; i++) hex += arr[i].toString(16).padStart(2, '0');
-      return hex === ADMIN_PIN_SHA256;
-    }
-  } catch (e) {}
-  return adminPinFallback(v) === ADMIN_PIN_FALLBACK;
-}
-function isAdminUnlocked(){ return ssGet(ADMIN_SESSION_KEY) === '1'; }
-function requestFolderAdmin(withNew){
-  if (isAdminUnlocked()) { openFolderModal(!!withNew); return; }
-  S.adminPendingWithNew = !!withNew;
-  $('#adminPin').value = '';
-  $('#adminErr').hidden = true;
-  $('#adminBack').hidden = false;
-  document.body.classList.add('no-scroll');
-  setTimeout(() => { const el = $('#adminPin'); if (el) { try { el.focus(); } catch (e) {} } }, 40);
-}
-function closeAdminModal(){
-  $('#adminBack').hidden = true;
-  if ($('#folderModalBack').hidden) document.body.classList.remove('no-scroll');
-}
-async function submitAdminPin(){
-  const inp = $('#adminPin');
-  const v = (inp.value || '').replace(/\D/g, '').slice(0, 4);
-  const ok = await verifyAdminPin(v);
-  if (!ok) {
-    $('#adminErr').hidden = false;
-    inp.value = '';
-    try { inp.focus(); } catch (e) {}
-    return;
-  }
-  ssSet(ADMIN_SESSION_KEY, '1');
-  const withNew = S.adminPendingWithNew;
-  $('#adminBack').hidden = true;
-  $('#adminPin').value = '';
-  document.body.classList.remove('no-scroll');
-  showToast('관리자 확인됨 — 이 탭에서는 다시 묻지 않아요', 2200);
-  openFolderModal(withNew);
-}
-
 function openFolderModal(withNew){
   $('#folderModalBack').hidden = false;
   document.body.classList.add('no-scroll');
@@ -3283,13 +3201,8 @@ function wireEvents(){
     const card = e.target.closest('[data-folder]'); if (card) openFolder(card.dataset.folder);
   });
   $('#folderBackBtn').addEventListener('click', goHome);
-  $('#folderManageBtn').addEventListener('click', () => requestFolderAdmin(false));
-  $('#addFolderQuickBtn').addEventListener('click', () => requestFolderAdmin(true));
-  $('#adminCancel').addEventListener('click', closeAdminModal);
-  $('#adminOk').addEventListener('click', submitAdminPin);
-  $('#adminBack').addEventListener('mousedown', (e) => { if (e.target === $('#adminBack')) closeAdminModal(); });
-  $('#adminPin').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitAdminPin(); } });
-  $('#adminPin').addEventListener('input', () => { $('#adminErr').hidden = true; });
+  $('#folderManageBtn').addEventListener('click', () => openFolderModal(false));
+  $('#addFolderQuickBtn').addEventListener('click', () => openFolderModal(true));
   $('#folderModalClose').addEventListener('click', closeFolderModal);
   $('#folderModalBack').addEventListener('mousedown', (e) => { if (e.target === $('#folderModalBack')) closeFolderModal(); });
   $('#newFolderBtn').addEventListener('click', showNewFolderForm);
@@ -3445,10 +3358,6 @@ function wireEvents(){
     }
     if (!$('#modalBack').hidden) {
       if (e.key === 'Escape') closeModal(false);
-      return;
-    }
-    if (!$('#adminBack').hidden) {
-      if (e.key === 'Escape') closeAdminModal();
       return;
     }
     if (!$('#folderModalBack').hidden && e.key === 'Escape') closeFolderModal();
