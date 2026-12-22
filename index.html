@@ -2532,7 +2532,10 @@ function dongItemValue(w, itemId){
   const st = (w && w.steps || []).find((x) => x && x.id === 'item_' + itemId && !x._deleted);
   return st ? String(st.caution || '') : '';
 }
-function dongItemPhotos(w, itemId){ return (S.photos[w.id] || []).filter((p) => p && p.tag === 'item:' + itemId); }
+function dongItemPhotos(w, itemId){
+  return (S.photos[w.id] || []).filter((p) => p && (p.tag === 'item:' + itemId ||
+    (itemId === 'etc' && String(p.tag || '').indexOf('item:') !== 0)));
+}
 function dongItemPdfs(w, itemId){ return currentPdfs(w).filter((p) => p && p.itemId === itemId); }
 function dongItemFilled(w, itemId){
   return !!dongItemValue(w, itemId).trim() || dongItemPhotos(w, itemId).length > 0 || dongItemPdfs(w, itemId).length > 0;
@@ -3337,9 +3340,9 @@ function renderPhotos(){
 
 function updateDetailCounters(){
   const w = activeWork(); if (!w) return;
-  const photos = S.photos[w.id] || [];
+  const photos = isDongDoc(w) ? dongItemPhotos(w, S.dongItemSel) : (S.photos[w.id] || []);
   $('#photosSummary').textContent = photos.length ? photos.length + '장' : '';
-  const pdfs = currentPdfs(w);
+  const pdfs = isDongDoc(w) ? dongItemPdfs(w, S.dongItemSel) : currentPdfs(w);
   $('#pdfsSummary').textContent = pdfs.length ? pdfs.length + '개' : '';
 }
 
