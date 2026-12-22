@@ -53,7 +53,7 @@ svg{flex:none;}
 /* ── top bar ─────────────────────────────── */
 .topbar{position:sticky;top:0;z-index:30;height:var(--bar-h);display:flex;align-items:center;gap:6px;padding:0 10px;background:rgba(241,239,233,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
 .brand{display:flex;align-items:center;gap:6px;min-width:0;}
-.brand-mark{width:24px;height:24px;}
+.brand-mark{width:28px;height:28px;}
 .brand-name{font-size:16.5px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .topbar-right{margin-left:auto;display:flex;align-items:center;gap:6px;}
 .mode-chip{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;background:var(--surface);}
@@ -446,7 +446,7 @@ svg{flex:none;}
   :root{--bar-h:92px;}
   .topbar{height:auto;flex-wrap:wrap;align-items:center;row-gap:4px;padding:8px 12px;}
   .brand{width:100%;}
-  .brand-mark{width:26px;height:26px;}
+  .brand-mark{width:28px;height:28px;}
   .brand-name{font-size:18px;line-height:1.25;overflow:visible;text-overflow:clip;}
   .topbar-right{width:100%;margin-left:0;justify-content:space-between;}
 }
@@ -486,7 +486,7 @@ svg{flex:none;}
 <!-- 팀 접근 코드(PIN) 화면: firebase-config.js에 accessPin을 넣었을 때만 먼저 보입니다 -->
 <section class="lock" id="lockScreen" hidden aria-labelledby="lockTitle">
   <div class="lock-box">
-    <svg class="lock-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1d4a39"/><path d="M6.5 12.4l3.4 3.4L17.5 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="lock-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1d4a39"/><rect x="8.2" y="3.9" width="1.6" height="1.5" rx=".3" fill="#ffffff"/><path d="M6 18.8V5.9a1.1 1.1 0 0 1 1.1-1.1h3.8a1.1 1.1 0 0 1 1.1 1.1v12.9z" fill="#ffffff"/><path d="M12.8 18.8V10.3a1.1 1.1 0 0 1 1.1-1.1h3a1.1 1.1 0 0 1 1.1 1.1v8.5z" fill="#ffffff"/><path d="M6.85 7.2h1.8v2h-1.8zM9.35 7.2h1.8v2h-1.8zM6.85 10.1h1.8v2h-1.8zM9.35 10.1h1.8v2h-1.8zM6.85 13h1.8v2h-1.8zM9.35 13h1.8v2h-1.8zM13.65 11.3h1.5v1.8h-1.5zM15.65 11.3h1.5v1.8h-1.5zM13.65 14.1h1.5v1.8h-1.5zM15.65 14.1h1.5v1.8h-1.5z" fill="#1d4a39"/></svg>
     <h1 id="lockTitle">강서 힐스테이트 설비노트</h1>
     <p>팀에서 받은 접근 코드를 입력하세요.</p>
     <input id="pinInput" class="pin-input" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="••••" aria-label="팀 접근 코드">
@@ -498,7 +498,7 @@ svg{flex:none;}
 <div id="shell" hidden>
   <header class="topbar">
     <div class="brand">
-      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1d4a39"/><path d="M6.5 12.4l3.4 3.4L17.5 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1d4a39"/><rect x="8.2" y="3.9" width="1.6" height="1.5" rx=".3" fill="#ffffff"/><path d="M6 18.8V5.9a1.1 1.1 0 0 1 1.1-1.1h3.8a1.1 1.1 0 0 1 1.1 1.1v12.9z" fill="#ffffff"/><path d="M12.8 18.8V10.3a1.1 1.1 0 0 1 1.1-1.1h3a1.1 1.1 0 0 1 1.1 1.1v8.5z" fill="#ffffff"/><path d="M6.85 7.2h1.8v2h-1.8zM9.35 7.2h1.8v2h-1.8zM6.85 10.1h1.8v2h-1.8zM9.35 10.1h1.8v2h-1.8zM6.85 13h1.8v2h-1.8zM9.35 13h1.8v2h-1.8zM13.65 11.3h1.5v1.8h-1.5zM15.65 11.3h1.5v1.8h-1.5zM13.65 14.1h1.5v1.8h-1.5zM15.65 14.1h1.5v1.8h-1.5z" fill="#1d4a39"/></svg>
       <span class="brand-name">강서 힐스테이트 설비노트</span>
     </div>
     <div class="topbar-right">
@@ -663,7 +663,7 @@ svg{flex:none;}
 <!-- 첫 실행 · 이름 바꾸기 모달 -->
 <div class="name-back" id="nameBack" hidden>
   <div class="name-modal" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
-    <svg class="name-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1d4a39"/><path d="M6.5 12.4l3.4 3.4L17.5 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="name-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1d4a39"/><rect x="8.2" y="3.9" width="1.6" height="1.5" rx=".3" fill="#ffffff"/><path d="M6 18.8V5.9a1.1 1.1 0 0 1 1.1-1.1h3.8a1.1 1.1 0 0 1 1.1 1.1v12.9z" fill="#ffffff"/><path d="M12.8 18.8V10.3a1.1 1.1 0 0 1 1.1-1.1h3a1.1 1.1 0 0 1 1.1 1.1v8.5z" fill="#ffffff"/><path d="M6.85 7.2h1.8v2h-1.8zM9.35 7.2h1.8v2h-1.8zM6.85 10.1h1.8v2h-1.8zM9.35 10.1h1.8v2h-1.8zM6.85 13h1.8v2h-1.8zM9.35 13h1.8v2h-1.8zM13.65 11.3h1.5v1.8h-1.5zM15.65 11.3h1.5v1.8h-1.5zM13.65 14.1h1.5v1.8h-1.5zM15.65 14.1h1.5v1.8h-1.5z" fill="#1d4a39"/></svg>
     <h2 id="nameTitle">성함을 입력해 주세요</h2>
     <p id="nameDesc">적는 글·사진 옆에 이 이름이 기록됩니다. 나중에 오른쪽 위 이름을 눌러 언제든 바꿀 수 있어요.</p>
     <input id="nameInput" class="name-input" type="text" placeholder="예: 홍길동" maxlength="20" autocomplete="name" enterkeyhint="done" aria-label="성함">
