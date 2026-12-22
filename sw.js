@@ -7,7 +7,11 @@
 //     사진 썸네일 분리 저장(320px 썸네일 + 크게 보기용 별도 문서), 고화질 토글.
 // v4: PDF 도면 업로드(Cloudflare R2 + Firestore pdfs), R2 고화질 원본 사진(fullUrl),
 //     라이트박스 원본 크게 보기 링크.
-const CACHE_NAME = 'field-worklog-v5';
+// v5: 백업에 PDF 메타 포함 · R2 사진 복원 링크 보존 · pdfs 구독 일시오류 폴백 방지.
+// v6: 폴더식 첫 화면(팀 공유 폴더: field_worklog_works/__folders_config__),
+//     폴더 관리(추가·이름 수정·양식 변경·순서·숨김), 작업 글/자료 글 양식 분리,
+//     전체 검색 폴더 배지, HEIC 안내 문구.
+const CACHE_NAME = 'field-worklog-v6';
 const ASSETS = [
   './',
   './index.html',
