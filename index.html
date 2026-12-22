@@ -3567,25 +3567,10 @@ function histReplace(id){
     return true;
   } catch (e) { return false; }
 }
-function exitAppNow(){
-  S.exiting = true;
-  try { window.close(); } catch (e) {}
-  const steps = curHistIdx;
-  if (steps > 0) {
-    try { history.go(-steps); } catch (e) {}
-    setTimeout(() => {
-      try { window.close(); } catch (e) {}
-      try { history.back(); } catch (e) {}
-    }, 80);
-  } else {
-    try { history.back(); } catch (e) {}
-  }
-  setTimeout(() => {
-    if (!document.hidden) {
-      S.exiting = false;
-      showToast('브라우저 탭이라 자동 종료가 안 돼요. 홈 버튼으로 나가 주세요', 3000);
-    }
-  }, 450);
+function clearExitWarn(){
+  S.exitWarnUntil = 0;
+  clearTimeout(S.exitWarnTimer);
+  S.exitWarnTimer = null;
 }
 
 function openWork(id, opts){
@@ -3648,23 +3633,23 @@ function onPopState(e){
   if (e && e.state && typeof e.state.wlIdx === 'number') curHistIdx = e.state.wlIdx;
   else if (curHistIdx > 0) curHistIdx--;
   if (S.exiting) return;
-  // 뒤로가기/스와이프는 한 단계씩만 올라가고, 메인에서는 종료를 물어봅니다.
+  // 뒤로가기/스와이프는 한 단계씩만 올라갑니다.
   if (goUpLevel()) {
+    clearExitWarn();
     if (curHistIdx === 0) histLevel();
     return;
   }
-  if (S.exitAsking) return;
-  S.exitAsking = true;
-  confirmModal({
-    title: '설비노트를 종료할까요?',
-    message: '메인 화면에서 뒤로가기를 눌렀어요.',
-    okLabel: '종료',
-    cancelLabel: '계속 보기'
-  }).then((ok) => {
-    S.exitAsking = false;
-    if (ok) { exitAppNow(); }
-    else { histLevel(); }
-  });
+  // 메인 화면: 스택 맨 바닥(wlIdx: 0)으로 내려두고 "한 번 더 누르면 종료" 안내.
+  // 안드로이드 크롬 PWA는 버튼 클릭이 아닌 실제 뒤로가기 제스처로만 종료됩니다.
+  S.exitWarnUntil = Date.now() + 2500;
+  clearTimeout(S.exitWarnTimer);
+  S.exitWarnTimer = setTimeout(() => { S.exitWarnUntil = 0; }, 2500);
+  if (curHistIdx > 0) {
+    S.exiting = true;
+    try { history.go(-curHistIdx); } catch (err) {}
+    setTimeout(() => { S.exiting = false; }, 120);
+  }
+  showToast('뒤로가기를 한 번 더 누르면 종료됩니다', 2200);
 }
 
 function onWorks(list){
@@ -4689,11 +4674,11 @@ function wireEvents(){
   window.addEventListener('popstate', onPopState);
   initHist();
   // 갤럭시 제스처 뒤로가기는 사용자 터치 없이 쌓은 기록을 건너뛰므로,
-  // 첫 터치 때 단계 기록 1칸을 쌓아 둡니다.
-  let histArmed = false;
+  // 사용자 터치 때 curHistIdx가 0이면 단계 기록 1칸을 쌓아 둡니다.
+  // (단, "한 번 더 누르면 종료" 안내 직후 2.5초 동안은 쌓지 않아 바로 종료되게 합니다)
   const armHist = () => {
-    if (histArmed) return;
-    histArmed = true;
+    if (S.exiting) return;
+    if (S.exitWarnUntil && Date.now() < S.exitWarnUntil) return;
     if (curHistIdx === 0) histLevel();
   };
   document.addEventListener('pointerdown', armHist, { passive: true });
