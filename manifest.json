@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "현장 작업노트",
-  "short_name": "작업노트",
-  "description": "현장 작업의 공정 순서, 필요 공구, 작업 사진을 팀원과 함께 기록하는 작업 노트",
+  "name": "강서 힐스테이트 설비노트",
+  "short_name": "설비노트",
+  "description": "강서 힐스테이트 작업 기록 · 설비 정보 · 현장 팁을 팀원과 함께 모으는 노트",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
