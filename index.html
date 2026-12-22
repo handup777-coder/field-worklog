@@ -2856,11 +2856,11 @@ function renderFolderView(q, archivedView, folder){
   newBtn.hidden = !showNew;
   let ic = '', name = '', countTxt = '';
   if (q) {
-    ic = '🔎'; name = '‘' + S.q.trim() + '’ 검색 결과'; countTxt = '전체 게시판에서 ' + list.length + '건';
+    ic = ''; name = '‘' + S.q.trim() + '’ 검색 결과'; countTxt = '전체 게시판에서 ' + list.length + '건';
   } else if (archivedView) {
-    ic = '🗑'; name = '삭제한 글'; countTxt = '삭제한 글 ' + list.length + '건';
+    ic = ''; name = '삭제한 글'; countTxt = '삭제한 글 ' + list.length + '건';
   } else {
-    ic = folderIcon(folder); name = folder.name; countTxt = list.length + '건';
+    ic = ''; name = folder.name; countTxt = list.length + '건';
     newBtn.textContent = '＋ 새 글 올리기';
   }
   $('#folderTopIcon').textContent = ic;
