@@ -566,6 +566,18 @@ svg{flex:none;}
 .dong-head-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;}
 .dong-guide{padding:8px 16px 2px;font-size:14.5px;line-height:1.55;color:var(--muted);word-break:keep-all;}
 
+/* ── v18: 동별 현황 항목 카드 ── */
+.dong-items{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px;}
+.dong-item{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:78px;padding:11px 12px;border-radius:12px;text-align:left;border:1.5px solid var(--line);background:#f3f1ea;color:#9a958a;}
+.dong-item.filled{border-color:var(--accent-line);background:var(--accent-tint);color:var(--ink);}
+.dong-item:active{transform:scale(.985);}
+.dong-item-name{font-size:14px;font-weight:800;letter-spacing:-0.01em;}
+.dong-item.filled .dong-item-name{color:var(--accent-strong);}
+.dong-item-val{font-size:15.5px;font-weight:700;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;}
+.dong-item-empty{font-size:14px;font-weight:600;}
+.dong-admin-row{display:flex;justify-content:flex-end;padding:0 14px 4px;}
+.dong-admin-btn{height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14.5px;font-weight:800;color:var(--ink-2);}
+
 /* ── v15: 🤖 AI 의견 받기 ────────────────── */
 .ai-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;}
 .btn-ai{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 auto;min-height:48px;padding:0 16px;border:1.5px solid var(--accent-line);border-radius:12px;background:var(--accent-tint);font-size:15.5px;font-weight:800;letter-spacing:-0.01em;color:var(--accent-strong);white-space:nowrap;}
@@ -786,6 +798,12 @@ svg{flex:none;}
             <p class="rev-line" id="dRev"></p>
           </header>
 
+          <section class="sec sec-card" id="secDongItems" aria-labelledby="hDongItems" hidden>
+            <h2 class="card-label" id="hDongItems">항목 <span class="sec-sub" id="dongItemsSummary"></span></h2>
+            <div class="dong-items" id="dongItemsGrid"></div>
+            <p class="quiet-line">항목을 눌러 내용을 넣으세요. 채운 항목은 색이 생기고, 빈 항목은 회색으로 남아요.</p>
+          </section>
+
           <section class="sec sec-card" id="secNote" aria-labelledby="hNote">
             <h2 class="card-label" id="hNote">내용</h2>
             <textarea id="dNote" class="auto note-input" maxlength="5000" placeholder="여기에 내용을 편하게 적어 주세요&#10;(유튜브 링크를 붙여넣으면 아래에 영상이 바로 뜹니다)" aria-label="내용"></textarea>
@@ -867,7 +885,7 @@ svg{flex:none;}
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <h3 id="modalTitle"></h3>
     <p id="modalMsg"></p>
-    <input id="modalInput" class="modal-input" type="text" hidden maxlength="30" autocomplete="off">
+    <input id="modalInput" class="modal-input" type="text" hidden maxlength="300" autocomplete="off">
     <div class="modal-actions">
       <button type="button" id="modalCancel">취소</button>
       <button type="button" id="modalOk">확인</button>
@@ -906,6 +924,28 @@ svg{flex:none;}
         <div class="if-actions">
           <button type="button" class="btn-line" id="nfCancel">취소</button>
           <button type="button" class="btn-primary sm" id="nfAdd">만들기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- v18: 동별 현황 항목 관리 (관리자) -->
+<div class="sheet-back" id="dongItemModalBack" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dongItemModalTitle">
+    <div class="sheet-head">
+      <h3 id="dongItemModalTitle">동별 현황 항목 관리</h3>
+      <button type="button" class="sheet-close" id="dongItemModalClose">닫기</button>
+    </div>
+    <div class="sheet-body">
+      <p class="fm-hint">여기서 만든 항목이 모든 동·라인에 똑같이 생깁니다. 항목을 지워도 이미 넣은 내용은 글에 남아 있어요.</p>
+      <div class="fm-list" id="dongItemManageList"></div>
+      <button type="button" class="btn-primary folder-new-btn" id="newDongItemBtn">＋ 새 항목 만들기</button>
+      <div class="inline-form folder-form" id="dongItemForm" hidden>
+        <input id="ndiName" class="if-name" type="text" placeholder="항목 이름 (예: 옥상 방수)" autocomplete="off" aria-label="새 항목 이름" maxlength="20">
+        <div class="if-actions">
+          <button type="button" class="btn-line" id="ndiCancel">취소</button>
+          <button type="button" class="btn-primary sm" id="ndiAdd">만들기</button>
         </div>
       </div>
     </div>
@@ -1782,7 +1822,7 @@ const S = {
   userName: '',
   works: [], photos: {}, pdfs: {}, pdfSubcol: null, activeId: null, view: 'list',
   folders: clone(DEFAULT_FOLDERS), foldersDoc: null, foldersUpdatedAt: 0, foldersLoaded: false, foldersSaving: false,
-  folderId: null, dongSel: null,
+  folderId: null, dongSel: null, dongItems: null, dongItemsDoc: null, dongItemsUpdatedAt: 0, dongItemsSaving: false, adminPending: null,
   todoMonth: null, todoSelDate: '', todoFilter: 'all', todoEditingId: null, todoBusy: {}, todoPick: null,
   q: '', showArchived: false,
   renderedFor: null, pendingRemote: false,
@@ -1812,11 +1852,15 @@ function confirmModal(opts){
     $('#modalTitle').textContent = opts.title || '';
     const msg = $('#modalMsg'); msg.textContent = opts.message || ''; msg.hidden = !opts.message;
     const inp = $('#modalInput');
-    inp.hidden = true; inp.value = '';
+    if (opts.input) {
+      inp.hidden = false;
+      inp.value = opts.input.value || '';
+      inp.placeholder = opts.input.placeholder || '';
+    } else { inp.hidden = true; inp.value = ''; }
     const ok = $('#modalOk'); ok.textContent = opts.okLabel || '확인'; ok.classList.toggle('is-danger', !!opts.danger);
     $('#modalBack').hidden = false;
     document.body.classList.add('no-scroll');
-    setTimeout(() => { $('#modalCancel').focus(); }, 30);
+    setTimeout(() => { (opts.input ? inp : $('#modalCancel')).focus(); if (opts.input) inp.select(); }, 30);
   });
 }
 function closeModal(result){
@@ -1826,7 +1870,10 @@ function closeModal(result){
   const r = S.modalResolve; S.modalResolve = null;
   if (r) r(result);
 }
-function submitModal(){ closeModal(true); }
+function submitModal(){
+  const inp = $('#modalInput');
+  closeModal(inp.hidden ? true : inp.value);
+}
 
 function openNameModal(first){
   S.nameFirst = !!first;
@@ -2446,6 +2493,63 @@ function dongAreaText(line, areas){
   if (digits.length === areas.length) return digits.map((d, i) => d + '호 ' + areas[i]).join(' · ');
   return areas.join(' · ');
 }
+const DONG_ITEMS_DOC_ID = '__dong_items_config__';
+const DEFAULT_DONG_ITEMS = [
+  { id: 'area', name: '면적' }, { id: 'floors', name: '최고층' },
+  { id: 'high', name: '고층부' }, { id: 'units', name: '세대수' },
+  { id: 'fire', name: '소방' }, { id: 'electric', name: '전기' },
+  { id: 'water', name: '급수·난방' }, { id: 'elevator', name: '승강기' },
+  { id: 'etc', name: '특이사항' }
+];
+function sanitizeDongItems(arr){
+  const out = [];
+  (Array.isArray(arr) ? arr : []).forEach((it) => {
+    if (!it || typeof it !== 'object') return;
+    const id = String(it.id || '').trim().slice(0, 30);
+    const name = String(it.name || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    if (!id || !name || out.some((x) => x.id === id)) return;
+    out.push({ id: id, name: name });
+  });
+  return out.slice(0, 40);
+}
+function dongItems(){ return (S.dongItems && S.dongItems.length) ? S.dongItems : DEFAULT_DONG_ITEMS; }
+function dongItemValue(w, itemId){
+  const st = (w && w.steps || []).find((x) => x && x.id === 'item_' + itemId && !x._deleted);
+  return st ? String(st.caution || '') : '';
+}
+function dongFilledCount(w){ return dongItems().filter((it) => dongItemValue(w, it.id).trim()).length; }
+function applyDongItemsFromDoc(docData){
+  if (!docData || typeof docData.note !== 'string') return;
+  try {
+    const items = sanitizeDongItems(JSON.parse(docData.note));
+    if (!items.length) return;
+    const ru = Number(docData.updatedAt) || 0;
+    S.dongItemsDoc = Object.assign({}, docData);
+    if (S.dongItemsSaving) return;
+    if (S.dongItems && ru <= S.dongItemsUpdatedAt) return;
+    S.dongItems = items; S.dongItemsUpdatedAt = ru;
+    if (S.folderId === DONG_CAT || (activeWork() && isDongDoc(activeWork()))) { renderList(); renderDetailState(); }
+  } catch (e) {}
+}
+function persistDongItems(){
+  const items = sanitizeDongItems(S.dongItems || []);
+  if (!items.length) return;
+  S.dongItems = items;
+  const now = Date.now();
+  const prev = S.dongItemsDoc || {};
+  const cfg = {
+    id: DONG_ITEMS_DOC_ID, title: DONG_ITEMS_DOC_ID, note: JSON.stringify(items),
+    archived: true, archivedAt: Number(prev.archivedAt) || now, archivedBy: prev.archivedBy || (S.userName || '팀'),
+    steps: [], tools: [], photoCount: 0, rev: Number(prev.rev) || 0,
+    createdBy: prev.createdBy || (S.userName || '팀'), createdAt: Number(prev.createdAt) || now,
+    updatedBy: S.userName || '팀', updatedAt: now
+  };
+  S.dongItemsUpdatedAt = now; S.dongItemsDoc = cfg; S.dongItemsSaving = true;
+  Promise.resolve()
+    .then(() => S.store.saveWork(clone(cfg), new Set(['__force__']), S.userName))
+    .then((merged) => { S.dongItemsSaving = false; if (merged) S.dongItemsDoc = merged; })
+    .catch((err) => { S.dongItemsSaving = false; console.error('[dong-items] 저장 실패', err); showToast('항목 설정을 저장하지 못했습니다 — 연결을 확인하세요', 3600); });
+}
 function dongDocs(){ return S.works.filter((w) => isDongDoc(w) && w.archived !== true); }
 function dongNameOf(w){ return String((w && w.location) || '').trim() || '동 미입력'; }
 function lineNameOf(w){
@@ -2519,7 +2623,8 @@ function renderDongView(folder){
       el.innerHTML = '<div class="list-empty"><strong>동별 현황이 비어 있습니다</strong><p>위의 <b>＋ 동·라인 추가</b>를 눌러<br>예: 101동 → 1·2라인 순서로 만들어 보세요.<br>층수·고층부·소방·전기 도면 항목 양식이 자동으로 들어갑니다.</p></div>';
       return;
     }
-    el.innerHTML = '<p class="dong-guide">동을 누르면 라인별 현황이 나옵니다.</p><div class="dong-grid">' + buildings.map((b) => {
+    el.innerHTML = '<div class="dong-admin-row"><button type="button" class="dong-admin-btn" data-act="dongItemAdmin">⚙ 항목 관리 · 관리자</button></div>' +
+      '<p class="dong-guide">동을 누르면 라인별 현황이 나옵니다.</p><div class="dong-grid">' + buildings.map((b) => {
       const pc = b.lines.reduce((n, x) => n + (x.doc ? (Number(x.doc.photoCount) || 0) : 0), 0);
       const pn = b.lines.reduce((n, x) => n + (x.doc ? pdfCountOf(x.doc) : 0), 0);
       const extra = [pc ? '사진 ' + pc + '장' : '', pn ? 'PDF ' + pn + '개' : ''].filter(Boolean).join(' · ');
@@ -2549,7 +2654,7 @@ function renderDongView(folder){
         '<div class="row-title">' + esc(x.name) + '</div>' +
         (area ? '<div class="row-note">면적: ' + esc(area) + '</div>' : '') +
         (stats ? '<div class="row-stats">' + stats + '</div>' : '') +
-        '<div class="row-rev">최근 수정: ' + esc(w.updatedBy || '-') + ' · ' + fmtShort(w.updatedAt) + '</div></button>';
+        '<div class="row-rev">항목 ' + dongFilledCount(w) + '/' + dongItems().length + ' 채움 · 최근 수정: ' + esc(w.updatedBy || '-') + ' · ' + fmtShort(w.updatedAt) + '</div></button>';
     }).join('');
 }
 async function createDongLine(dong, line){
@@ -2557,7 +2662,9 @@ async function createDongLine(dong, line){
   const area = dongAreaText(line, dongSeedAreas(dong, line));
   const w = {
     id: uid('w'), title: dong + ' ' + line, category: DONG_CAT, location: dong, assignee: line,
-    note: dongTemplateNote(area), status: 'doc', steps: [], tools: [], photoCount: 0, archived: false, rev: 0,
+    note: '', status: 'doc',
+    steps: area ? [{ id: 'item_area', text: '면적', caution: area, done: true, updatedAt: now }] : [],
+    tools: [], photoCount: 0, archived: false, rev: 0,
     createdBy: S.userName, createdAt: now, updatedBy: S.userName, updatedAt: now
   };
   await S.store.saveWork(clone(w), new Set(), S.userName);
@@ -2596,6 +2703,80 @@ async function addDongFlow(){
   S.dongSel = dong;
   renderList(); openWork(w.id);
   showToast(dong + ' ' + line + '을(를) 만들었습니다 — 항목을 채워 보세요', 3200);
+}
+
+function renderDongItems(w){
+  const items = dongItems();
+  $('#dongItemsSummary').textContent = dongFilledCount(w) + '/' + items.length + ' 채움';
+  $('#dongItemsGrid').innerHTML = items.map((it) => {
+    const v = dongItemValue(w, it.id).trim();
+    return '<button type="button" class="dong-item' + (v ? ' filled' : '') + '" data-dong-item="' + esc(it.id) + '">' +
+      '<span class="dong-item-name">' + esc(it.name) + '</span>' +
+      (v ? '<span class="dong-item-val">' + esc(v) + '</span>' : '<span class="dong-item-empty">비어 있음 · 눌러서 넣기</span>') +
+      '</button>';
+  }).join('');
+}
+async function editDongItem(itemId){
+  const w = activeWork(); if (!w || !isDongDoc(w)) return;
+  const it = dongItems().find((x) => x.id === itemId); if (!it) return;
+  const cur = dongItemValue(w, itemId);
+  const v = await confirmModal({
+    title: w.title + ' · ' + it.name,
+    message: '내용을 적어 주세요. 비우고 저장하면 회색으로 돌아갑니다.',
+    input: { value: cur, placeholder: it.name + ' 내용' },
+    okLabel: '저장'
+  });
+  if (typeof v !== 'string') return;
+  const now = Date.now();
+  if (!Array.isArray(w.steps)) w.steps = [];
+  const found = w.steps.find((x) => x && x.id === 'item_' + itemId);
+  if (found) { found.text = it.name; found.caution = v.trim(); found.done = !!v.trim(); found.updatedAt = now; delete found._deleted; }
+  else w.steps.push({ id: 'item_' + itemId, text: it.name, caution: v.trim(), done: !!v.trim(), updatedAt: now });
+  touch(w); markDirty('steps');
+  renderDongItems(w); renderList();
+  scheduleSave();
+}
+function requestDongItemAdmin(){
+  if (isAdminUnlocked()) { openDongItemModal(); return; }
+  S.adminPending = 'dongItems';
+  $('#adminPin').value = ''; $('#adminErr').hidden = true;
+  $('#adminBack').hidden = false;
+  document.body.classList.add('no-scroll');
+  setTimeout(() => { const el = $('#adminPin'); if (el) { try { el.focus(); } catch (e) {} } }, 40);
+}
+function openDongItemModal(){
+  if (!S.dongItems) S.dongItems = clone(DEFAULT_DONG_ITEMS);
+  $('#dongItemModalBack').hidden = false;
+  document.body.classList.add('no-scroll');
+  renderDongItemManager();
+}
+function closeDongItemModal(){
+  $('#dongItemModalBack').hidden = true;
+  document.body.classList.remove('no-scroll');
+  renderList();
+  const w = activeWork(); if (w && isDongDoc(w)) renderDetailState();
+}
+function renderDongItemManager(){
+  const items = dongItems();
+  $('#dongItemManageList').innerHTML = items.map((it, i) =>
+    '<div class="fm-row" data-iid="' + esc(it.id) + '"><div class="fm-top">' +
+    '<input class="fm-name di-name" type="text" value="' + esc(it.name) + '" maxlength="20" aria-label="항목 이름">' +
+    '</div><div class="fm-actions">' +
+    '<button type="button" class="fm-btn" data-act="diUp"' + (i === 0 ? ' disabled' : '') + '>↑ 위로</button>' +
+    '<button type="button" class="fm-btn" data-act="diDown"' + (i === items.length - 1 ? ' disabled' : '') + '>↓ 아래로</button>' +
+    '<button type="button" class="fm-btn danger" data-act="diDel">삭제</button>' +
+    '</div></div>').join('');
+}
+function addDongItemFromForm(){
+  const name = ($('#ndiName').value || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+  if (!name) { $('#ndiName').focus(); showToast('항목 이름을 먼저 적어 주세요'); return; }
+  if (!S.dongItems) S.dongItems = clone(DEFAULT_DONG_ITEMS);
+  if (S.dongItems.some((x) => x.name === name)) { showToast('같은 이름의 항목이 이미 있습니다'); return; }
+  S.dongItems.push({ id: 'i_' + Math.random().toString(36).slice(2, 8), name: name });
+  persistDongItems();
+  $('#ndiName').value = ''; $('#dongItemForm').hidden = true; $('#newDongItemBtn').hidden = false;
+  renderDongItemManager();
+  showToast('‘' + name + '’ 항목을 만들었습니다 — 모든 라인에 생겼어요', 3000);
 }
 
 function renderHome(){
@@ -2815,12 +2996,13 @@ async function submitAdminPin(){
     return;
   }
   ssSet(ADMIN_SESSION_KEY, '1');
+  const pending = S.adminPending; S.adminPending = null;
   const withNew = S.adminPendingWithNew;
   $('#adminBack').hidden = true;
   $('#adminPin').value = '';
   document.body.classList.remove('no-scroll');
   showToast('관리자 확인됨 — 이 탭에서는 다시 묻지 않아요', 2200);
-  openFolderModal(withNew);
+  if (pending === 'dongItems') openDongItemModal(); else openFolderModal(withNew);
 }
 
 function openFolderModal(withNew){
@@ -3019,6 +3201,10 @@ function renderDetailState(){
   $('#detailBody').dataset.kind = kind;
   // v12: 양식 구분 없이 모든 글에서 파일 첨부(PDF)를 올릴 수 있습니다.
   $('#secPdfs').hidden = false;
+  const isDong = fid === DONG_CAT;
+  $('#secDongItems').hidden = !isDong;
+  $('#secNote').hidden = isDong;
+  if (isDong) renderDongItems(w);
   renderFolderSelect(fid);
   $('#dTitle').value = w.title || '';
   $('#dLocation').value = w.location || '';
@@ -3366,7 +3552,9 @@ function onWorks(list){
   const workList = [];
   (list || []).forEach((d) => {
     if (!d) return;
-    if (d.id === FOLDERS_DOC_ID) cfgDoc = d; else workList.push(d);
+    if (d.id === FOLDERS_DOC_ID) cfgDoc = d;
+    else if (d.id === DONG_ITEMS_DOC_ID) applyDongItemsFromDoc(d);
+    else workList.push(d);
   });
   if (cfgDoc) applyFoldersFromDoc(cfgDoc);
   list = workList;
@@ -3964,7 +4152,7 @@ async function onImportFile(e){
     if (backFolders.length) { S.folders = backFolders; persistFolders(); renderList(); }
     const normById = {};
     for (const w of data.works) {
-      if (!w || !w.id || w.id === FOLDERS_DOC_ID) continue;
+      if (!w || !w.id || w.id === FOLDERS_DOC_ID || w.id === DONG_ITEMS_DOC_ID) continue;
       const work = clone(w);
       if (!Array.isArray(work.steps)) work.steps = [];
       if (!Array.isArray(work.tools)) work.tools = [];
@@ -4181,6 +4369,7 @@ function wireEvents(){
     const dongCard = e.target.closest('[data-dong]');
     if (dongCard) { S.dongSel = dongCard.dataset.dong; renderList(); window.scrollTo(0, 0); return; }
     if (e.target.closest('[data-act="dongBack"]')) { S.dongSel = null; renderList(); window.scrollTo(0, 0); return; }
+    if (e.target.closest('[data-act="dongItemAdmin"]')) { requestDongItemAdmin(); return; }
     const seedBtn = e.target.closest('[data-seed-line]');
     if (seedBtn) { openSeedLine(seedBtn.dataset.seedDong, seedBtn.dataset.seedLine); return; }
     const nf = e.target.closest('[data-act="newInFolder"]');
@@ -4188,6 +4377,36 @@ function wireEvents(){
     const row = e.target.closest('[data-work]'); if (row) openWork(row.dataset.work);
   });
   $('#newWorkBtn').addEventListener('click', () => { if (S.folderId === DONG_CAT) addDongFlow(); else createWork(); });
+  $('#dongItemsGrid').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-dong-item]'); if (b) editDongItem(b.dataset.dongItem);
+  });
+  $('#dongItemModalClose').addEventListener('click', closeDongItemModal);
+  $('#dongItemModalBack').addEventListener('mousedown', (e) => { if (e.target === $('#dongItemModalBack')) closeDongItemModal(); });
+  $('#newDongItemBtn').addEventListener('click', () => { $('#dongItemForm').hidden = false; $('#newDongItemBtn').hidden = true; $('#ndiName').focus(); });
+  $('#ndiCancel').addEventListener('click', () => { $('#dongItemForm').hidden = true; $('#newDongItemBtn').hidden = false; });
+  $('#ndiAdd').addEventListener('click', addDongItemFromForm);
+  $('#ndiName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addDongItemFromForm(); } });
+  $('#dongItemManageList').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-act]'); if (!btn) return;
+    const row = btn.closest('.fm-row'); if (!row) return;
+    if (!S.dongItems) S.dongItems = clone(DEFAULT_DONG_ITEMS);
+    const i = S.dongItems.findIndex((x) => x.id === row.dataset.iid); if (i < 0) return;
+    const act = btn.dataset.act;
+    if (act === 'diUp' && i > 0) { const t = S.dongItems[i - 1]; S.dongItems[i - 1] = S.dongItems[i]; S.dongItems[i] = t; }
+    else if (act === 'diDown' && i < S.dongItems.length - 1) { const t = S.dongItems[i + 1]; S.dongItems[i + 1] = S.dongItems[i]; S.dongItems[i] = t; }
+    else if (act === 'diDel') { S.dongItems.splice(i, 1); }
+    else return;
+    persistDongItems(); renderDongItemManager();
+  });
+  $('#dongItemManageList').addEventListener('change', (e) => {
+    if (!e.target.classList.contains('di-name')) return;
+    const row = e.target.closest('.fm-row'); if (!row) return;
+    if (!S.dongItems) S.dongItems = clone(DEFAULT_DONG_ITEMS);
+    const it = S.dongItems.find((x) => x.id === row.dataset.iid); if (!it) return;
+    const name = (e.target.value || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    if (!name) { e.target.value = it.name; return; }
+    it.name = name; persistDongItems(); renderDongItemManager();
+  });
 
   // v13: 해야할 일 (달력 · 체크리스트 · 추가/수정 시트) — v14: 시트 한 달력 기한 선택기
   $('#todoWrap').addEventListener('click', onTodoClick);
