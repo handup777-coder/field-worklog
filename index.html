@@ -461,6 +461,7 @@ svg{flex:none;}
 .todo-title{font-size:17.5px;font-weight:800;line-height:1.35;letter-spacing:-0.015em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
 .todo-item.is-done .todo-title{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted-2);font-weight:600;}
 .todo-when{display:inline-flex;align-items:center;height:23px;padding:0 8px;border-radius:999px;background:var(--accent-tint);font-size:13px;font-weight:800;color:var(--accent-strong);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.todo-when.is-none{background:var(--surface-2);color:var(--muted);border:1px dashed var(--line);}
 .todo-item.is-done .todo-when{background:var(--surface-2);color:var(--muted);}
 .todo-memo{font-size:14px;line-height:1.4;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .todo-item.is-done .todo-memo{color:var(--muted-2);}
@@ -477,8 +478,48 @@ svg{flex:none;}
 .todo-input{display:block;width:100%;min-width:0;height:52px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:17px;font-weight:700;color:var(--ink);}
 .todo-input::placeholder{color:var(--muted-2);font-weight:500;}
 .todo-input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(29,74,57,.10);}
-.todo-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.todo-dates .todo-input{padding:0 8px;font-size:15.5px;font-weight:700;}
+/* v14: 기한 선택 — 한 달력(원캘린더) + 기한 없음(무제한) 토글 */
+.td-unlim{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:46px;border:1.5px solid var(--accent-line);border-radius:12px;background:var(--surface);font-size:16.5px;font-weight:800;color:var(--accent-strong);}
+.td-unlim:hover{background:var(--accent-tint);}
+.td-unlim.is-on{border-color:var(--accent);background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(29,74,57,.22);}
+.td-unlim.is-on::after{content:'✓';font-size:15px;margin-left:2px;}
+.td-pick-status{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.td-pick-badge{display:inline-flex;align-items:center;align-self:flex-start;min-height:28px;padding:0 10px;border-radius:999px;background:var(--accent-tint);font-size:14.5px;font-weight:800;color:var(--accent-strong);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.td-pick-badge.is-none{background:var(--surface-2);color:var(--ink-2);}
+.td-pick-badge.is-pending{background:var(--amber-tint);color:var(--amber);}
+.td-pick-hint{min-height:19px;padding-left:2px;font-size:13px;line-height:1.45;font-weight:700;color:var(--muted);word-break:keep-all;}
+.td-pick-hint.is-pending{color:var(--accent-strong);}
+.td-pick-hint.is-none{color:var(--muted);}
+.td-pick{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:2px 6px 4px;transition:opacity .15s;}
+.td-pick.is-off{opacity:.42;}
+.td-pick-head{display:flex;align-items:center;gap:2px;}
+.td-pick-nav{display:grid;place-items:center;width:40px;height:38px;padding:0;border:0;border-radius:10px;background:transparent;font-size:24px;font-weight:700;line-height:1;color:var(--accent);}
+.td-pick-nav:hover{background:var(--accent-tint);}
+.td-pick-month{flex:1;min-width:0;text-align:center;font-size:17px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;color:var(--ink);}
+.td-pick-today{flex:none;height:34px;padding:0 12px;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-tint);font-size:13.5px;font-weight:800;color:var(--accent-strong);}
+.td-pick-today:hover{background:#cfdfd6;}
+.td-pick-weekdays{display:grid;grid-template-columns:repeat(7,1fr);margin-top:1px;font-size:12px;font-weight:700;color:var(--muted);text-align:center;}
+.td-pick-weekdays .is-sun{color:var(--danger);}
+.td-pick-weekdays .is-sat{color:var(--accent-strong);}
+.td-pick-days{display:grid;grid-template-columns:repeat(7,1fr);margin-top:1px;}
+.td-day{position:relative;display:flex;align-items:center;justify-content:center;height:37px;padding:0;border:0;background:transparent;color:var(--ink);}
+.td-day:hover{background:rgba(29,74,57,.06);}
+.td-day .dnum{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:15px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;}
+.td-day.is-sun .dnum{color:var(--danger);}
+.td-day.is-sat .dnum{color:var(--accent-strong);}
+.td-day.is-out .dnum{color:var(--muted-2);opacity:.5;}
+.td-day.is-today .dnum{box-shadow:inset 0 0 0 2px var(--accent);font-weight:800;}
+.td-day.is-single{background:var(--accent-tint);border-radius:10px;}
+.td-day.is-single .dnum,
+.td-day.is-range.is-start .dnum,
+.td-day.is-range.is-end .dnum,
+.td-day.is-pending .dnum{background:var(--accent);color:#fff !important;box-shadow:none;font-weight:800;opacity:1;}
+.td-day.is-range{background:var(--accent-tint);}
+.td-day.is-range.is-start{border-radius:10px 0 0 10px;}
+.td-day.is-range.is-end{border-radius:0 10px 10px 0;}
+.td-day.is-range.is-start.is-end{border-radius:10px;}
+.td-day.is-pending{background:rgba(29,74,57,.08);border-radius:10px;}
+.td-day.is-pending .dnum{box-shadow:0 0 0 3px rgba(29,74,57,.22);}
 .todo-note-input{display:block;width:100%;min-height:74px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;line-height:1.5;color:var(--ink);resize:vertical;}
 .todo-note-input::placeholder{color:var(--muted-2);}
 .todo-note-input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(29,74,57,.10);}
@@ -486,7 +527,7 @@ svg{flex:none;}
 .todo-form-actions{display:flex;gap:8px;margin-top:2px;}
 .todo-form-actions .btn-line{flex:none;height:54px;padding:0 18px;}
 .todo-form-actions .btn-primary{flex:1;height:54px;font-size:18px;}
-.todo-sheet .sheet-body{gap:12px;}
+.todo-sheet .sheet-body{gap:9px;}
 
 /* ── v6: 폴더 관리 모달 (시트) ───────────── */
 .sheet-back{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(16,20,18,.46);}
@@ -820,7 +861,7 @@ svg{flex:none;}
   </div>
 </div>
 
-<!-- v13: 할 일 추가·수정 시트 -->
+<!-- v13: 할 일 추가·수정 시트 (v14: 한 달력 기한 선택기 + 기한 없음 토글) -->
 <div class="sheet-back" id="todoModalBack" hidden>
   <div class="sheet todo-sheet" role="dialog" aria-modal="true" aria-labelledby="todoModalTitle">
     <div class="sheet-head">
@@ -832,15 +873,25 @@ svg{flex:none;}
         <span class="todo-label">내용 <em>*</em></span>
         <input id="tdTitle" class="todo-input" type="text" maxlength="120" placeholder="예: 지하 2층 배수펌프 점검" autocomplete="off" aria-label="할 일 내용">
       </label>
-      <div class="todo-dates">
-        <label class="todo-field">
-          <span class="todo-label">날짜</span>
-          <input id="tdStart" class="todo-input" type="date" aria-label="날짜 (시작일)">
-        </label>
-        <label class="todo-field">
-          <span class="todo-label">종료일 <small>(기간이면 선택)</small></span>
-          <input id="tdEnd" class="todo-input" type="date" aria-label="종료일 (기간이면 선택)">
-        </label>
+      <div class="todo-field">
+        <span class="todo-label">기한 <small>(달력에서 날짜를 톡)</small></span>
+        <button type="button" class="td-unlim" id="tdUnlimBtn" aria-pressed="false">♾️ 기한 없음 (무제한)</button>
+        <div class="td-pick-status">
+          <span class="td-pick-badge" id="tdPickBadge" aria-live="polite"></span>
+          <p class="td-pick-hint" id="tdPickHint" aria-live="polite"></p>
+        </div>
+        <div class="td-pick" id="tdPick">
+          <div class="td-pick-head">
+            <button type="button" class="td-pick-nav" id="tdPickPrev" aria-label="이전 달">‹</button>
+            <strong class="td-pick-month" id="tdPickMonth" aria-live="polite"></strong>
+            <button type="button" class="td-pick-nav" id="tdPickNext" aria-label="다음 달">›</button>
+            <button type="button" class="td-pick-today" id="tdPickToday">오늘</button>
+          </div>
+          <div class="td-pick-weekdays" aria-hidden="true">
+            <span class="is-sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="is-sat">토</span>
+          </div>
+          <div class="td-pick-days" id="tdPickDays" role="grid" aria-label="기한 달력"></div>
+        </div>
       </div>
       <label class="todo-field">
         <span class="todo-label">간단 메모 <small>(선택)</small></span>
@@ -1660,7 +1711,7 @@ const S = {
   works: [], photos: {}, pdfs: {}, pdfSubcol: null, activeId: null, view: 'list',
   folders: clone(DEFAULT_FOLDERS), foldersDoc: null, foldersUpdatedAt: 0, foldersLoaded: false, foldersSaving: false,
   folderId: null,
-  todoMonth: null, todoSelDate: '', todoFilter: 'all', todoEditingId: null, todoBusy: {},
+  todoMonth: null, todoSelDate: '', todoFilter: 'all', todoEditingId: null, todoBusy: {}, todoPick: null,
   q: '', showArchived: false,
   renderedFor: null, pendingRemote: false,
   localRev: 0, lastSavedAt: 0, saveTimer: null, listTimer: null, savingPromise: null,
@@ -1795,7 +1846,7 @@ function workRowHtml(w, showFolder){
     '<div class="row-title">' + esc(w.title || '제목 없음') + '</div>' +
     (noteLine ? '<div class="row-note">' + esc(noteLine) + '</div>' : '') +
     (w.location ? '<div class="row-loc">' + esc(w.location) + '</div>' : '') +
-    (isTodoDoc(w) ? '<div class="row-stats">📅 ' + esc(todoRangeLabel(w)) + (todoDone(w) ? ' · 완료' : ' · 미완료') + '</div>' : '') +
+    (isTodoDoc(w) ? '<div class="row-stats">' + (todoNoDue(w) ? '♾️ 기한 없음' : '📅 ' + esc(todoRangeLabel(w))) + (todoDone(w) ? ' · 완료' : ' · 미완료') + '</div>' : '') +
     (statParts.length ? '<div class="row-stats">' + statParts.join(' · ') + '</div>' : '') +
     '<div class="row-rev">최근 수정: ' + esc(w.updatedBy || '-') + ' · ' + fmtShort(w.updatedAt) + '</div>';
   const rowBtn = '<button type="button" class="work-row' + (active ? ' is-active' : '') + '" data-work="' + esc(w.id) + '" aria-current="' + (active ? 'true' : 'false') + '">' + inner + '</button>';
@@ -1814,10 +1865,13 @@ function countOpenTodos(){
 
 /* ──────────────────────────────────────────────────────────
    v13: 해야할 일(todo) 게시판 — 월간 달력 + 체크리스트
+   v14: 추가/수정 시트를 한 달력(원캘린더) + 기한 없음(무제한) 옵션으로
    · field_worklog_works 문서에 category:'todo' 로 저장합니다. (firestore.rules 변경 없음)
-     title=할 일 내용, workDate=시작일(YYYY-MM-DD), assignee=종료일(기간일 때만, 하루면 ''),
+     title=할 일 내용, workDate=시작일(YYYY-MM-DD, 기한 없음이면 ''),
+     assignee=종료일(기간일 때만, 하루·기한 없음이면 ''),
      note=간단 메모, status='open' | 'done', archived=false
    · 달력에서 날짜를 누르면 그 날짜(기간 일정은 기간 전체 해당)의 할 일만 걸러 보여 줍니다.
+     기한 없음 할 일은 달력에 점을 찍지 않고 목록(전체 보기)에만 보입니다.
    ────────────────────────────────────────────────────────── */
 const WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
 function isTodoDoc(w){ return !!(w && w.category === TODO_CAT); }
@@ -1830,13 +1884,15 @@ function parseYmd(s){
   if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
   return dt;
 }
+/* v14: workDate가 비어 있으면 ‘기한 없음(무제한)’ 할 일입니다. */
+function todoNoDue(w){ return !parseYmd(w && w.workDate); }
 function todoDateOf(w){
   const s = String((w && w.workDate) || '');
-  if (parseYmd(s)) return s;
-  return ymd(new Date(Number(w && w.createdAt) || Date.now()));
+  return parseYmd(s) ? s : '';
 }
 function todoRange(w){
   const start = todoDateOf(w);
+  if (!start) return { start: '', end: '' };
   let end = parseYmd(w && w.assignee) ? w.assignee : start;
   if (end < start) end = start;
   return { start: start, end: end };
@@ -1847,6 +1903,7 @@ function todoDayLabel(s){
   return (d.getFullYear() !== now.getFullYear() ? d.getFullYear() + '/' : '') + (d.getMonth() + 1) + '/' + d.getDate();
 }
 function todoRangeLabel(w){
+  if (todoNoDue(w)) return '기한 없음';
   const r = todoRange(w);
   return r.end > r.start ? todoDayLabel(r.start) + ' ~ ' + todoDayLabel(r.end) : todoDayLabel(r.start);
 }
@@ -1854,16 +1911,25 @@ function todoKorDate(s){
   const d = parseYmd(s); if (!d) return '';
   return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEKDAYS_KO[d.getDay()] + ')';
 }
-function todoInRange(w, day){ const r = todoRange(w); return r.start <= day && day <= r.end; }
+function todoInRange(w, day){ if (todoNoDue(w)) return false; const r = todoRange(w); return r.start <= day && day <= r.end; }
 function todoItems(){
   return (S.works || []).filter((w) => isTodoDoc(w) && w.archived !== true);
 }
 function todoSort(a, b){
   const ad = todoDone(a) ? 1 : 0, bd = todoDone(b) ? 1 : 0;
   if (ad !== bd) return ad - bd;
-  const ar = todoRange(a), br = todoRange(b);
-  if (ar.start !== br.start) return ar.start < br.start ? -1 : 1;
+  const an = todoNoDue(a) ? 1 : 0, bn = todoNoDue(b) ? 1 : 0;
+  if (an !== bn) return an - bn; // 날짜 있는 할 일 → 기한 없음
+  if (!an) {
+    const ar = todoRange(a), br = todoRange(b);
+    if (ar.start !== br.start) return ar.start < br.start ? -1 : 1;
+  }
   return (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0);
+}
+function todoWhenHtml(w){
+  return todoNoDue(w)
+    ? '<span class="todo-when is-none">♾️ 기한 없음</span>'
+    : '<span class="todo-when">📅 ' + esc(todoRangeLabel(w)) + '</span>';
 }
 function todoRowHtml(w){
   const done = todoDone(w);
@@ -1872,7 +1938,7 @@ function todoRowHtml(w){
     '<button type="button" class="check" role="checkbox" aria-checked="' + (done ? 'true' : 'false') + '" aria-label="' + esc((w.title || '할 일') + (done ? ' 완료 해제' : ' 완료 표시')) + '" data-act="todoToggle" data-id="' + esc(w.id) + '"><span class="box">' + CHECK_SVG + '</span></button>' +
     '<button type="button" class="todo-main" data-act="todoEdit" data-id="' + esc(w.id) + '" aria-label="' + esc((w.title || '할 일') + ' 수정') + '">' +
       '<span class="todo-title">' + esc(w.title || '할 일') + '</span>' +
-      '<span class="todo-meta"><span class="todo-when">📅 ' + esc(todoRangeLabel(w)) + '</span></span>' +
+      '<span class="todo-meta">' + todoWhenHtml(w) + '</span>' +
       (memo ? '<span class="todo-memo">' + esc(memo) + '</span>' : '') +
     '</button>' +
     '<div class="todo-side">' +
@@ -1885,6 +1951,7 @@ function renderTodoCalendar(tasks){
   const m = (S.todoMonth && typeof S.todoMonth.getFullYear === 'function') ? S.todoMonth : new Date();
   const y = m.getFullYear(), mo = m.getMonth();
   $('#todoMonthLabel').textContent = y + '년 ' + (mo + 1) + '월';
+  const dated = tasks.filter((w) => !todoNoDue(w)); // v14: 기한 없음 할 일은 달력에 점을 찍지 않습니다
   const first = new Date(y, mo, 1);
   const lastDay = new Date(y, mo + 1, 0);
   const start = new Date(y, mo, 1 - first.getDay());
@@ -1897,7 +1964,7 @@ function renderTodoCalendar(tasks){
     const ds = ymd(d);
     const out = d.getMonth() !== mo;
     const dow = d.getDay();
-    const dayTasks = tasks.filter((w) => todoInRange(w, ds));
+    const dayTasks = dated.filter((w) => todoInRange(w, ds));
     const periods = dayTasks.filter((w) => { const r = todoRange(w); return r.end > r.start; });
     const singles = dayTasks.filter((w) => { const r = todoRange(w); return r.end === r.start; });
     let inds = '';
@@ -2010,47 +2077,180 @@ function onTodoClick(e){
   if (act === 'todoShowAll') { S.todoSelDate = ''; renderList(); return; }
   if (act === 'todoFilter') { S.todoFilter = btn.dataset.filter || 'all'; renderList(); return; }
 }
+/* ── v14: 할 일 추가·수정 시트의 한 달력(원캘린더) 기한 선택기 ──
+   · 첫 날 톡 → 시작일 임시 선택(pending) + 안내
+   · 같은 날 한 번 더 톡 → 당일 확정 / 다른 날 톡 → 빠른 날~늦은 날 기간 확정
+   · 확정 뒤 다른 날 톡 → 바로 새 선택 시작
+   · ♾️ 기한 없음 (무제한) 켜면 달력은 흔적을 낮추고 저장 시 workDate:'' / assignee:'' */
+function tpDefaultDate(){ return parseYmd(S.todoSelDate) ? S.todoSelDate : ymd(new Date()); }
+function tpInit(w){
+  let start = '', end = '', unlimited = false;
+  let base = tpDefaultDate();
+  if (w) {
+    if (todoNoDue(w)) {
+      unlimited = true;
+    } else {
+      const r = todoRange(w);
+      start = r.start; end = r.end; base = r.start;
+    }
+  } else {
+    start = base; end = base; // 새 추가: 메인 달력에서 고른 날짜(없으면 오늘)를 당일 기본값으로
+  }
+  const bd = parseYmd(base) || new Date();
+  S.todoPick = { y: bd.getFullYear(), m: bd.getMonth(), start: start, end: end, pending: '', unlimited: unlimited };
+}
+function tpBadgeText(tp){
+  if (tp.unlimited) return '선택: 기한 없음 (무제한)';
+  if (tp.pending) return '선택: ' + todoDayLabel(tp.pending) + ' ~';
+  if (!tp.start) return '선택: —';
+  if (tp.end && tp.end > tp.start) {
+    const days = Math.round((parseYmd(tp.end) - parseYmd(tp.start)) / 86400000) + 1;
+    return '선택: ' + todoDayLabel(tp.start) + ' ~ ' + todoDayLabel(tp.end) + ' (' + days + '일)';
+  }
+  return '선택: ' + todoDayLabel(tp.start) + ' (당일)';
+}
+function tpHintText(tp){
+  if (tp.unlimited) return '날짜 없이 계속 남겨 두는 할 일입니다 — 전체 보기에서 항상 보입니다.';
+  if (tp.pending) return '끝나는 날도 누르세요 (당일이면 같은 날 한 번 더)';
+  return '날짜를 누르면 새로 고릅니다';
+}
+function renderTodoPicker(){
+  const tp = S.todoPick; if (!tp) return;
+  const y = tp.y, mo = tp.m;
+  $('#tdPickMonth').textContent = y + '년 ' + (mo + 1) + '월';
+  const ub = $('#tdUnlimBtn');
+  ub.classList.toggle('is-on', tp.unlimited);
+  ub.setAttribute('aria-pressed', tp.unlimited ? 'true' : 'false');
+  $('#tdPick').classList.toggle('is-off', tp.unlimited);
+  const badge = $('#tdPickBadge');
+  badge.textContent = tpBadgeText(tp);
+  badge.classList.toggle('is-none', tp.unlimited);
+  badge.classList.toggle('is-pending', !tp.unlimited && !!tp.pending);
+  const hint = $('#tdPickHint');
+  hint.textContent = tpHintText(tp);
+  hint.classList.toggle('is-pending', !tp.unlimited && !!tp.pending);
+  hint.classList.toggle('is-none', tp.unlimited);
+  const first = new Date(y, mo, 1);
+  const lastDay = new Date(y, mo + 1, 0);
+  const start = new Date(y, mo, 1 - first.getDay());
+  const weeks = Math.ceil((first.getDay() + lastDay.getDate()) / 7);
+  const todayStr = ymd(new Date());
+  const single = !tp.unlimited && !!tp.start && (!tp.end || tp.end === tp.start);
+  const ranged = !tp.unlimited && !!tp.start && !!tp.end && tp.end > tp.start;
+  let html = '';
+  for (let i = 0; i < weeks * 7; i++) {
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    const ds = ymd(d);
+    const out = d.getMonth() !== mo;
+    const dow = d.getDay();
+    let cls = 'td-day' + (out ? ' is-out' : '') + (dow === 0 ? ' is-sun' : '') + (dow === 6 ? ' is-sat' : '') + (ds === todayStr ? ' is-today' : '');
+    let pressed = 'false';
+    if (single && ds === tp.start) { cls += ' is-single'; pressed = 'true'; }
+    if (ranged && ds >= tp.start && ds <= tp.end) {
+      cls += ' is-range' + (ds === tp.start ? ' is-start' : '') + (ds === tp.end ? ' is-end' : '');
+      if (ds === tp.start || ds === tp.end) pressed = 'true';
+    }
+    if (!tp.unlimited && tp.pending === ds) { cls += ' is-pending'; pressed = 'true'; }
+    const label = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WEEKDAYS_KO[dow] + '요일';
+    html += '<button type="button" class="' + cls + '" data-tp-date="' + ds + '" aria-label="' + esc(label) + '" aria-pressed="' + pressed + '">' +
+      '<span class="dnum">' + d.getDate() + '</span></button>';
+  }
+  $('#tdPickDays').innerHTML = html;
+}
+function tpSetUnlimited(on){
+  const tp = S.todoPick; if (!tp) return;
+  tp.unlimited = !!on;
+  if (tp.unlimited) {
+    tp.pending = '';
+  } else if (!tp.start && !tp.pending) {
+    const d0 = tpDefaultDate();
+    tp.start = d0; tp.end = d0;
+    const d = parseYmd(d0); if (d) { tp.y = d.getFullYear(); tp.m = d.getMonth(); }
+  }
+  $('#tdErr').hidden = true;
+  renderTodoPicker();
+}
+function tpPickDay(ds){
+  if (!parseYmd(ds)) return;
+  const tp = S.todoPick; if (!tp) return;
+  const d = parseYmd(ds);
+  tp.y = d.getFullYear(); tp.m = d.getMonth();
+  if (tp.unlimited) { tp.unlimited = false; tp.start = ''; tp.end = ''; tp.pending = ''; }
+  if (!tp.pending) {
+    // 확정된 선택이 있었대도 새 선택이 바로 시작됩니다 (임시 시작일)
+    tp.start = ''; tp.end = ''; tp.pending = ds;
+  } else if (tp.pending === ds) {
+    tp.start = ds; tp.end = ds; tp.pending = ''; // 같은 날 한 번 더 → 당일
+  } else {
+    const a = tp.pending, b = ds;
+    tp.start = a < b ? a : b;
+    tp.end = a < b ? b : a; // 다른 날 → 빠른 날~늦은 날 기간
+    tp.pending = '';
+  }
+  $('#tdErr').hidden = true;
+  renderTodoPicker();
+}
+function tpShiftMonth(dir){
+  const tp = S.todoPick; if (!tp) return;
+  const d = new Date(tp.y, tp.m + dir, 1);
+  tp.y = d.getFullYear(); tp.m = d.getMonth();
+  renderTodoPicker();
+}
+function tpGoToday(){
+  const tp = S.todoPick; if (!tp) return;
+  const d = new Date();
+  tp.y = d.getFullYear(); tp.m = d.getMonth();
+  renderTodoPicker();
+}
 function openTodoModal(id){
   const w = id ? (S.works.find((x) => x.id === id && isTodoDoc(x)) || null) : null;
   S.todoEditingId = w ? w.id : null;
   $('#todoModalTitle').textContent = w ? '할 일 수정' : '＋ 할 일 추가';
   $('#todoSaveBtn').textContent = w ? '저장하기' : '추가하기';
-  const r = w ? todoRange(w) : null;
-  const def = S.todoSelDate || ymd(new Date());
   $('#tdTitle').value = w ? (w.title || '') : '';
-  $('#tdStart').value = r ? r.start : def;
-  $('#tdEnd').value = (r && r.end > r.start) ? r.end : '';
   $('#tdNote').value = w ? (w.note || '') : '';
   $('#tdErr').hidden = true; $('#tdErr').textContent = '';
+  tpInit(w);
+  renderTodoPicker();
   $('#todoModalBack').hidden = false;
   document.body.classList.add('no-scroll');
+  const body = document.querySelector('#todoModalBack .sheet-body'); if (body) body.scrollTop = 0;
   setTimeout(() => { const el = $('#tdTitle'); if (el) { try { el.focus(); } catch (e) {} } }, 60);
 }
 function closeTodoModal(){
   $('#todoModalBack').hidden = true;
   document.body.classList.remove('no-scroll');
   S.todoEditingId = null;
+  S.todoPick = null;
 }
 function afterTodoSaved(start, end){
-  const d = parseYmd(start);
-  if (d) S.todoMonth = new Date(d.getFullYear(), d.getMonth(), 1);
   if (S.todoFilter === 'done') S.todoFilter = 'all';
-  const last = end || start;
-  if (S.todoSelDate && !(S.todoSelDate >= start && S.todoSelDate <= last)) S.todoSelDate = '';
+  if (parseYmd(start)) {
+    const d = parseYmd(start);
+    S.todoMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+    const last = end || start;
+    if (S.todoSelDate && !(S.todoSelDate >= start && S.todoSelDate <= last)) S.todoSelDate = '';
+  } else {
+    // v14: 기한 없음 — 날짜 필터를 풀어 전체 목록에서 바로 보이게 합니다
+    S.todoSelDate = '';
+  }
   renderList();
 }
 async function submitTodo(){
   const err = $('#tdErr');
-  function fail(msg, el){ err.textContent = msg; err.hidden = false; if (el) { try { el.focus(); } catch (e) {} } }
+  function fail(msg, el){ err.textContent = msg; err.hidden = false; try { err.scrollIntoView({ block: 'nearest' }); } catch (e) {} if (el) { try { el.focus(); } catch (e) {} } }
   const title = ($('#tdTitle').value || '').replace(/\s+/g, ' ').trim().slice(0, 120);
   if (!title) { fail('할 일 내용을 적어 주세요', $('#tdTitle')); return; }
-  let start = ($('#tdStart').value || '').trim();
-  if (!start) start = ymd(new Date());
-  if (!parseYmd(start)) { fail('날짜를 다시 골라 주세요', $('#tdStart')); return; }
-  let end = ($('#tdEnd').value || '').trim();
-  if (end && !parseYmd(end)) { fail('종료일을 다시 골라 주세요', $('#tdEnd')); return; }
-  if (end && end < start) { fail('종료일은 날짜보다 빠를 수 없어요', $('#tdEnd')); return; }
-  if (end === start) end = '';
+  const tp = S.todoPick;
+  if (!tp) { fail('기한을 다시 골라 주세요', null); return; }
+  let start = '', end = '';
+  if (!tp.unlimited) {
+    if (tp.pending) { fail('끝나는 날도 눌러 주세요 (당일이면 같은 날 한 번 더)', null); return; }
+    if (!parseYmd(tp.start)) { fail('날짜를 골라 주세요 — 기한이 없다면 ♾️ 기한 없음 (무제한)을 눌러 주세요', null); return; }
+    start = tp.start;
+    end = (tp.end && tp.end > tp.start) ? tp.end : '';
+    if (end && !parseYmd(end)) { fail('기한 날짜를 다시 골라 주세요', null); return; }
+  }
   const note = ($('#tdNote').value || '').replace(/\r\n?/g, '\n').trim().slice(0, 500);
   const editingId = S.todoEditingId;
   const btn = $('#todoSaveBtn');
@@ -3555,15 +3755,20 @@ function wireEvents(){
   });
   $('#newWorkBtn').addEventListener('click', createWork);
 
-  // v13: 해야할 일 (달력 · 체크리스트 · 추가/수정 시트)
+  // v13: 해야할 일 (달력 · 체크리스트 · 추가/수정 시트) — v14: 시트 한 달력 기한 선택기
   $('#todoWrap').addEventListener('click', onTodoClick);
   $('#todoModalClose').addEventListener('click', closeTodoModal);
   $('#todoCancelBtn').addEventListener('click', closeTodoModal);
   $('#todoSaveBtn').addEventListener('click', submitTodo);
   $('#todoModalBack').addEventListener('mousedown', (e) => { if (e.target === $('#todoModalBack')) closeTodoModal(); });
   $('#tdTitle').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitTodo(); } });
-  $('#tdStart').addEventListener('change', () => { $('#tdErr').hidden = true; });
-  $('#tdEnd').addEventListener('change', () => { $('#tdErr').hidden = true; });
+  $('#tdUnlimBtn').addEventListener('click', () => { const tp = S.todoPick; if (tp) tpSetUnlimited(!tp.unlimited); });
+  $('#tdPickPrev').addEventListener('click', () => tpShiftMonth(-1));
+  $('#tdPickNext').addEventListener('click', () => tpShiftMonth(1));
+  $('#tdPickToday').addEventListener('click', tpGoToday);
+  $('#tdPickDays').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-tp-date]'); if (btn) tpPickDay(btn.dataset.tpDate);
+  });
   $('#showArchived').addEventListener('change', (e) => {
     S.showArchived = !!e.target.checked;
     renderList();

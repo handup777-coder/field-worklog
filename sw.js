@@ -31,7 +31,12 @@
 //      하루/기간 막대·점 표시), '＋ 할 일 추가' 시트(내용·날짜·종료일·메모),
 //      완료 체크박스(status open↔done) · 전체/미완료/완료 필터. 저장은 기존 field_worklog_works
 //      문서(category:'todo', workDate=시작일, assignee=종료일, note=메모, status) 그대로라 규칙 변경 없음.
-const CACHE_NAME = 'field-worklog-v13';
+// v14: '해야할 일' 추가/수정 시트의 날짜 입력(date 2칸)을 시트 안의 한 달력(원캘린더)으로 —
+//      첫 날 톡=임시 시작일, 같은 날 한 번 더 톡=당일, 다른 날 톡=빠른 날~늦은 날 기간 연결,
+//      확정 뒤 다른 날 톡=새 선택. '♾️ 기한 없음 (무제한)' 토글(달력 흐리게, workDate=''·assignee='').
+//      기한 없음 할 일은 달력 점 없이 목록 전체 보기에 항상 표시(정렬: 미완료→날짜순→기한 없음→완료).
+//      firestore.rules 변경 없음(빈 문자열 workDate·assignee는 기존 규칙 허용).
+const CACHE_NAME = 'field-worklog-v14';
 const ASSETS = [
   './',
   './index.html',
