@@ -2,20 +2,99 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ── 현장 작업노트 전용 컬렉션 (wnote-eadad 프로젝트) ────────────────
-    // 같은 프로젝트의 다른 앱 데이터와 섞이지 않도록 field_worklog_works 로 분리했습니다.
-    // 팀 링크 공유용 기본 규칙 (프로토타입):
-    // 앱 주소를 아는 사람은 누구나 읽고 쓸 수 있습니다. (접근 코드는 화면만 가림)
-    // Firestore 문서 제한(1MiB)에 맞춰 사진 1장(data 문자열)은 40만 자 이하만 허용합니다.
+    // ── 현장 작업노트 v3 전용 규칙 (wnote-eadad 프로젝트) ────────────────
+    // · 이 앱은 field_worklog_works 컬렉션만 사용합니다. (다른 컬렉션은 그대로)
+    // · 링크를 아는 팀원은 누구나 읽고 쓸 수 있습니다. (접근 코드는 화면만 가림)
+    // · 진짜 삭제(delete)는 막았습니다 → Firebase 콘솔에서만 가능.
+    //   앱의 ‘보관(숨김)’과 ‘사진 빼기’는 archived / deleted 표시만 남깁니다.
+    // · 사진은 썸네일(photos/{photoId}, 25만 자 이하)과
+    //   큰 사진(photos/{photoId}/full/main, 70만 자 이하)으로 나뉘어 저장됩니다.
+
+    // 문자열: 최대 maxLen 자
+    function isStr(v, maxLen) {
+      return v is string && v.size() <= maxLen;
+    }
+    // 선택 필드: 없거나, 있으면 문자열 ≤ maxLen
+    function isOptStr(d, key, maxLen) {
+      return !(key in d) || isStr(d[key], maxLen);
+    }
+    function isOptNum(d, key) {
+      return !(key in d) || d[key] is number;
+    }
+    function isOptBool(d, key) {
+      return !(key in d) || d[key] is bool;
+    }
+    function isOptList(d, key, maxItems) {
+      return !(key in d) || (d[key] is list && d[key].size() <= maxItems);
+    }
+    // 사진 데이터: "data:image/jpeg;base64," 로 시작하고 maxLen 자 이하
+    function isJpegData(v, maxLen) {
+      return v is string
+        && v.size() <= maxLen
+        && v.size() > 30
+        && v.split(',')[0] == 'data:image/jpeg;base64';
+    }
+
+    function validWork(d) {
+      return d.keys().size() < 40
+        && isStr(d.title, 120)
+        && isOptStr(d, 'category', 20)
+        && isOptStr(d, 'location', 200)
+        && isOptStr(d, 'note', 5000)
+        && isOptList(d, 'steps', 100)
+        && isOptList(d, 'tools', 100)
+        && isOptStr(d, 'status', 10)
+        && isOptStr(d, 'workDate', 10)
+        && isOptStr(d, 'assignee', 40)
+        && isOptStr(d, 'createdBy', 40)
+        && isOptStr(d, 'updatedBy', 40)
+        && isOptNum(d, 'createdAt')
+        && isOptNum(d, 'updatedAt')
+        && isOptNum(d, 'rev')
+        && isOptNum(d, 'photoCount')
+        && isOptBool(d, 'archived')
+        && isOptNum(d, 'archivedAt')
+        && isOptStr(d, 'archivedBy', 40);
+    }
+
+    function validPhoto(d) {
+      return d.keys().size() < 40
+        && ( ('thumb' in d && isJpegData(d.thumb, 250000)) || ('data' in d && isJpegData(d.data, 250000)) )
+        && (!('thumb' in d) || isJpegData(d.thumb, 250000))
+        && (!('data' in d) || isJpegData(d.data, 250000))
+        && isOptStr(d, 'tag', 20)
+        && isOptStr(d, 'caption', 300)
+        && isOptNum(d, 'w') && isOptNum(d, 'h') && isOptNum(d, 'bytes')
+        && isOptNum(d, 'createdAt') && isOptNum(d, 'updatedAt')
+        && isOptStr(d, 'createdBy', 40) && isOptStr(d, 'updatedBy', 40)
+        && isOptBool(d, 'hasFull')
+        && isOptBool(d, 'hq')
+        && isOptBool(d, 'deleted')
+        && isOptNum(d, 'deletedAt')
+        && isOptStr(d, 'deletedBy', 40);
+    }
+
     match /field_worklog_works/{workId} {
       allow read: if true;
-      allow create, update: if request.resource.data.keys().size() < 40;
-      allow delete: if true;
+      allow create, update: if validWork(request.resource.data);
+      allow delete: if false;
 
       match /photos/{photoId} {
         allow read: if true;
-        allow create, update: if request.resource.data.data is string && request.resource.data.data.size() < 400000;
-        allow delete: if true;
+        allow create, update: if validPhoto(request.resource.data);
+        allow delete: if false;
+
+        // 큰 사진(크게 보기용 · 고화질) — 사진 라이트박스를 열 때만 읽습니다.
+        // v3.1: 고화질(최대 1800px, q 0.80)을 위해 상한을 70만 자로 올림 (Firestore 1MiB 미만 안전선)
+        match /full/{fullId} {
+          allow read: if true;
+          allow create, update: if request.resource.data.keys().size() < 12
+            && request.resource.data.data is string
+            && request.resource.data.data.size() <= 700000
+            && request.resource.data.data.size() > 30
+            && request.resource.data.data.split(',')[0] == 'data:image/jpeg;base64';
+          allow delete: if false;
+        }
       }
     }
   }
