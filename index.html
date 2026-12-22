@@ -1082,7 +1082,7 @@ const DEFAULT_FOLDERS = [
   Object.assign({}, DONG_FOLDER),
   Object.assign({}, TODO_FOLDER)
 ];
-const FOLDERS_DOC_ID = '__folders_config__';
+const FOLDERS_DOC_ID = 'folders-config';
 const FOLDER_ALIASES = { '영선': 'youngsun', '배관': 'sisul', '난방': 'sisul', '전기': 'sisul', '승강기': 'sisul', '기타': 'sisul' };
 const PHOTO_TAGS = {
   work: ['작업 전','작업 중','작업 후','공구·자재'],
@@ -2508,7 +2508,7 @@ function dongAreaText(line, areas){
   if (digits.length === areas.length) return digits.map((d, i) => d + '호 ' + areas[i]).join(' · ');
   return areas.join(' · ');
 }
-const DONG_ITEMS_DOC_ID = '__dong_items_config__';
+const DONG_ITEMS_DOC_ID = 'dong-items-config';
 const DEFAULT_DONG_ITEMS = [
   { id: 'area', name: '면적' }, { id: 'floors', name: '최고층' },
   { id: 'high', name: '고층부' }, { id: 'units', name: '세대수' },
@@ -2898,6 +2898,7 @@ function renderList(){
   updateUsage();
 }
 function openFolder(id){
+  histLevel();
   const f = folderById(id); if (!f) return;
   S.folderId = f.id; S.dongSel = null; S.q = ''; const si = $('#searchInput'); if (si) si.value = '';
   if (S.showArchived) { S.showArchived = false; $('#showArchived').checked = false; }
@@ -3586,6 +3587,7 @@ function goBackFromDetail(){
   renderList();
   window.scrollTo(0, 0);
 }
+function histLevel(){ try { history.pushState({ level: 1 }, '', location.pathname + location.search); } catch (e) {} }
 function goUpLevel(){
   if (S.view === 'detail') {
     if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; doSave(); }
@@ -3615,8 +3617,8 @@ function onWorks(list){
   const workList = [];
   (list || []).forEach((d) => {
     if (!d) return;
-    if (d.id === FOLDERS_DOC_ID) cfgDoc = d;
-    else if (d.id === DONG_ITEMS_DOC_ID) applyDongItemsFromDoc(d);
+    if ((d.id === FOLDERS_DOC_ID || d.id === '__folders_config__')) cfgDoc = d;
+    else if ((d.id === DONG_ITEMS_DOC_ID || d.id === '__dong_items_config__')) applyDongItemsFromDoc(d);
     else workList.push(d);
   });
   if (cfgDoc) applyFoldersFromDoc(cfgDoc);
@@ -4456,7 +4458,7 @@ function wireEvents(){
     const clear = e.target.closest('[data-act="clearFilter"]');
     if (clear) { S.q = ''; $('#searchInput').value = ''; renderList(); return; }
     const dongCard = e.target.closest('[data-dong]');
-    if (dongCard) { S.dongSel = dongCard.dataset.dong; renderList(); window.scrollTo(0, 0); return; }
+    if (dongCard) { histLevel(); S.dongSel = dongCard.dataset.dong; renderList(); window.scrollTo(0, 0); return; }
     if (e.target.closest('[data-act="dongBack"]')) { S.dongSel = null; renderList(); window.scrollTo(0, 0); return; }
     if (e.target.closest('[data-act="dongItemAdmin"]')) { requestDongItemAdmin(); return; }
     const seedBtn = e.target.closest('[data-seed-line]');
@@ -4659,8 +4661,15 @@ async function boot(){
   if (!S.userName) openNameModal(true);
   await startApp();
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
-    if (document.readyState === 'complete') { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
+    const regSW = () => navigator.serviceWorker.register('./sw.js').then((reg) => { try { reg.update(); } catch (e) {} }).catch(() => {});
+    window.addEventListener('load', regSW);
+    if (document.readyState === 'complete') regSW();
+    let swReloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (swReloaded || !navigator.serviceWorker.controller) return;
+      swReloaded = true;
+      if (!S.dirty || !S.dirty.size) location.reload();
+    });
   }
 }
 
