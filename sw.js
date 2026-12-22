@@ -7,7 +7,7 @@
 //     사진 썸네일 분리 저장(320px 썸네일 + 크게 보기용 별도 문서), 고화질 토글.
 // v4: PDF 도면 업로드(Cloudflare R2 + Firestore pdfs), R2 고화질 원본 사진(fullUrl),
 //     라이트박스 원본 크게 보기 링크.
-const CACHE_NAME = 'field-worklog-v4';
+const CACHE_NAME = 'field-worklog-v5';
 const ASSETS = [
   './',
   './index.html',

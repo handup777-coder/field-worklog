@@ -832,7 +832,7 @@ function mergePdfList(remoteList, localList, now){
     else if (!l) out.push(clone(r));
     else out.push((Number(l.updatedAt) || 0) > (Number(r.updatedAt) || 0) ? clone(l) : clone(r));
   });
-  return out.slice(-60);
+  return out.slice(-50); // 규칙의 pdfs 배열 상한(50)과 맞춤
 }
 function mergeWorkDoc(remote, local, dirty, user, now){
   dirty = dirty || new Set();
@@ -1052,6 +1052,11 @@ function makeDemoStore(){
       const out = [];
       for (const w of works) out.push(...await PhotoDB.listByWork(w.id));
       return out;
+    },
+    async getAllPdfs(works){
+      const out = [];
+      for (const w of works) (w.pdfs || []).forEach((p) => { if (p && p.id) out.push(Object.assign({}, p, { workId: w.id })); });
+      return out;
     }
   };
 }
@@ -1107,8 +1112,9 @@ function makeFirebaseStore(cfg, fsMod, db){
         cb(sortPdfs(snap.docs.map((d) => Object.assign({}, d.data(), { id: d.id }))));
       }, (err) => {
         if (err && err.code === 'permission-denied') { pdfSubOk = false; cb(null); return; }
-        console.warn('[firestore] pdfs 구독 오류 — 작업 문서 pdfs 배열로 대체합니다', err);
-        cb(null);
+        // 일시적 오류(네트워크 등)에서는 폴백으로 확정하지 않습니다.
+        // onSnapshot이 재시도하므로, 폴백으로 바꾸면 서브컬렉션에 올린 도면이 화면에서 사라집니다.
+        console.warn('[firestore] pdfs 구독 오류 — 재시도 대기', err);
       });
     },
     async addPdf(workId, pdf){
@@ -1133,6 +1139,22 @@ function makeFirebaseStore(cfg, fsMod, db){
       }
     },
     async addPhoto(workId, photo){
+      // 0) 백업 불러오기 등 이미 R2 원본(fullUrl)이 있는 사진은 다시 올리지 않습니다.
+      //    (썸네일을 원본으로 재업로드해 고화질 링크를 덮는 것을 방지)
+      if (photo.fullUrl && photo.r2) {
+        const main = Object.assign({}, photo);
+        delete main.data;
+        main.hasFull = false;
+        if (legacyRules) main.data = photo.thumb;
+        try { await setDoc(doc(db, colName, workId, 'photos', photo.id), main); return; }
+        catch (err) {
+          if (err && err.code === 'permission-denied' && !legacyRules) {
+            legacyRules = true; main.data = photo.thumb;
+            await setDoc(doc(db, colName, workId, 'photos', photo.id), main); return;
+          }
+          throw err;
+        }
+      }
       // 1) R2 고화질 원본 업로드 (r2UploadUrl이 설정되어 있으면)
       let r2res = null;
       if (r2UploadBase()) {
@@ -1211,6 +1233,25 @@ function makeFirebaseStore(cfg, fsMod, db){
       for (const w of works) {
         const ps = await getDocs(collection(db, colName, w.id, 'photos'));
         ps.docs.forEach((d) => out.push(Object.assign({}, d.data(), { id: d.id })));
+      }
+      return out;
+    },
+    async getAllPdfs(works){
+      const out = [], seen = new Set();
+      for (const w of works) {
+        // 작업 문서 pdfs 배열(폴백) 먼저, 서브컬렉션이 있으면 같은 id는 서브컬렉션 쪽으로 덮습니다.
+        (w.pdfs || []).forEach((p) => {
+          if (p && p.id && !seen.has(w.id + '/' + p.id)) { seen.add(w.id + '/' + p.id); out.push(Object.assign({}, p, { workId: w.id })); }
+        });
+        try {
+          const ps = await getDocs(collection(db, colName, w.id, 'pdfs'));
+          ps.docs.forEach((d) => {
+            const key = w.id + '/' + d.id;
+            const item = Object.assign({}, d.data(), { id: d.id, workId: w.id });
+            const i = out.findIndex((x) => x.workId === w.id && x.id === d.id);
+            if (i >= 0) out[i] = item; else { seen.add(key); out.push(item); }
+          });
+        } catch (err) { console.warn('[backup] pdfs 서브컬렉션 읽기 실패 — 배열분만 백업합니다', err); }
       }
       return out;
     }
@@ -1387,14 +1428,14 @@ function updateUsage(){
     try { workBytes += JSON.stringify(w).length; } catch (e) {}
     photoCount += (Number(w.photoCount) || 0);
   });
-  // 사진 1장 추정: 썸네일 약 25KB + 큰 사진 약 115KB(150KB의 Base64) ≈ 140KB
-  const estPerPhoto = 140 * 1024;
+  // 사진 1장 추정(Firestore 몫): R2 원본이면 썸네일 약 25KB만, 아니면 큰 사진까지 약 140KB
+  const estPerPhoto = r2UploadBase() ? 25 * 1024 : 140 * 1024;
   let photoBytes = photoCount * estPerPhoto;
   let knownCount = 0, knownBytes = 0;
   Object.keys(S.photos).forEach((wid) => {
     (S.photos[wid] || []).forEach((p) => {
       knownCount++;
-      knownBytes += (p.thumb ? p.thumb.length : 0) + Math.round((Number(p.bytes) || 0) * 1.37);
+      knownBytes += (p.thumb ? p.thumb.length : 0) + ((p.r2 || p.fullUrl) ? 0 : Math.round((Number(p.bytes) || 0) * 1.37));
     });
   });
   if (knownCount) photoBytes = Math.max(0, photoBytes - knownCount * estPerPhoto) + knownBytes;
@@ -2237,9 +2278,12 @@ function updateLightbox(){
   $('#lbCaption').textContent = p.caption || '설명 없음';
   $('#lbPrev').disabled = S.lbIndex === 0;
   $('#lbNext').disabled = S.lbIndex === photos.length - 1;
-  // R2 고화질 원본이 있으면 우선 표시
+  // R2 고화질 원본이 있으면 우선 표시 (실패하면 썸네일로 되돌림)
   if (p.fullUrl) {
-    $('#lbImg').src = p.fullUrl;
+    const lbImg = $('#lbImg');
+    lbImg.onerror = () => { if (token === S.lbToken) { lbImg.onerror = null; lbImg.src = p.thumb || p.data || ''; $('#lbMeta').textContent = lbMetaText(p, false) + ' · 원본 불러오기 실패'; } };
+    lbImg.onload = () => { if (token === S.lbToken) lbImg.onerror = null; };
+    lbImg.src = p.fullUrl;
     setLbOpen(p.fullUrl);
     $('#lbMeta').textContent = lbMetaText(p, false);
     return;
@@ -2322,6 +2366,8 @@ async function exportJson(){
   try {
     const works = clone(S.works);
     const photos = await S.store.getAllPhotos(S.works);
+    const pdfsRaw = S.store.getAllPdfs ? await S.store.getAllPdfs(S.works) : [];
+    const outPdfs = pdfsRaw.filter((p) => p && !p.deleted).map((p) => clone(p));
     const outPhotos = [];
     for (const raw of photos) {
       if (!raw || raw.deleted) continue;
@@ -2329,17 +2375,18 @@ async function exportJson(){
       if (!p.data && p.hasFull) {
         try { const full = await S.store.loadFullPhoto(p.workId, p); if (full) p.data = full; } catch (e) {}
       }
-      if (!p.data) p.data = p.thumb || '';
+      // R2 원본 사진은 fullUrl 링크로 백업합니다(파일 자체는 R2에 있음). 썸네일을 원본인 척 넣지 않습니다.
+      if (!p.data && !p.fullUrl) p.data = p.thumb || '';
       outPhotos.push(p);
     }
-    const payload = { app: 'field-worklog', version: 2, exportedAt: new Date().toISOString(), exportedBy: S.userName, works: works, photos: outPhotos };
+    const payload = { app: 'field-worklog', version: 3, exportedAt: new Date().toISOString(), exportedBy: S.userName, works: works, photos: outPhotos, pdfs: outPdfs };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url; a.download = '현장작업노트_백업_' + ymd(new Date()) + '.json';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 6000);
-    showToast('작업 ' + works.length + '건 · 사진 ' + outPhotos.length + '장을 백업 파일로 저장했습니다', 3200);
+    showToast('작업 ' + works.length + '건 · 사진 ' + outPhotos.length + '장 · 도면 ' + outPdfs.length + '개를 백업 파일로 저장했습니다', 3200);
   } catch (err) { console.error(err); showToast('백업을 저장하지 못했습니다 — 잠시 후 다시 시도해 주세요'); }
 }
 function dataUrlToImage(dataUrl){
@@ -2358,13 +2405,14 @@ async function onImportFile(e){
   try { data = JSON.parse(await file.text()); } catch (err) { data = null; }
   if (!data || !Array.isArray(data.works)) { showToast('백업 파일을 읽지 못했습니다 — 현장 작업노트에서 저장한 파일인지 확인하세요'); return; }
   const photos = Array.isArray(data.photos) ? data.photos.filter((p) => p && !p.deleted) : [];
+  const pdfs = Array.isArray(data.pdfs) ? data.pdfs.filter((p) => p && !p.deleted && p.id && p.workId) : [];
   const ok = await confirmModal({
     title: '백업을 불러올까요?',
-    message: '작업 ' + data.works.length + '건 · 사진 ' + photos.length + '장을 불러옵니다. 같은 작업은 백업 내용으로 바꾸고 새 작업은 목록에 추가합니다.',
+    message: '작업 ' + data.works.length + '건 · 사진 ' + photos.length + '장 · 도면 ' + pdfs.length + '개를 불러옵니다. 같은 작업은 백업 내용으로 바꾸고 새 작업은 목록에 추가합니다.',
     okLabel: '불러오기', danger: false
   });
   if (!ok) return;
-  let doneWorks = 0, donePhotos = 0;
+  let doneWorks = 0, donePhotos = 0, donePdfs = 0;
   try {
     for (const w of data.works) {
       if (!w || !w.id) continue;
@@ -2376,6 +2424,7 @@ async function onImportFile(e){
       if (typeof work.archived !== 'boolean') work.archived = false;
       const cnt = photos.filter((p) => p.workId === work.id).length;
       work.photoCount = cnt;
+      if (pdfs.length) { delete work.pdfs; work.pdfCount = pdfs.filter((p) => p.workId === work.id).length; }
       work.updatedAt = Date.now(); work.updatedBy = S.userName;
       delete work.photos;
       await S.store.saveWork(work, new Set(['__force__']), S.userName);
@@ -2395,7 +2444,35 @@ async function onImportFile(e){
       await S.store.addPhoto(ph.workId, ph);
       donePhotos++;
     }
-    showToast('작업 ' + doneWorks + '건 · 사진 ' + donePhotos + '장을 불러왔습니다', 3200);
+    // PDF 도면 메타데이터 복원 (원본 파일은 R2 링크 그대로)
+    const fallbackPdfs = {};
+    for (const rawPdf of pdfs) {
+      const pdf = clone(rawPdf);
+      const workId = pdf.workId; delete pdf.workId;
+      delete pdf.deleted; delete pdf.deletedAt; delete pdf.deletedBy;
+      if (!pdf.name || !pdf.url || !pdf.key) continue;
+      pdf.size = Number(pdf.size) || 0;
+      pdf.createdAt = Number(pdf.createdAt) || Date.now();
+      pdf.updatedAt = Date.now(); pdf.updatedBy = S.userName;
+      const out = await S.store.addPdf(workId, pdf);
+      if (!out || out.fallback) { (fallbackPdfs[workId] = fallbackPdfs[workId] || []).push(pdf); }
+      donePdfs++;
+    }
+    // 서브컬렉션을 못 쓰는 환경이면 작업 문서 pdfs 배열로 다시 저장
+    for (const workId of Object.keys(fallbackPdfs)) {
+      const src = data.works.find((w) => w && w.id === workId);
+      if (!src) continue;
+      const work = clone(src);
+      if (!Array.isArray(work.steps)) work.steps = [];
+      if (!Array.isArray(work.tools)) work.tools = [];
+      work.pdfs = fallbackPdfs[workId];
+      work.pdfCount = work.pdfs.length;
+      work.photoCount = photos.filter((p) => p.workId === workId).length;
+      work.updatedAt = Date.now(); work.updatedBy = S.userName;
+      delete work.photos;
+      await S.store.saveWork(work, new Set(['__force__']), S.userName);
+    }
+    showToast('작업 ' + doneWorks + '건 · 사진 ' + donePhotos + '장 · 도면 ' + donePdfs + '개를 불러왔습니다', 3200);
   } catch (err) { console.error(err); showToast('백업을 불러오는 중 오류가 났습니다'); }
 }
 
