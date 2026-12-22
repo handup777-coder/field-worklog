@@ -52,7 +52,7 @@ svg{flex:none;}
 
 /* ── top bar ─────────────────────────────── */
 .topbar{position:sticky;top:0;z-index:30;height:var(--bar-h);display:flex;align-items:center;gap:6px;padding:0 10px;background:rgba(241,239,233,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
-.brand{display:flex;align-items:center;gap:6px;min-width:0;}
+.brand{display:flex;align-items:center;gap:6px;min-width:0;border:0;background:transparent;padding:2px 0;text-align:left;cursor:pointer;color:inherit;font:inherit;}
 .brand-mark{width:28px;height:28px;border-radius:9px;background:#6e1e1b;object-fit:cover;flex:none;}
 .brand-name{font-size:16.5px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .topbar-right{margin-left:auto;display:flex;align-items:center;gap:6px;}
@@ -381,13 +381,13 @@ svg{flex:none;}
 .admin-hint{margin-top:2px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.01em;}
 .admin-err{margin-top:8px;font-size:14.5px;font-weight:700;line-height:1.5;color:var(--danger);word-break:keep-all;}
 .folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
-.folder-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:112px;padding:14px 12px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;}
+.folder-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:84px;padding:16px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;}
 .folder-card:hover{border-color:var(--accent-line);background:#fff;}
 .folder-card:active{transform:scale(.985);}
 .folder-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;font-size:22px;background:var(--accent-tint);color:var(--accent-strong);flex:none;}
 .folder-card[data-kind="doc"] .folder-ic{background:var(--amber-tint);color:var(--amber);}
 .folder-card[data-todo="1"] .folder-ic{background:var(--accent-tint);color:var(--accent-strong);}
-.folder-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+.folder-name{font-size:25px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
 .folder-foot{display:flex;align-items:center;gap:6px;margin-top:auto;width:100%;}
 .folder-count{margin-left:auto;font-size:14.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
 
@@ -671,10 +671,10 @@ svg{flex:none;}
 
 <div id="shell" hidden>
   <header class="topbar">
-    <div class="brand">
+    <button type="button" class="brand" id="brandHomeBtn" aria-label="메인 화면으로" title="메인 화면으로">
       <img class="brand-mark" src="./hillstate-192.png" alt="" aria-hidden="true" width="28" height="28">
       <span class="brand-name">강서 힐스테이트 설비노트</span>
-    </div>
+    </button>
     <div class="topbar-right">
       <span class="mode-chip" id="modeChip" data-mode="loading" title="Firebase에 연결하는 중입니다"><i></i><span id="modeChipText">연결 중…</span></span>
       <button type="button" class="user-btn" id="userBtn" title="작성자 이름 바꾸기" aria-label="작성자 이름 바꾸기">
@@ -2631,10 +2631,10 @@ function renderDongView(folder){
   $('#folderMeta').hidden = false;
   $('#workList').hidden = false;
   $('#todoWrap').hidden = true;
-  $('#folderTopIcon').textContent = folderIcon(folder);
+  $('#folderTopIcon').textContent = '';
   $('#folderTopName').textContent = folder.name;
   const newBtn = $('#newWorkBtn');
-  newBtn.hidden = false;
+  newBtn.hidden = true;
   const buildings = dongBuildings();
   const el = $('#workList');
   const sel = S.dongSel ? buildings.find((b) => b.name === S.dongSel) : null;
@@ -2850,14 +2850,8 @@ function renderHome(){
     return;
   }
   grid.innerHTML = vis.map((f) => {
-    const isTodo = f.id === TODO_CAT;
-    const isDong = f.id === DONG_CAT;
-    const n = isTodo ? countOpenTodos() : (isDong ? dongBuildings().length : countDocsInFolder(f.id));
-    return '<button type="button" class="folder-card" data-folder="' + esc(f.id) + '" data-kind="' + f.kind + '"' + (isTodo ? ' data-todo="1"' : '') + '>' +
-      '<span class="folder-ic" aria-hidden="true">' + folderIcon(f) + '</span>' +
-      '<span class="folder-name">' + esc(f.name) + '</span>' +
-      '<span class="folder-foot"><span class="folder-count">' + n + (isDong ? '동' : '개') + '</span></span>' +
-      '</button>';
+    return '<button type="button" class="folder-card" data-folder="' + esc(f.id) + '" data-kind="' + f.kind + '">' +
+      '<span class="folder-name">' + esc(f.name) + '</span></button>';
   }).join('');
 }
 
@@ -3605,15 +3599,21 @@ function goBackFromDetail(){
   renderList();
   window.scrollTo(0, 0);
 }
-function onPopState(){
-  const m = /[#&?]w=([^&]+)/.exec(location.hash || '');
-  if (m) {
-    const id = decodeURIComponent(m[1]);
-    if (S.works.find((w) => w.id === id)) { openWork(id, { push: false }); return; }
+function goUpLevel(){
+  if (S.view === 'detail') {
+    if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; doSave(); }
+    S.dirty = new Set(); S.view = 'list'; syncView(); renderList(); window.scrollTo(0, 0);
+    return true;
   }
-  S.view = 'list'; syncView();
-  renderList();
-  if (isMobile()) window.scrollTo(0, 0);
+  if (S.q) { S.q = ''; const si = $('#searchInput'); if (si) si.value = ''; renderList(); return true; }
+  if (S.folderId === DONG_CAT && S.dongSel) { S.dongSel = null; renderList(); window.scrollTo(0, 0); return true; }
+  if (S.folderId || S.showArchived) { goHome(); return true; }
+  return false;
+}
+function onPopState(){
+  // 뒤로가기/스와이프로 앱이 완전히 나가지 않게, 한 단계씩만 올라갑니다.
+  try { history.pushState({ level: 1 }, '', location.pathname + location.search); } catch (e) {}
+  goUpLevel();
 }
 
 function onWorks(list){
@@ -4396,6 +4396,24 @@ function wireEvents(){
   $('#folderGrid').addEventListener('click', (e) => {
     const card = e.target.closest('[data-folder]'); if (card) openFolder(card.dataset.folder);
   });
+  $('#brandHomeBtn').addEventListener('click', () => {
+    if (S.view === 'detail') { S.view = 'list'; syncView(); }
+    S.dongItemSel = null;
+    goHome();
+  });
+  let swipeStart = null;
+  document.addEventListener('touchstart', (e) => {
+    const t = e.touches && e.touches[0];
+    swipeStart = (t && t.clientX < 28) ? { x: t.clientX, y: t.clientY } : null;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (!swipeStart) return;
+    const t = e.changedTouches && e.changedTouches[0];
+    const dx = t ? t.clientX - swipeStart.x : 0;
+    const dy = t ? Math.abs(t.clientY - swipeStart.y) : 999;
+    swipeStart = null;
+    if (dx > 70 && dy < 70) goUpLevel();
+  }, { passive: true });
   $('#folderBackBtn').addEventListener('click', () => {
     if (S.folderId === DONG_CAT && S.dongSel) { S.dongSel = null; renderList(); window.scrollTo(0, 0); return; }
     goHome();
@@ -4615,6 +4633,7 @@ function wireEvents(){
     if (!$('#folderModalBack').hidden && e.key === 'Escape') closeFolderModal();
   });
   window.addEventListener('popstate', onPopState);
+  try { history.pushState({ level: 1 }, '', location.pathname + location.search); } catch (e) {}
   window.addEventListener('beforeunload', () => {
     if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; }
     flushActiveSave();
