@@ -115,6 +115,7 @@ svg{flex:none;}
 .track{display:block;width:46px;height:4px;border-radius:2px;background:var(--line);overflow:hidden;}
 .track i{display:block;height:100%;background:var(--accent);border-radius:2px;}
 .row-title{font-size:18.5px;font-weight:800;line-height:1.35;letter-spacing:-0.02em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+.row-note{margin-top:3px;font-size:15px;line-height:1.45;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .row-loc{margin-top:3px;font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .row-stats{margin-top:6px;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.45;word-break:keep-all;}
 .row-rev{margin-top:3px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -301,7 +302,7 @@ svg{flex:none;}
 .pdf-row{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 12px;border:1px solid var(--line-soft);border-radius:10px;background:var(--surface);}
 .pdf-badge{flex:none;display:grid;place-items:center;width:42px;height:48px;border-radius:8px;background:var(--danger-tint);color:var(--danger);font-size:12px;font-weight:800;letter-spacing:.02em;}
 .pdf-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
-.pdf-name{font-size:16px;font-weight:800;line-height:1.35;color:var(--ink);word-break:break-all;overflow-wrap:anywhere;}
+.pdf-name{font-size:16px;font-weight:800;line-height:1.35;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
 .pdf-meta{font-size:13px;line-height:1.35;color:var(--muted);font-variant-numeric:tabular-nums;white-space:normal;word-break:keep-all;}
 .pdf-open{flex:none;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 15px;border-radius:10px;background:var(--accent);color:#fff;font-size:16px;font-weight:800;text-decoration:none;white-space:nowrap;}
 .pdf-open:hover{background:var(--accent-strong);}
@@ -318,7 +319,7 @@ svg{flex:none;}
 .danger-zone{margin-top:20px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);}
 .danger-desc{font-size:14px;line-height:1.55;color:var(--muted);word-break:keep-all;}
 .danger-actions{display:flex;gap:8px;margin-top:10px;}
-.btn-archive{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 18px;border:1.5px solid #d9b3ad;border-radius:10px;background:#fff;font-size:16px;font-weight:800;color:var(--danger);}
+.btn-archive{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 18px;border:1.5px solid #d8a49c;border-radius:10px;background:#fff6f4;font-size:16px;font-weight:800;color:var(--danger);}
 .btn-archive:hover{background:var(--danger-tint);}
 .btn-restore{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:16px;font-weight:800;}
 
@@ -337,8 +338,8 @@ svg{flex:none;}
 .modal-input{display:block;width:100%;height:54px;margin-top:12px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:20px;font-weight:700;}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;}
 .modal-actions button{height:50px;padding:0 18px;border-radius:10px;font-size:16.5px;font-weight:700;}
-#modalCancel{border:1px solid var(--line);background:var(--surface);color:var(--ink);}
-#modalOk{border:0;background:var(--accent);color:#fff;font-weight:800;}
+#modalCancel,#adminCancel{border:1px solid var(--line);background:var(--surface);color:var(--ink);}
+#modalOk,#adminOk{border:0;background:var(--accent);color:#fff;font-weight:800;}
 #modalOk.is-danger{background:var(--danger);}
 
 /* ── 첫 실행 이름 입력 모달 ──────────────── */
@@ -391,6 +392,9 @@ svg{flex:none;}
 .home-title{font-size:21px;font-weight:800;letter-spacing:-0.02em;}
 .home-sub{margin-top:2px;font-size:14px;color:var(--muted);}
 .btn-folder-manage{height:46px;padding:0 11px;font-size:14.5px;flex:none;}
+.home-manage{display:flex;flex-direction:column;align-items:flex-end;flex:none;}
+.admin-hint{margin-top:2px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.01em;}
+.admin-err{margin-top:8px;font-size:14.5px;font-weight:700;line-height:1.5;color:var(--danger);word-break:keep-all;}
 .folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
 .folder-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:112px;padding:14px 12px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;}
 .folder-card:hover{border-color:var(--accent-line);background:#fff;}
@@ -544,7 +548,10 @@ svg{flex:none;}
             <h2 class="home-title">폴더</h2>
             <p class="home-sub" id="homeSub"></p>
           </div>
-          <button type="button" class="btn-line btn-folder-manage" id="folderManageBtn">📁 폴더 관리</button>
+          <div class="home-manage">
+            <button type="button" class="btn-line btn-folder-manage" id="folderManageBtn">📁 폴더 관리</button>
+            <span class="admin-hint">🔒 관리자 전용</span>
+          </div>
         </div>
         <div class="folder-grid" id="folderGrid"></div>
         <button type="button" class="btn-add-folder" id="addFolderQuickBtn">＋ 새 폴더 만들기</button>
@@ -578,7 +585,7 @@ svg{flex:none;}
               <button type="button" class="link-btn" id="importBtn">백업 불러오기</button>
               <input type="file" id="importFile" accept="application/json,.json" hidden>
             </div>
-            <label class="archive-toggle"><input type="checkbox" id="showArchived"> <span>보관한 글 보기</span></label>
+            <label class="archive-toggle"><input type="checkbox" id="showArchived"> <span>삭제한 글 보기</span></label>
             <p class="usage-line" id="usageLine"></p>
           </div>
         </details>
@@ -615,7 +622,7 @@ svg{flex:none;}
         <div class="detail-body" id="detailBody" data-kind="work">
           <div class="d-col-main">
             <header class="detail-head">
-              <div class="archived-banner" id="archivedBanner" hidden>🗂 보관한 글입니다 — 목록에 다시 보이게 하려면 맨 아래 ‘다시 꺼내기’를 누르세요.</div>
+              <div class="archived-banner" id="archivedBanner" hidden>🗑 삭제한 글입니다 — 목록에 다시 보이게 하려면 맨 아래 ‘복구하기’를 누르세요.</div>
               <div class="cat-row">
                 <label class="cat-label" for="dFolder">폴더</label>
                 <span class="cat-select-wrap">
@@ -646,11 +653,11 @@ svg{flex:none;}
               <textarea id="dNote" class="auto note-input" maxlength="5000" placeholder="현장에서 놓치기 쉬운 점, 안전 주의, 다음 사람에게 남길 팁을 적어 두세요." aria-label="메모"></textarea>
             </section>
 
-            <section class="danger-zone" id="dangerZone" aria-label="보관 관리">
+            <section class="danger-zone" id="dangerZone" aria-label="삭제 관리">
               <p class="danger-desc" id="archiveDesc"></p>
               <div class="danger-actions">
-                <button type="button" class="btn-archive" id="archiveBtn">보관(숨김)</button>
-                <button type="button" class="btn-restore" id="restoreBtn" hidden>다시 꺼내기</button>
+                <button type="button" class="btn-archive" id="archiveBtn">삭제</button>
+                <button type="button" class="btn-restore" id="restoreBtn" hidden>복구하기</button>
               </div>
             </section>
           </div>
@@ -749,6 +756,20 @@ svg{flex:none;}
   </div>
 </div>
 
+<!-- 관리자 확인 모달 (폴더 관리 전용) -->
+<div class="modal-back" id="adminBack" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <h3 id="adminTitle">🔒 관리자 확인</h3>
+    <p>폴더 관리는 관리자만 할 수 있어요. 관리자 번호 4자리를 입력해 주세요.</p>
+    <input id="adminPin" class="modal-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="관리자 번호">
+    <p class="admin-err" id="adminErr" hidden>번호가 맞지 않습니다. 관리자만 폴더를 수정할 수 있어요.</p>
+    <div class="modal-actions">
+      <button type="button" id="adminCancel">취소</button>
+      <button type="button" id="adminOk">확인</button>
+    </div>
+  </div>
+</div>
+
 <!-- 폴더 관리 모달 -->
 <div class="sheet-back" id="folderModalBack" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="folderModalTitle">
@@ -831,6 +852,12 @@ const PHOTO_TAGS = {
   doc: ['안내문','위치 사진','연락처표','도면','기타']
 };
 const HEIC_MSG = '아이폰(HEIC) 사진은 크롬에서 안 열릴 수 있어요. 카메라로 새로 찍거나 JPG로 바꿔 올려 주세요.';
+/* 관리자 번호(PIN) — 평문을 저장하지 않고 SHA-256 해시로 비교합니다.
+   · crypto.subtle을 못 쓰는 환경(비보안 컨텍스트 등)에서는 아래 폴백 해시로 같은 비교를 합니다.
+   · 폴더 관리(폴더 추가·수정·양식·순서·숨김)에만 쓰이고, 일반 글 작성·조회는 묻지 않습니다. */
+const ADMIN_PIN_SHA256 = '10817df0e1576683281c68a35157e456c39ec64bd3887c0c8ca94b7a0fc38cc9';
+const ADMIN_PIN_FALLBACK = '3b98554bb03acbdd';
+const ADMIN_SESSION_KEY = 'worklog.adminUnlocked.v1';
 const LS = {
   works: 'worklog.demo.works.v1',
   user: 'worklog.user.v1',
@@ -1638,6 +1665,15 @@ function matchesQuery(w, q){
   return q.split(/\s+/).filter(Boolean).every((tok) => hay.indexOf(tok) >= 0);
 }
 
+function noteFirstLine(note){
+  const lines = String(note == null ? '' : note).replace(/\r\n?/g, '\n').split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const t = lines[i].replace(/\s+/g, ' ').trim();
+    if (t) return t;
+  }
+  return '';
+}
+
 function workRowHtml(w, showFolder){
   const kind = kindOfDoc(w);
   const f = folderOfDoc(w);
@@ -1646,25 +1682,37 @@ function workRowHtml(w, showFolder){
   const pct = steps.length ? Math.round(done / steps.length * 100) : 0;
   const active = w.id === S.activeId;
   const pc = Number(w.photoCount) || 0;
-  let badges = '<div class="row-badges">';
-  if (showFolder) badges += '<span class="row-folder ' + (kind === 'doc' ? 'doc' : 'work') + '">' + esc(f ? f.name : '시설') + '</span>';
-  if (kind === 'work') {
-    badges += '<span class="row-prog"><span class="row-prog-txt">완료 ' + done + '/' + steps.length + '</span><span class="track"><i style="width:' + pct + '%"></i></span></span>';
-  } else {
-    badges += '<span class="kind-pill doc">자료</span>';
+  const pn = kind === 'doc' ? pdfCountOf(w) : 0;
+  // 게시판 스타일 목록: 여러 폴더가 섞여 보일 때(전체 검색·보관함)만 폴더명·유형 배지,
+  // 폴더 안에서는 지금 보고 있는 폴더가 분명하므로 배지를 생략합니다.
+  const badges = [];
+  if (showFolder) {
+    badges.push('<span class="row-folder ' + (kind === 'doc' ? 'doc' : 'work') + '">' + esc(f ? f.name : '시설') + '</span>');
+    badges.push('<span class="kind-pill ' + kind + '">' + folderKindLabel(kind) + '</span>');
   }
-  badges += '</div>';
-  const stats = kind === 'work'
-    ? ('공정 ' + steps.length + ' · 공구 ' + tools.length + ' · 사진 ' + pc + '장')
-    : ('사진 ' + pc + '장 · PDF ' + pdfCountOf(w) + '개');
-  const inner = badges +
+  if (kind === 'work' && steps.length) {
+    badges.push('<span class="row-prog"><span class="row-prog-txt">완료 ' + done + '/' + steps.length + '</span><span class="track"><i style="width:' + pct + '%"></i></span></span>');
+  }
+  // 0인 항목은 아예 적지 않습니다 (사진·PDF·공정·공구 모두 1 이상일 때만)
+  const statParts = [];
+  if (kind === 'work') {
+    if (steps.length) statParts.push('공정 ' + steps.length);
+    if (tools.length) statParts.push('공구 ' + tools.length);
+    if (pc > 0) statParts.push('사진 ' + pc + '장');
+  } else {
+    if (pc > 0) statParts.push('사진 ' + pc + '장');
+    if (pn > 0) statParts.push('PDF ' + pn + '개');
+  }
+  const noteLine = noteFirstLine(w.note);
+  const inner = (badges.length ? '<div class="row-badges">' + badges.join('') + '</div>' : '') +
     '<div class="row-title">' + esc(w.title || '제목 없음') + '</div>' +
+    (noteLine ? '<div class="row-note">' + esc(noteLine) + '</div>' : '') +
     (w.location ? '<div class="row-loc">' + esc(w.location) + '</div>' : '') +
-    '<div class="row-stats">' + stats + '</div>' +
+    (statParts.length ? '<div class="row-stats">' + statParts.join(' · ') + '</div>' : '') +
     '<div class="row-rev">최근 수정: ' + esc(w.updatedBy || '-') + ' · ' + fmtShort(w.updatedAt) + '</div>';
   const rowBtn = '<button type="button" class="work-row' + (active ? ' is-active' : '') + '" data-work="' + esc(w.id) + '" aria-current="' + (active ? 'true' : 'false') + '">' + inner + '</button>';
   if (w.archived === true) {
-    return '<div class="work-item">' + rowBtn + '<button type="button" class="restore-row-btn" data-restore="' + esc(w.id) + '">↩ 다시 꺼내기</button></div>';
+    return '<div class="work-item">' + rowBtn + '<button type="button" class="restore-row-btn" data-restore="' + esc(w.id) + '">↩ 복구하기</button></div>';
   }
   return rowBtn;
 }
@@ -1705,7 +1753,7 @@ function renderFolderView(q, archivedView, folder){
   if (q) {
     ic = '🔎'; name = '‘' + S.q.trim() + '’ 검색 결과'; countTxt = '전체 폴더에서 ' + list.length + '건';
   } else if (archivedView) {
-    ic = '🗂'; name = '보관한 글'; countTxt = '보관함 ' + list.length + '건';
+    ic = '🗑'; name = '삭제한 글'; countTxt = '삭제한 글 ' + list.length + '건';
   } else {
     ic = folderIcon(folder.kind); name = folder.name; countTxt = list.length + '건 · ' + folderKindLabel(folder.kind);
     newBtn.textContent = folder.kind === 'doc' ? '＋ 새 자료 올리기' : '＋ 새 작업 올리기';
@@ -1719,7 +1767,7 @@ function renderFolderView(q, archivedView, folder){
     if (q) {
       el.innerHTML = '<div class="list-empty"><strong>‘' + esc(S.q.trim()) + '’에 맞는 글이 없습니다</strong><p>다른 검색어를 넣어 보세요. 제목·공정·공구·메모에서 찾습니다.</p><button type="button" class="btn-line" data-act="clearFilter">검색어 지우기</button></div>';
     } else if (archivedView) {
-      el.innerHTML = '<div class="list-empty"><strong>보관한 글이 없습니다</strong><p>글 아래 <b>보관(숨김)</b>을 누른 글이 여기에 모입니다.</p></div>';
+      el.innerHTML = '<div class="list-empty"><strong>삭제한 글이 없습니다</strong><p>글 아래 <b>삭제</b>를 누른 글이 여기에 모입니다.</p></div>';
     } else {
       const what = folder.kind === 'doc' ? '자료' : '작업';
       el.innerHTML = '<div class="list-empty"><strong>‘' + esc(folder.name) + '’ 폴더가 비어 있습니다</strong><p>위의 <b>＋ 새 ' + what + ' 올리기</b>를 눌러 첫 글을 올려 보세요.</p><button type="button" class="btn-line" data-act="newInFolder">＋ ' + what + ' 올리기</button></div>';
@@ -1836,8 +1884,64 @@ function renderFolderManager(){
         '<button type="button" class="fm-btn" data-act="fmShow" style="flex:none;padding:0 12px">다시 보이기</button></div>'
       ).join('') + '</div>'
     : '';
-  $('#fmHint').textContent = '폴더 이름·양식을 바꾸면 바로 팀 전체에 저장됩니다. 숨긴 폴더의 글은 지워지지 않고 전체 검색에서 찾을 수 있어요.';
+  $('#fmHint').textContent = '🔒 관리자 전용 — 폴더 이름·양식을 바꾸면 바로 팀 전체에 저장됩니다. 숨긴 폴더의 글은 지워지지 않고 전체 검색에서 찾을 수 있어요.';
 }
+/* ── 관리자 번호(PIN) 확인 — 폴더 관리에만 적용 ─────────── */
+function adminPinFallback(pin){
+  function fnv(s){
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+    return (h >>> 0).toString(16).padStart(8, '0');
+  }
+  return fnv('wl-admin:' + pin) + fnv(pin + ':wl');
+}
+async function verifyAdminPin(pin){
+  const v = String(pin || '').trim();
+  if (!/^\d{4}$/.test(v)) return false;
+  try {
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
+      const arr = new Uint8Array(buf);
+      let hex = '';
+      for (let i = 0; i < arr.length; i++) hex += arr[i].toString(16).padStart(2, '0');
+      return hex === ADMIN_PIN_SHA256;
+    }
+  } catch (e) {}
+  return adminPinFallback(v) === ADMIN_PIN_FALLBACK;
+}
+function isAdminUnlocked(){ return ssGet(ADMIN_SESSION_KEY) === '1'; }
+function requestFolderAdmin(withNew){
+  if (isAdminUnlocked()) { openFolderModal(!!withNew); return; }
+  S.adminPendingWithNew = !!withNew;
+  $('#adminPin').value = '';
+  $('#adminErr').hidden = true;
+  $('#adminBack').hidden = false;
+  document.body.classList.add('no-scroll');
+  setTimeout(() => { const el = $('#adminPin'); if (el) { try { el.focus(); } catch (e) {} } }, 40);
+}
+function closeAdminModal(){
+  $('#adminBack').hidden = true;
+  if ($('#folderModalBack').hidden) document.body.classList.remove('no-scroll');
+}
+async function submitAdminPin(){
+  const inp = $('#adminPin');
+  const v = (inp.value || '').replace(/\D/g, '').slice(0, 4);
+  const ok = await verifyAdminPin(v);
+  if (!ok) {
+    $('#adminErr').hidden = false;
+    inp.value = '';
+    try { inp.focus(); } catch (e) {}
+    return;
+  }
+  ssSet(ADMIN_SESSION_KEY, '1');
+  const withNew = S.adminPendingWithNew;
+  $('#adminBack').hidden = true;
+  $('#adminPin').value = '';
+  document.body.classList.remove('no-scroll');
+  showToast('관리자 확인됨 — 이 탭에서는 다시 묻지 않아요', 2200);
+  openFolderModal(withNew);
+}
+
 function openFolderModal(withNew){
   $('#folderModalBack').hidden = false;
   document.body.classList.add('no-scroll');
@@ -2072,8 +2176,8 @@ function renderDetailState(){
   $('#archiveBtn').hidden = arch;
   $('#restoreBtn').hidden = !arch;
   $('#archiveDesc').textContent = arch
-    ? '지금은 목록에 보이지 않는 보관 상태입니다. 다시 꺼내면 목록에 다시 나타나고 팀원도 볼 수 있어요.'
-    : '이 글을 목록에서 숨깁니다. 기록은 그대로 남고 ‘백업·관리 → 보관한 글 보기’에서 다시 꺼낼 수 있어요.';
+    ? '지금은 목록에 보이지 않는 삭제 상태입니다. ‘복구하기’를 누르면 목록에 다시 나타나고 팀원도 볼 수 있어요.'
+    : '이 글을 삭제합니다. 기록은 그대로 남고 실수로 지웠다면 ‘백업·관리 → 삭제한 글 보기’에서 다시 살릴 수 있어요.';
   updateRevLine();
   renderSteps(); renderTools(); renderPhotos(); renderPdfs(); renderTagPicker(kind); updateDetailCounters();
   autosize($('#dNote'));
@@ -2245,7 +2349,7 @@ async function handlePdfFiles(fileList){
   const inp = $('#pdfInput'); if (inp) inp.value = '';
   if (!files.length) return;
   const w = activeWork(); if (!w) return;
-  if (w.archived === true) { setPdfStatus('보관한 글입니다 — 먼저 ‘다시 꺼내기’를 눌러 주세요'); return; }
+  if (w.archived === true) { setPdfStatus('삭제한 글입니다 — 먼저 ‘복구하기’를 눌러 주세요'); return; }
   if (!r2UploadBase()) { setPdfStatus('R2 업로드 주소(r2UploadUrl)가 설정되어 있지 않습니다'); return; }
   const btn = $('#pdfBtn'); if (btn) btn.disabled = true;
   const total = files.length; let ok = 0, fail = 0, lastErr = '';
@@ -2461,7 +2565,7 @@ function onWorks(list){
   if (cur.archived === true && !S.showArchived && !S.saveTimer && S.dirty.size === 0 && S.activeId === cur.id && cur.updatedAt !== S.localRev) {
     // 다른 사람이 보관한 작업을 보고 있었다면 목록으로 돌려보냅니다.
     closeActive();
-    showToast('이 작업이 보관함으로 옮겨졌습니다');
+    showToast('이 글이 삭제되었습니다');
     return;
   }
   const changed = !prevActive || revOf(prevActive) !== revOf(cur);
@@ -2492,7 +2596,7 @@ function onPhotos(workId, rawList){
 }
 
 /* ──────────────────────────────────────────────────────────
-   작업 만들기 · 보관(숨김) · 다시 꺼내기
+   글 만들기 · 삭제(소프트) · 복구
    ────────────────────────────────────────────────────────── */
 async function createWork(){
   if (!S.userName) { openNameModal(true); return; }
@@ -2518,9 +2622,9 @@ async function createWork(){
 async function archiveActiveWork(){
   const w = activeWork(); if (!w) return;
   const ok = await confirmModal({
-    title: '목록에서 숨길까요?',
-    message: '‘백업·관리 → 보관한 글 보기’에서 다시 꺼낼 수 있어요. 공정·공구·사진·메모 기록은 사라지지 않습니다.',
-    okLabel: '보관(숨김)', danger: false
+    title: '이 글을 삭제할까요?',
+    message: "목록에서 바로 사라집니다. 실수로 지웠다면 '백업·관리 → 삭제한 글 보기'에서 다시 살릴 수 있어요.",
+    okLabel: '삭제', danger: true
   });
   if (!ok) return;
   const now = Date.now();
@@ -2531,7 +2635,7 @@ async function archiveActiveWork(){
   if (S.activeId !== w.id) return;
   if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; }
   closeActive();
-  showToast('목록에서 숨겼습니다 — ‘백업·관리 → 보관한 글 보기’에서 다시 꺼낼 수 있어요', 3600);
+  showToast("삭제했습니다 — '백업·관리 → 삭제한 글 보기'에서 복구할 수 있어요", 3600);
 }
 
 async function restoreWork(id){
@@ -2551,7 +2655,7 @@ async function restoreWork(id){
       if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; }
       renderDetailState();
     }
-    showToast('목록에 다시 보이게 했습니다');
+    showToast('글을 복구했습니다 — 목록에 다시 보입니다');
   } catch (err) {
     console.error(err);
     showToast('다시 꺼내지 못했습니다 — 연결을 확인하세요', 3600);
@@ -2565,7 +2669,7 @@ function addStep(){
   const w = activeWork(); if (!w) return;
   if (!Array.isArray(w.steps)) w.steps = [];
   if (visibleSteps(w).length >= 100) { showToast('공정은 100개까지 넣을 수 있습니다'); return; }
-  if (w.archived === true) { showToast('보관한 작업입니다 — 먼저 ‘다시 꺼내기’를 눌러 주세요'); return; }
+  if (w.archived === true) { showToast('삭제한 글입니다 — 먼저 ‘복구하기’를 눌러 주세요'); return; }
   const now = Date.now();
   w.steps.push({ id: uid('s'), text: '', caution: '', done: false, updatedAt: now, updatedBy: S.userName });
   touch(w); markDirty('steps'); scheduleSave(); renderSteps();
@@ -2634,7 +2738,7 @@ async function onStepsClick(e){
    공구·자재
    ────────────────────────────────────────────────────────── */
 function openToolForm(){
-  if (activeWork() && activeWork().archived === true) { showToast('보관한 작업입니다 — 먼저 ‘다시 꺼내기’를 눌러 주세요'); return; }
+  if (activeWork() && activeWork().archived === true) { showToast('삭제한 글입니다 — 먼저 ‘복구하기’를 눌러 주세요'); return; }
   const f = $('#toolForm'); f.hidden = false;
   $('#tfName').value = ''; $('#tfSpec').value = ''; $('#tfQty').value = '';
   $('#addToolBtn').hidden = true;
@@ -2733,7 +2837,7 @@ async function handlePhotoFiles(fileList, tag){
   const files = Array.prototype.slice.call(fileList || []).filter((f) => f && ((f.type && f.type.indexOf('image/') === 0) || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name || '')));
   if (!files.length) { setCompressStatus('사진 파일이 아닙니다 — JPG·PNG·WebP 사진을 골라 주세요'); return; }
   const w = activeWork(); if (!w) return;
-  if (w.archived === true) { setCompressStatus('보관한 글입니다 — 먼저 ‘다시 꺼내기’를 눌러 주세요'); return; }
+  if (w.archived === true) { setCompressStatus('삭제한 글입니다 — 먼저 ‘복구하기’를 눌러 주세요'); return; }
   const kind = kindOfDoc(w);
   const total = files.length;
   const qs = photoQualitySettings();
@@ -3179,8 +3283,13 @@ function wireEvents(){
     const card = e.target.closest('[data-folder]'); if (card) openFolder(card.dataset.folder);
   });
   $('#folderBackBtn').addEventListener('click', goHome);
-  $('#folderManageBtn').addEventListener('click', () => openFolderModal(false));
-  $('#addFolderQuickBtn').addEventListener('click', () => openFolderModal(true));
+  $('#folderManageBtn').addEventListener('click', () => requestFolderAdmin(false));
+  $('#addFolderQuickBtn').addEventListener('click', () => requestFolderAdmin(true));
+  $('#adminCancel').addEventListener('click', closeAdminModal);
+  $('#adminOk').addEventListener('click', submitAdminPin);
+  $('#adminBack').addEventListener('mousedown', (e) => { if (e.target === $('#adminBack')) closeAdminModal(); });
+  $('#adminPin').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitAdminPin(); } });
+  $('#adminPin').addEventListener('input', () => { $('#adminErr').hidden = true; });
   $('#folderModalClose').addEventListener('click', closeFolderModal);
   $('#folderModalBack').addEventListener('mousedown', (e) => { if (e.target === $('#folderModalBack')) closeFolderModal(); });
   $('#newFolderBtn').addEventListener('click', showNewFolderForm);
@@ -3336,6 +3445,10 @@ function wireEvents(){
     }
     if (!$('#modalBack').hidden) {
       if (e.key === 'Escape') closeModal(false);
+      return;
+    }
+    if (!$('#adminBack').hidden) {
+      if (e.key === 'Escape') closeAdminModal();
       return;
     }
     if (!$('#folderModalBack').hidden && e.key === 'Escape') closeFolderModal();
