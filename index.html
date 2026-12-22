@@ -3587,7 +3587,8 @@ function goBackFromDetail(){
   renderList();
   window.scrollTo(0, 0);
 }
-function histLevel(){ try { history.pushState({ level: 1 }, '', location.pathname + location.search); } catch (e) {} }
+let histSeq = 0;
+function histLevel(){ histSeq++; try { history.pushState({ level: histSeq }, '', location.pathname + location.search + '#nav=' + histSeq); } catch (e) {} }
 function goUpLevel(){
   if (S.view === 'detail') {
     if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; doSave(); }
@@ -3602,7 +3603,7 @@ function goUpLevel(){
 function onPopState(){
   if (S.exiting) { history.back(); return; }
   // 뒤로가기/스와이프는 한 단계씩만 올라가고, 메인에서는 종료를 물어봅니다.
-  try { history.pushState({ level: 1 }, '', location.pathname + location.search); } catch (e) {}
+  histLevel();
   if (goUpLevel()) return;
   if (S.exitAsking) return;
   S.exitAsking = true;
@@ -4007,6 +4008,7 @@ function aiFeedbackUrl(){
 }
 function aiErrorText(err){
   if (err && err.status === 429) return '오늘 무료 한도를 다 썼어요. 내일 다시 이용해 주세요.';
+  if (err && (err.status === 400 || err.status === 502 || err.status === 503)) return 'AI 서버가 지금 붐벼서 응답하지 못했어요. 잠시 후 다시 눌러 주세요.';
   if (err && err.name === 'TypeError') return '연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';
   const msg = (err && err.message) ? String(err.message) : '';
   if (/fetch|network|load failed/i.test(msg)) return '연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';
@@ -4631,7 +4633,7 @@ function wireEvents(){
     if (!$('#folderModalBack').hidden && e.key === 'Escape') closeFolderModal();
   });
   window.addEventListener('popstate', onPopState);
-  try { history.pushState({ level: 1 }, '', location.pathname + location.search); } catch (e) {}
+  histLevel();
   window.addEventListener('beforeunload', () => {
     if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; }
     flushActiveSave();
