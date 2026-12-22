@@ -554,6 +554,29 @@ svg{flex:none;}
 .folder-new-btn{width:100%;}
 @media (min-width:600px){.sheet-back{align-items:center;padding:20px;}.sheet{border-radius:16px;}}
 
+/* ── v15: 🤖 AI 의견 받기 ────────────────── */
+.ai-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;}
+.btn-ai{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 auto;min-height:48px;padding:0 16px;border:1.5px solid var(--accent-line);border-radius:12px;background:var(--accent-tint);font-size:15.5px;font-weight:800;letter-spacing:-0.01em;color:var(--accent-strong);white-space:nowrap;}
+.btn-ai:hover{background:#cfdfd6;}
+.btn-ai:active{transform:scale(.985);}
+.btn-ai:disabled{opacity:.78;pointer-events:none;}
+.btn-ai .ai-spin{flex:none;width:16px;height:16px;border:2px solid rgba(21,58,44,.25);border-top-color:var(--accent-strong);border-radius:50%;animation:aiSpin .7s linear infinite;}
+@keyframes aiSpin{to{transform:rotate(360deg);}}
+.ai-privacy{flex:1 1 100%;padding:0 3px;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--muted-2);word-break:keep-all;}
+.ai-card{margin-top:10px;padding:12px 14px 12px;border:1px solid var(--accent-line);border-radius:14px;background:#f3f7f1;}
+.ai-card-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.ai-card-title{font-size:14.5px;font-weight:800;letter-spacing:-0.01em;color:var(--accent-strong);}
+.ai-close{margin-left:auto;height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;font-size:13.5px;font-weight:700;color:var(--muted);}
+.ai-close:hover{background:var(--surface-2);}
+.ai-text{font-size:15.5px;line-height:1.65;color:var(--ink);white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;}
+.ai-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.ai-actions .btn-line,.ai-actions .btn-primary{height:44px;padding:0 14px;border-radius:10px;font-size:15px;}
+.ai-actions .btn-line{flex:none;}
+.ai-actions .btn-primary{flex:1;min-width:120px;}
+.ai-err{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--danger-tint);font-size:14.5px;font-weight:700;line-height:1.5;color:var(--danger);word-break:keep-all;}
+.ai-err:empty{display:none;}
+@media (max-width:420px){.btn-ai{font-size:15px;padding:0 12px;}}
+
 /* ── 모바일: 목록 ↔ 상세 화면 전환 ───────── */
 @media (max-width:899px){
   .layout[data-view="list"] .detail-pane{display:none;}
@@ -755,6 +778,22 @@ svg{flex:none;}
             <h2 class="card-label" id="hNote">내용</h2>
             <textarea id="dNote" class="auto note-input" maxlength="5000" placeholder="여기에 내용을 편하게 적어 주세요&#10;(유튜브 링크를 붙여넣으면 아래에 영상이 바로 뜹니다)" aria-label="내용"></textarea>
             <div class="yt-embed" id="ytEmbed" hidden aria-label="유튜브 영상"></div>
+            <div class="ai-row">
+              <button type="button" class="btn-ai" id="aiAskBtn">🤖 AI 의견 받기</button>
+              <span class="ai-privacy">주민 연락처·호수는 빼고 물어보세요</span>
+            </div>
+            <p class="ai-err" id="aiErr" hidden role="alert"></p>
+            <div class="ai-card" id="aiCard" hidden aria-live="polite">
+              <div class="ai-card-head">
+                <strong class="ai-card-title">🤖 AI 의견</strong>
+                <button type="button" class="ai-close" id="aiCloseBtn">닫기</button>
+              </div>
+              <div class="ai-text" id="aiText"></div>
+              <div class="ai-actions">
+                <button type="button" class="btn-line" id="aiCopyBtn">복사</button>
+                <button type="button" class="btn-primary" id="aiAddBtn">내용에 추가</button>
+              </div>
+            </div>
           </section>
 
           <section class="sec sec-card" id="secPhotos" aria-labelledby="hPhotos">
@@ -897,6 +936,22 @@ svg{flex:none;}
         <span class="todo-label">간단 메모 <small>(선택)</small></span>
         <textarea id="tdNote" class="todo-note-input" rows="2" maxlength="500" placeholder="예: 밸브 2개 교체 · 공구 챙기기" aria-label="간단 메모 (선택)"></textarea>
       </label>
+      <div class="ai-row todo-ai-row">
+        <button type="button" class="btn-ai" id="tdAiBtn">🤖 AI 의견 받기</button>
+        <span class="ai-privacy">주민 연락처·호수는 빼고 물어보세요</span>
+      </div>
+      <p class="ai-err" id="tdAiErr" hidden role="alert"></p>
+      <div class="ai-card" id="tdAiCard" hidden aria-live="polite">
+        <div class="ai-card-head">
+          <strong class="ai-card-title">🤖 AI 의견</strong>
+          <button type="button" class="ai-close" id="tdAiClose">닫기</button>
+        </div>
+        <div class="ai-text" id="tdAiText"></div>
+        <div class="ai-actions">
+          <button type="button" class="btn-line" id="tdAiCopy">복사</button>
+          <button type="button" class="btn-primary" id="tdAiAdd">메모에 넣기</button>
+        </div>
+      </div>
       <p class="todo-form-err" id="tdErr" hidden role="alert"></p>
       <div class="todo-form-actions">
         <button type="button" class="btn-line" id="todoCancelBtn">취소</button>
@@ -1719,6 +1774,8 @@ const S = {
   _unsubPhotos: null, _unsubPdfs: null,
   newTags: { work: '작업 전', doc: '안내문' }, lbIndex: -1, lbToken: 0, fullCache: {}, lbOpenBlob: null,
   ytTimer: null, ytSignature: null,
+  aiFor: null, aiToken: 0, aiFeedback: '', aiLoading: false,
+  todoAiToken: 0, todoAiFeedback: '', todoAiLoading: false,
   unlocked: false, pin: '',
   toastTimer: null, modalResolve: null, nameFirst: false
 };
@@ -2210,6 +2267,7 @@ function openTodoModal(id){
   $('#tdTitle').value = w ? (w.title || '') : '';
   $('#tdNote').value = w ? (w.note || '') : '';
   $('#tdErr').hidden = true; $('#tdErr').textContent = '';
+  resetTodoAi();
   tpInit(w);
   renderTodoPicker();
   $('#todoModalBack').hidden = false;
@@ -2222,6 +2280,7 @@ function closeTodoModal(){
   document.body.classList.remove('no-scroll');
   S.todoEditingId = null;
   S.todoPick = null;
+  resetTodoAi();
 }
 function afterTodoSaved(start, end){
   if (S.todoFilter === 'done') S.todoFilter = 'all';
@@ -2758,11 +2817,13 @@ function renderDetailState(){
   const det = $('#detail'), emp = $('#detailEmpty');
   if (!w) {
     det.hidden = true; emp.hidden = false; S.renderedFor = null;
+    if (S.aiFor) { S.aiFor = null; resetDetailAi(); }
     renderDetailEmpty();
     return;
   }
   emp.hidden = true; det.hidden = false;
   S.renderedFor = w.id;
+  if (S.aiFor !== w.id) { S.aiFor = w.id; resetDetailAi(); }
   const kind = kindOfDoc(w);
   const fid = folderIdOf(w);
   $('#detailBody').dataset.kind = kind;
@@ -3480,6 +3541,179 @@ async function shareCopy(){
 }
 
 /* ──────────────────────────────────────────────────────────
+   v15: 🤖 AI 의견 받기 — Cloudflare Worker /ai-feedback
+   · 현재 글의 { board, title, location, workDate, note } 또는
+     할 일의 { board:'해야할 일', title, workDate(선택 기한), note }를 보내
+     AI가 빠진 점검·안전 주의·도구·요약 의견을 돌려줍니다.
+   · 응답은 화면에만 보여 주고, 원할 때만 '내용에 추가'/'메모에 넣기'로
+     글·메모에 붙여 저장합니다. (firestore.rules 변경 없음)
+   ────────────────────────────────────────────────────────── */
+const AI_FEEDBACK_FALLBACK = 'https://field-worklog-upload.handup777.workers.dev/ai-feedback';
+const AI_IDLE_LABEL = '🤖 AI 의견 받기';
+function aiFeedbackUrl(){
+  const base = r2UploadBase() || AI_FEEDBACK_FALLBACK.replace(/\/ai-feedback$/, '');
+  return base + '/ai-feedback';
+}
+function aiErrorText(err){
+  if (err && err.status === 429) return '오늘 무료 한도를 다 썼어요. 내일 다시 이용해 주세요.';
+  if (err && err.name === 'TypeError') return '연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';
+  const msg = (err && err.message) ? String(err.message) : '';
+  if (/fetch|network|load failed/i.test(msg)) return '연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';
+  return msg || 'AI 의견을 받지 못했어요. 잠시 후 다시 눌러 주세요.';
+}
+async function requestAiFeedback(payload){
+  let res;
+  try {
+    res = await fetch(aiFeedbackUrl(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) {
+    const ne = new Error('연결하지 못했어요'); ne.name = 'TypeError'; throw ne;
+  }
+  let data = null;
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) {
+    const err = new Error((data && data.error) || ('AI 서버에 문제가 있어요 (' + res.status + ')'));
+    err.status = res.status;
+    throw err;
+  }
+  const fb = (data && typeof data.feedback === 'string') ? data.feedback.trim() : '';
+  if (!data || data.ok === false || !fb) throw new Error((data && data.error) || 'AI 의견이 비어 있어요. 잠시 후 다시 눌러 주세요.');
+  return fb;
+}
+function setAiButtonLoading(btn, loading){
+  if (!btn) return;
+  btn.disabled = !!loading;
+  if (loading) btn.innerHTML = '<span class="ai-spin" aria-hidden="true"></span>생각하는 중...';
+  else btn.textContent = AI_IDLE_LABEL;
+}
+function appendAiBlock(ta, feedback, limit){
+  if (!ta) return false;
+  const block = '[🤖 AI 의견]\n' + feedback;
+  const cur = String(ta.value || '').replace(/\s+$/, '');
+  let next = cur ? cur + '\n\n' + block : block;
+  let cut = false;
+  if (limit && next.length > limit) { next = next.slice(0, limit); cut = true; }
+  ta.value = next;
+  try { ta.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+  return !cut;
+}
+
+/* ── 글 상세 화면 ── */
+function resetDetailAi(){
+  S.aiToken++; S.aiFeedback = ''; S.aiLoading = false;
+  const card = $('#aiCard'); if (card) card.hidden = true;
+  const err = $('#aiErr'); if (err) { err.hidden = true; err.textContent = ''; }
+  setAiButtonLoading($('#aiAskBtn'), false);
+}
+async function askDetailAi(){
+  const w = activeWork(); if (!w || S.aiLoading) return;
+  const btn = $('#aiAskBtn');
+  const err = $('#aiErr'); err.hidden = true; err.textContent = '';
+  const title = ($('#dTitle').value || '').trim();
+  const note = ($('#dNote').value || '').trim();
+  if (!title && !note) { showToast('제목이나 내용을 먼저 적어 주세요'); return; }
+  const f = folderOfDoc(w);
+  const payload = {
+    board: f ? f.name : '시설',
+    title: title,
+    location: ($('#dLocation').value || '').trim(),
+    workDate: w.workDate || '',
+    note: note
+  };
+  S.aiLoading = true;
+  const token = ++S.aiToken;
+  $('#aiCard').hidden = true;
+  setAiButtonLoading(btn, true);
+  try {
+    const fb = await requestAiFeedback(payload);
+    if (token !== S.aiToken || S.activeId !== w.id) return;
+    S.aiFeedback = fb;
+    $('#aiText').textContent = fb;
+    $('#aiCard').hidden = false;
+  } catch (e) {
+    if (token !== S.aiToken || S.activeId !== w.id) return;
+    err.textContent = aiErrorText(e);
+    err.hidden = false;
+  } finally {
+    if (token === S.aiToken) { S.aiLoading = false; setAiButtonLoading(btn, false); }
+  }
+}
+async function copyAiDetail(){
+  if (!S.aiFeedback) return;
+  const ok = await copyText(S.aiFeedback);
+  showToast(ok ? 'AI 의견을 복사했습니다 ✅' : '복사하지 못했습니다 — 잠시 후 다시 눌러 주세요', 2400);
+}
+function addAiDetailToNote(){
+  if (!S.aiFeedback) return;
+  const ta = $('#dNote'); if (!ta) return;
+  const whole = appendAiBlock(ta, S.aiFeedback, 5000);
+  showToast(whole ? 'AI 의견을 내용에 추가했습니다 ✅' : '내용에 추가했어요 (5000자까지 보여요)', 2600);
+}
+function closeDetailAi(){
+  S.aiFeedback = '';
+  const card = $('#aiCard'); if (card) card.hidden = true;
+}
+
+/* ── 해야할 일 추가·수정 시트 ── */
+function resetTodoAi(){
+  S.todoAiToken++; S.todoAiFeedback = ''; S.todoAiLoading = false;
+  const card = $('#tdAiCard'); if (card) card.hidden = true;
+  const err = $('#tdAiErr'); if (err) { err.hidden = true; err.textContent = ''; }
+  setAiButtonLoading($('#tdAiBtn'), false);
+}
+function todoDueText(){
+  const tp = S.todoPick;
+  if (!tp || tp.unlimited || !parseYmd(tp.start)) return '';
+  if (tp.end && tp.end > tp.start) return tp.start + ' ~ ' + tp.end;
+  return tp.start;
+}
+async function askTodoAi(){
+  if (S.todoAiLoading) return;
+  const btn = $('#tdAiBtn');
+  const err = $('#tdAiErr'); err.hidden = true; err.textContent = '';
+  const title = ($('#tdTitle').value || '').replace(/\s+/g, ' ').trim();
+  const note = ($('#tdNote').value || '').trim();
+  if (!title && !note) { showToast('할 일 내용을 먼저 적어 주세요'); return; }
+  const payload = { board: '해야할 일', title: title, workDate: todoDueText(), note: note };
+  S.todoAiLoading = true;
+  const token = ++S.todoAiToken;
+  $('#tdAiCard').hidden = true;
+  setAiButtonLoading(btn, true);
+  try {
+    const fb = await requestAiFeedback(payload);
+    if (token !== S.todoAiToken || $('#todoModalBack').hidden) return;
+    S.todoAiFeedback = fb;
+    $('#tdAiText').textContent = fb;
+    $('#tdAiCard').hidden = false;
+    try { $('#tdAiCard').scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  } catch (e) {
+    if (token !== S.todoAiToken || $('#todoModalBack').hidden) return;
+    err.textContent = aiErrorText(e);
+    err.hidden = false;
+  } finally {
+    if (token === S.todoAiToken) { S.todoAiLoading = false; setAiButtonLoading(btn, false); }
+  }
+}
+async function copyTodoAi(){
+  if (!S.todoAiFeedback) return;
+  const ok = await copyText(S.todoAiFeedback);
+  showToast(ok ? 'AI 의견을 복사했습니다 ✅' : '복사하지 못했습니다 — 잠시 후 다시 눌러 주세요', 2400);
+}
+function addTodoAiToNote(){
+  if (!S.todoAiFeedback) return;
+  const ta = $('#tdNote'); if (!ta) return;
+  const whole = appendAiBlock(ta, S.todoAiFeedback, 500);
+  showToast(whole ? 'AI 의견을 메모에 넣었습니다 ✅' : '메모에 넣었어요 (500자까지 저장돼요)', 2600);
+}
+function closeTodoAi(){
+  S.todoAiFeedback = '';
+  const card = $('#tdAiCard'); if (card) card.hidden = true;
+}
+
+/* ──────────────────────────────────────────────────────────
    백업 저장 · 불러오기
    ────────────────────────────────────────────────────────── */
 async function exportJson(){
@@ -3780,6 +4014,14 @@ function wireEvents(){
   // 상세 헤더
   $('#backBtn').addEventListener('click', goBackFromDetail);
   $('#shareBtn').addEventListener('click', shareCopy);
+  $('#aiAskBtn').addEventListener('click', askDetailAi);
+  $('#aiCopyBtn').addEventListener('click', copyAiDetail);
+  $('#aiAddBtn').addEventListener('click', addAiDetailToNote);
+  $('#aiCloseBtn').addEventListener('click', closeDetailAi);
+  $('#tdAiBtn').addEventListener('click', askTodoAi);
+  $('#tdAiCopy').addEventListener('click', copyTodoAi);
+  $('#tdAiAdd').addEventListener('click', addTodoAiToNote);
+  $('#tdAiClose').addEventListener('click', closeTodoAi);
   $('#archiveBtn').addEventListener('click', archiveActiveWork);
   $('#restoreBtn').addEventListener('click', () => { if (S.activeId) restoreWork(S.activeId); });
   $('#dTitle').addEventListener('input', (e) => {
