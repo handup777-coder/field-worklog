@@ -3517,7 +3517,7 @@ function currentPdfs(w){
 function onPdfs(workId, rawList){
   if (rawList === null) { S.pdfSubcol = false; S.pdfs[workId] = null; }
   else { S.pdfSubcol = true; S.pdfs[workId] = sortPdfs((rawList || []).filter((p) => p && !p.deleted)); }
-  if (workId === S.activeId) renderPdfs();
+  if (workId === S.activeId) { renderPdfs(); const w = activeWork(); if (w && isDongDoc(w)) renderDongItems(w); }
 }
 function renderPdfs(){
   const w = activeWork(); if (!w) return;
@@ -3878,7 +3878,7 @@ function onPhotos(workId, rawList){
     if (workId === S.activeId) { markDirty('photoCount'); scheduleSave(); }
     renderList();
   }
-  if (workId === S.activeId) { renderPhotos(); updateDetailCounters(); }
+  if (workId === S.activeId) { renderPhotos(); updateDetailCounters(); const w2 = activeWork(); if (w2 && isDongDoc(w2)) renderDongItems(w2); }
   updateUsage();
 }
 
