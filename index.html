@@ -2683,7 +2683,7 @@ function renderDongView(folder){
         '<div class="row-title">' + esc(x.name) + '</div>' +
         (area ? '<div class="row-note">면적: ' + esc(area) + '</div>' : '') +
         (stats ? '<div class="row-stats">' + stats + '</div>' : '') +
-        '<div class="row-rev">항목 ' + dongFilledCount(w) + '/' + dongItems().length + ' 채움 · 최근 수정: ' + esc(w.updatedBy || '-') + ' · ' + fmtShort(w.updatedAt) + '</div></button>';
+        '</button>';
     }).join('');
 }
 async function createDongLine(dong, line){
@@ -2755,6 +2755,7 @@ function renderDongItems(w){
     $('#dongItemPanelName').textContent = sel.name;
     const ta = $('#dongItemValue');
     if (document.activeElement !== ta) ta.value = dongItemValue(w, sel.id);
+    requestAnimationFrame(() => { ta.style.height = 'auto'; ta.style.height = Math.max(64, ta.scrollHeight + 4) + 'px'; });
     const canEdit = isAdminUnlocked();
     ta.readOnly = !canEdit;
     ta.placeholder = canEdit ? sel.name + ' 내용을 적어 주세요' : '관리자만 수정할 수 있어요';
@@ -4546,6 +4547,7 @@ function wireEvents(){
   });
   $('#dongItemsGrid').addEventListener('contextmenu', (e) => { if (e.target.closest('[data-dong-item]')) e.preventDefault(); });
   $('#dongItemPanelClose').addEventListener('click', () => selectDongItem(S.dongItemSel));
+  $('#dongItemValue').addEventListener('input', (e) => { const ta = e.target; ta.style.height = 'auto'; ta.style.height = Math.max(64, ta.scrollHeight + 4) + 'px'; });
   $('#dongItemValue').addEventListener('change', saveDongItemValue);
   $('#dongItemValue').addEventListener('blur', saveDongItemValue);
   $('#dongItemModalClose').addEventListener('click', closeDongItemModal);
