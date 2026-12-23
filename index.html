@@ -791,6 +791,7 @@ svg{flex:none;}
           <button type="button" class="back-btn" id="backBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>목록
           </button>
+          <button type="button" class="btn-line" id="adminEditBtn" hidden>🔒 관리자 수정</button>
           <span class="save-state" id="saveState" role="status" aria-live="polite" data-state="saved">✓ 자동 저장됨</span>
           <button type="button" class="btn-line btn-share" id="shareBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>카톡 공유용 복사
@@ -1850,7 +1851,7 @@ const S = {
   userName: '',
   works: [], photos: {}, pdfs: {}, pdfSubcol: null, activeId: null, view: 'list',
   folders: clone(DEFAULT_FOLDERS), foldersDoc: null, foldersUpdatedAt: 0, foldersLoaded: false, foldersSaving: false,
-  folderId: null, dongSel: null, dongItemSel: null, dongLongPress: false, dongItems: null, dongItemsDoc: null, dongItemsUpdatedAt: 0, dongItemsSaving: false, adminPending: null, dongSubs: null, dongSubsDoc: null, dongSubsUpdatedAt: 0, dongSubsSaving: false, dongSubSel: null,
+  folderId: null, dongSel: null, dongItemSel: null, dongLongPress: false, dongItems: null, dongItemsDoc: null, dongItemsUpdatedAt: 0, dongItemsSaving: false, adminPending: null, dongSubs: null, dongSubsDoc: null, dongSubsUpdatedAt: 0, dongSubsSaving: false, dongSubSel: null, myNewIds: {},
   todoMonth: null, todoSelDate: '', todoFilter: 'all', todoEditingId: null, todoBusy: {}, todoPick: null,
   q: '', showArchived: false,
   renderedFor: null, pendingRemote: false,
@@ -3145,6 +3146,7 @@ async function verifyAdminPin(pin){
   return adminPinFallback(v) === ADMIN_PIN_FALLBACK;
 }
 function isAdminUnlocked(){ return ssGet(ADMIN_SESSION_KEY) === '1'; }
+function canEditWork(w){ return isAdminUnlocked() || !!(w && ((S.myNewIds && S.myNewIds[w.id]) || (S.userName && w.createdBy === S.userName))); }
 function requestFolderAdmin(withNew){
   if (isAdminUnlocked()) { openFolderModal(!!withNew); return; }
   S.adminPendingWithNew = !!withNew;
@@ -3176,7 +3178,7 @@ async function submitAdminPin(){
   document.body.classList.remove('no-scroll');
   showToast('관리자 확인됨 — 이 탭에서는 다시 묻지 않아요', 2200);
   if (pending === 'dongItems') openDongItemModal();
-  else if (pending === 'dongItemEdit') { const w = activeWork(); if (w) renderDongItems(w); }
+  else if (pending === 'dongItemEdit' || pending === 'detailEdit') { renderDetailState(); }
   else openFolderModal(withNew);
 }
 
@@ -3399,7 +3401,11 @@ function renderDetailState(){
   $('#dCreated').textContent = '작성 ' + (w.createdBy || '-') + ' · ' + fmtShort(w.createdAt);
   const arch = w.archived === true;
   $('#archivedBanner').hidden = !arch;
-  $('#archiveBtn').hidden = arch;
+  const canEdit = canEditWork(w);
+  ['#dTitle', '#dLocation', '#dNote'].forEach((sel) => { const el = $(sel); if (el) el.readOnly = !canEdit; });
+  const df = $('#dFolder'); if (df) df.disabled = !canEdit;
+  $('#archiveBtn').hidden = arch || !canEdit;
+  $('#adminEditBtn').hidden = canEdit;
   $('#restoreBtn').hidden = !arch;
   $('#archiveDesc').textContent = arch
     ? '지금은 목록에 보이지 않는 삭제 상태입니다. ‘복구하기’를 누르면 목록에 다시 나타나고 팀원도 볼 수 있어요.'
@@ -3433,16 +3439,16 @@ function renderPhotos(){
   const photos = isDongDoc(w) ? dongItemPhotos(w, dongSelKey()) : (S.photos[w.id] || []);
   const grid = $('#photoGrid');
   if (!photos.length) {
-    grid.innerHTML = '<button type="button" class="photo-empty" data-act="addPhoto">' + CAM_SVG +
-      '<strong>사진 올리기</strong><span>촬영하거나 앨범에서 고르기</span></button>';
+    grid.innerHTML = canEditWork(w) ? '<button type="button" class="photo-empty" data-act="addPhoto">' + CAM_SVG +
+      '<strong>사진 올리기</strong><span>촬영하거나 앨범에서 고르기</span></button>' : '<p class="quiet-line">사진이 없어요.</p>';
   } else {
     grid.innerHTML = photos.map((p, i) => (
       '<figure class="photo" data-id="' + esc(p.id) + '" data-i="' + i + '">' +
         '<button type="button" class="photo-thumb" data-act="openPhoto" aria-label="' + esc(p.caption || '사진') + ' 크게 보기"><img src="' + (p.thumb || p.data || '') + '" alt="' + esc(p.caption || '사진') + '" loading="lazy"></button>' +
         '<figcaption class="photo-cap">' +
           '<div class="photo-row">' +
-            '<textarea class="auto photo-caption" rows="1" data-f="caption" placeholder="설명 한 줄 (선택)" aria-label="사진 설명" maxlength="200">' + esc(p.caption || '') + '</textarea>' +
-            '<button type="button" class="icon-btn" data-act="photoDel" aria-label="사진 빼기">' + X_SVG + '</button>' +
+            '<textarea class="auto photo-caption" rows="1" data-f="caption" placeholder="설명 한 줄 (선택)" aria-label="사진 설명" maxlength="200"' + (canEditWork(w) ? '' : ' readonly') + '>' + esc(p.caption || '') + '</textarea>' +
+            (canEditWork(w) ? '<button type="button" class="icon-btn" data-act="photoDel" aria-label="사진 빼기">' + X_SVG + '</button>' : '') +
           '</div>' +
         '</figcaption>' +
       '</figure>'
@@ -3529,10 +3535,10 @@ function renderPdfs(){
       '</div>' +
       (p.url ? '<a class="pdf-open" href="' + esc(p.url) + '" target="_blank" rel="noopener">열기</a>' : '') +
       (p.url ? '<button type="button" class="pdf-share" data-act="pdfShare">공유</button>' : '') +
-      '<button type="button" class="pdf-del" data-act="pdfDel" aria-label="' + esc(p.name || '도면') + ' 빼기">빼기</button>' +
+      (canEditWork(w) ? '<button type="button" class="pdf-del" data-act="pdfDel" aria-label="' + esc(p.name || '도면') + ' 빼기">빼기</button>' : '') +
     '</div>'
   )).join('');
-  el.innerHTML = rows + addBox;
+  el.innerHTML = rows + (canEditWork(w) ? addBox : '');
   $('#pdfsSummary').textContent = list.length ? list.length + '개' : '';
 }
 async function sharePdf(p){
@@ -3563,6 +3569,7 @@ function setPdfStatus(text){
   const el = $('#pdfStatus'); if (el) el.textContent = text || '';
 }
 async function handlePdfFiles(fileList){
+  { const w0 = activeWork(); if (w0 && !canEditWork(w0)) { showToast('수정은 관리자·작성자만 할 수 있어요', 2800); return; } }
   const files = Array.prototype.slice.call(fileList || []);
   const inp = $('#pdfInput'); if (inp) inp.value = '';
   if (!files.length) return;
@@ -3893,6 +3900,7 @@ async function createWork(){
   try { await S.store.saveWork(clone(w), new Set(), S.userName); }
   catch (err) { console.error(err); showToast('글을 만들지 못했습니다 — 연결을 확인하세요', 3600); return; }
   if (!S.works.find((x) => x.id === w.id)) { S.works = sortWorks([w].concat(S.works)); }
+  S.myNewIds[w.id] = true;
   S.localRev = now;
   openWork(w.id);
   setTimeout(() => { const t = $('#dTitle'); if (t) { t.focus(); t.select(); } }, 80);
@@ -3900,7 +3908,7 @@ async function createWork(){
 }
 
 async function archiveActiveWork(){
-  const w = activeWork(); if (!w) return;
+  const w = activeWork(); if (!w || !canEditWork(w)) return;
   const ok = await confirmModal({
     title: '이 글을 삭제할까요?',
     message: "목록에서 바로 사라집니다. 실수로 지웠다면 '백업·관리 → 삭제한 글 보기'에서 다시 살릴 수 있어요.",
@@ -3988,6 +3996,7 @@ function photoQualitySettings(){
   return hq ? { hq: true, maxDim: 1800, quality: 0.80, maxChars: 650000 } : { hq: false, maxDim: 1000, quality: 0.72, maxChars: 250000 };
 }
 async function handlePhotoFiles(fileList, tag){
+  { const w0 = activeWork(); if (w0 && !canEditWork(w0)) { showToast('수정은 관리자·작성자만 할 수 있어요', 2800); return; } }
   const files = Array.prototype.slice.call(fileList || []).filter((f) => f && ((f.type && f.type.indexOf('image/') === 0) || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name || '')));
   if (!files.length) { setCompressStatus('사진 파일이 아닙니다 — JPG·PNG·WebP 사진을 골라 주세요'); return; }
   const w = activeWork(); if (!w) return;
@@ -4776,6 +4785,12 @@ function wireEvents(){
   $('#tdAiAdd').addEventListener('click', addTodoAiToNote);
   $('#tdAiClose').addEventListener('click', closeTodoAi);
   $('#archiveBtn').addEventListener('click', archiveActiveWork);
+  $('#adminEditBtn').addEventListener('click', () => {
+    S.adminPending = 'detailEdit';
+    $('#adminPin').value = ''; $('#adminErr').hidden = true;
+    $('#adminBack').hidden = false;
+    document.body.classList.add('no-scroll');
+  });
   $('#restoreBtn').addEventListener('click', () => { if (S.activeId) restoreWork(S.activeId); });
   $('#dTitle').addEventListener('input', (e) => {
     const w = activeWork(); if (!w) return;
