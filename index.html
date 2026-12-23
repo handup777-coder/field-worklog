@@ -394,7 +394,7 @@ svg{flex:none;}
 .folder-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;font-size:22px;background:var(--accent-tint);color:var(--accent-strong);flex:none;}
 .folder-card[data-kind="doc"] .folder-ic{background:var(--amber-tint);color:var(--amber);}
 .folder-card[data-todo="1"] .folder-ic{background:var(--accent-tint);color:var(--accent-strong);}
-.folder-name{font-size:25px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+.folder-name{font-size:clamp(25px,9vw,38px);white-space:nowrap;font-weight:800;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
 .folder-foot{display:flex;align-items:center;gap:6px;margin-top:auto;width:100%;}
 .folder-count{margin-left:auto;font-size:14.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
 
@@ -562,11 +562,11 @@ svg{flex:none;}
 @media (min-width:600px){.sheet-back{align-items:center;padding:20px;}.sheet{border-radius:16px;}}
 
 /* ── v16: 동별 현황 (동 → 라인) ── */
-.dong-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px;}
-.dong-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:96px;padding:16px 14px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;}
+.dong-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 14px;}
+.dong-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:12px 6px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;}
 .dong-card:active{transform:scale(.985);}
 .dong-ic{font-size:24px;line-height:1;}
-.dong-name{font-size:27px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);word-break:keep-all;}
+.dong-name{font-size:clamp(24px,8.5vw,34px);white-space:nowrap;font-weight:800;letter-spacing:-0.02em;color:var(--ink);word-break:keep-all;}
 .dong-sub{margin-top:auto;font-size:15.5px;font-weight:700;color:var(--muted);}
 .dong-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 14px 4px;}
 .dong-back{height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15.5px;font-weight:800;color:var(--accent);}
