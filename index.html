@@ -3563,6 +3563,26 @@ function onPdfs(workId, rawList){
   if (rawList === null) { S.pdfSubcol = false; S.pdfs[workId] = null; }
   else { S.pdfSubcol = true; S.pdfs[workId] = sortPdfs((rawList || []).filter((p) => p && !p.deleted)); }
   if (workId === S.activeId) { renderPdfs(); const w = activeWork(); if (w && isDongDoc(w)) renderDongItems(w); }
+  if (S.autoPdf && S.autoPdf.id === workId) {
+    const list = currentPdfs(S.works.find((x) => x.id === workId));
+    if (list.length) {
+      let pick = list[0];
+      const qf = S.autoPdf.q.replace(/[-\s]/g, '');
+      const w2 = S.works.find((x) => x.id === workId);
+      const lines = String((w2 && w2.note) || '').split('\n');
+      for (const ln of lines) {
+        const m = ln.match(/도면-(\d+)\s*구역:/);
+        if (m && ln.toLowerCase().replace(/[-\s]/g, '').indexOf(qf) >= 0) {
+          const cand = list.find((p) => (p.name || '').indexOf('-' + m[1]) >= 0) || list[Number(m[1]) - 1];
+          if (cand) pick = cand;
+          break;
+        }
+      }
+      if (S.autoPdf.win && !S.autoPdf.win.closed) S.autoPdf.win.location = pick.url;
+      else window.open(pick.url, '_blank');
+      S.autoPdf = null;
+    }
+  }
   renderList();
   updateUsage();
 }
@@ -4765,7 +4785,15 @@ function wireEvents(){
     if (seedBtn) { openSeedLine(seedBtn.dataset.seedDong, seedBtn.dataset.seedLine); return; }
     const nf = e.target.closest('[data-act="newInFolder"]');
     if (nf) { createWork(); return; }
-    const row = e.target.closest('[data-work]'); if (row) openWork(row.dataset.work);
+    const row = e.target.closest('[data-work]');
+    if (row) {
+      const w = S.works.find((x) => x.id === row.dataset.work);
+      if (S.q.trim() && w && pdfCountOf(w) > 0 && !isDongDoc(w)) {
+        S.autoPdf = { id: w.id, q: S.q.trim().toLowerCase(), win: window.open('about:blank', '_blank') };
+        setTimeout(() => { if (S.autoPdf && S.autoPdf.win && !S.autoPdf.win.closed) { S.autoPdf.win.close(); } S.autoPdf = null; }, 8000);
+      }
+      openWork(row.dataset.work);
+    }
   });
   $('#newWorkBtn').addEventListener('click', () => { if (S.folderId === DONG_CAT) addDongFlow(); else createWork(); });
   $('#dongItemsGrid').addEventListener('click', (e) => {
