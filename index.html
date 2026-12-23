@@ -816,9 +816,10 @@ svg{flex:none;}
                 <button type="button" class="dong-item-panel-close" id="dongItemPanelClose">닫기</button>
               </div>
               <textarea id="dongItemValue" class="dong-item-value" maxlength="1000" placeholder="이 항목 내용을 적어 주세요" aria-label="항목 내용"></textarea>
-              <p class="dong-item-attach">사진·파일은 아래에서 올리면 이 항목 안에 들어갑니다.</p>
+              <p class="dong-item-attach" id="dongItemAttachNote">사진·파일은 아래에서 올리면 이 항목 안에 들어갑니다.</p>
+              <button type="button" class="dong-admin-btn" id="dongItemEditBtn" hidden>🔒 관리자 수정 열기</button>
             </div>
-            <p class="quiet-line">항목을 누르면 그 항목의 내용·사진·파일이 열립니다. 채운 항목은 색이 생기고, 빈 항목은 회색으로 남아요. 권민철님은 항목을 길게 눌러 항목 이름을 바꿀 수 있어요.</p>
+            <p class="quiet-line">항목을 누르면 그 항목의 내용·사진·파일이 열립니다. 채운 항목은 색이 생기고, 빈 항목은 회색으로 남아요. 수정은 관리자만 할 수 있어요.</p>
           </section>
 
           <section class="sec sec-card" id="secNote" aria-labelledby="hNote">
@@ -2754,7 +2755,13 @@ function renderDongItems(w){
     $('#dongItemPanelName').textContent = sel.name;
     const ta = $('#dongItemValue');
     if (document.activeElement !== ta) ta.value = dongItemValue(w, sel.id);
-    ta.placeholder = sel.name + ' 내용을 적어 주세요';
+    const canEdit = isAdminUnlocked();
+    ta.readOnly = !canEdit;
+    ta.placeholder = canEdit ? sel.name + ' 내용을 적어 주세요' : '관리자만 수정할 수 있어요';
+    $('#dongItemEditBtn').hidden = canEdit;
+    $('#dongItemAttachNote').textContent = canEdit
+      ? '사진·파일은 아래에서 올리면 이 항목 안에 들어갑니다.'
+      : '보기 전용이에요. 수정하려면 관리자 확인이 필요해요.';
   } else panel.hidden = true;
   const showAttach = !!sel;
   $('#secPhotos').hidden = !showAttach;
@@ -2774,6 +2781,7 @@ function selectDongItem(itemId){
   }
 }
 function saveDongItemValue(){
+  if (!isAdminUnlocked()) return;
   const w = activeWork(); if (!w || !isDongDoc(w) || !S.dongItemSel) return;
   const it = dongItems().find((x) => x.id === S.dongItemSel); if (!it) return;
   const v = ($('#dongItemValue').value || '').trim();
@@ -3051,7 +3059,9 @@ async function submitAdminPin(){
   $('#adminPin').value = '';
   document.body.classList.remove('no-scroll');
   showToast('관리자 확인됨 — 이 탭에서는 다시 묻지 않아요', 2200);
-  if (pending === 'dongItems') openDongItemModal(); else openFolderModal(withNew);
+  if (pending === 'dongItems') openDongItemModal();
+  else if (pending === 'dongItemEdit') { const w = activeWork(); if (w) renderDongItems(w); }
+  else openFolderModal(withNew);
 }
 
 function openFolderModal(withNew){
@@ -4437,6 +4447,13 @@ function wireEvents(){
   // 홈 · 폴더
   $('#folderGrid').addEventListener('click', (e) => {
     const card = e.target.closest('[data-folder]'); if (card) openFolder(card.dataset.folder);
+  });
+  const dieb = $('#dongItemEditBtn');
+  if (dieb) dieb.addEventListener('click', () => {
+    S.adminPending = 'dongItemEdit';
+    $('#adminPin').value = ''; $('#adminErr').hidden = true;
+    $('#adminBack').hidden = false;
+    document.body.classList.add('no-scroll');
   });
   const dimb = $('#dongItemManageBtn');
   if (dimb) dimb.addEventListener('click', () => renameDongItem(null));
