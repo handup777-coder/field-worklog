@@ -294,6 +294,7 @@ svg{flex:none;}
 .pdf-meta{font-size:13px;line-height:1.35;color:var(--muted);font-variant-numeric:tabular-nums;white-space:normal;word-break:keep-all;}
 .pdf-open{flex:none;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 15px;border-radius:10px;background:var(--accent);color:#fff;font-size:16px;font-weight:800;text-decoration:none;white-space:nowrap;}
 .pdf-open:hover{background:var(--accent-strong);}
+.pdf-share{flex:none;height:48px;padding:0 13px;border-radius:10px;border:1.5px solid var(--accent-line);background:var(--accent-tint);color:var(--accent-strong);font-size:15.5px;font-weight:800;white-space:nowrap;}
 .pdf-del{flex:none;height:44px;padding:0 8px;border:0;border-radius:8px;background:transparent;font-size:14.5px;font-weight:700;color:var(--muted);white-space:nowrap;}
 .pdf-del:hover{background:var(--danger-tint);color:var(--danger);}
 
@@ -3527,11 +3528,36 @@ function renderPdfs(){
         '<div class="pdf-meta">' + esc(fmtBytesSpaced(Number(p.size) || 0)) + ' · ' + esc(p.createdBy || '') + ' · ' + esc(fmtShort(p.createdAt)) + '</div>' +
       '</div>' +
       (p.url ? '<a class="pdf-open" href="' + esc(p.url) + '" target="_blank" rel="noopener">열기</a>' : '') +
+      (p.url ? '<button type="button" class="pdf-share" data-act="pdfShare">공유</button>' : '') +
       '<button type="button" class="pdf-del" data-act="pdfDel" aria-label="' + esc(p.name || '도면') + ' 빼기">빼기</button>' +
     '</div>'
   )).join('');
   el.innerHTML = rows + addBox;
   $('#pdfsSummary').textContent = list.length ? list.length + '개' : '';
+}
+async function sharePdf(p){
+  if (!p || !p.url) return;
+  const name = p.name || '도면.pdf';
+  try {
+    const res = await fetch(p.url);
+    const blob = await res.blob();
+    const file = new File([blob], name, { type: 'application/pdf' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: name });
+      return;
+    }
+    throw new Error('file share unsupported');
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    try {
+      if (navigator.share) { await navigator.share({ title: name, text: name, url: p.url }); return; }
+      throw new Error('share unsupported');
+    } catch (err2) {
+      if (err2 && err2.name === 'AbortError') return;
+      try { await navigator.clipboard.writeText(p.url); showToast('도면 링크를 복사했어요 — 카톡·문자·메일에 붙여넣으세요', 3400); }
+      catch (e) { showToast('공유를 열지 못했어요 — 열기 버튼으로 열어주세요', 3400); }
+    }
+  }
 }
 function setPdfStatus(text){
   const el = $('#pdfStatus'); if (el) el.textContent = text || '';
@@ -3577,6 +3603,14 @@ async function handlePdfFiles(fileList){
 async function onPdfsClick(e){
   const add = e.target.closest('[data-act="addPdf"]');
   if (add) { const inp = $('#pdfInput'); if (inp) inp.click(); return; }
+  const share = e.target.closest('[data-act="pdfShare"]');
+  if (share) {
+    const row = share.closest('.pdf-row'); if (!row) return;
+    const w = activeWork(); if (!w) return;
+    const p = currentPdfs(w).find((x) => x.id === row.dataset.id);
+    if (p) sharePdf(p);
+    return;
+  }
   const del = e.target.closest('[data-act="pdfDel"]');
   if (!del) return;
   const row = del.closest('.pdf-row'); if (!row) return;
