@@ -573,9 +573,9 @@ svg{flex:none;}
 .dong-item{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:78px;padding:11px 12px;border-radius:12px;text-align:left;border:1.5px solid var(--line);background:#f3f1ea;color:#9a958a;}
 .dong-item.filled{border-color:var(--accent-line);background:var(--accent-tint);color:var(--ink);}
 .dong-item:active{transform:scale(.985);}
-.dong-item-name{font-size:14px;font-weight:800;letter-spacing:-0.01em;}
+.dong-item-name{font-size:19px;font-weight:800;letter-spacing:-0.01em;}
 .dong-item.filled .dong-item-name{color:var(--accent-strong);}
-.dong-item-val{font-size:15.5px;font-weight:700;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;}
+.dong-item-val{font-size:15.5px;font-weight:700;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
 .dong-item-empty{font-size:14px;font-weight:600;}
 .dong-admin-row{display:flex;justify-content:flex-end;padding:0 14px 4px;}
 .dong-admin-btn{height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14.5px;font-weight:800;color:var(--ink-2);}
@@ -2743,7 +2743,7 @@ function renderDongItems(w){
     const attach = [pc ? '사진 ' + pc + '장' : '', pn ? 'PDF ' + pn + '개' : ''].filter(Boolean).join(' · ');
     return '<button type="button" class="dong-item' + (filled ? ' filled' : '') + (S.dongItemSel === it.id ? ' selected' : '') + '" data-dong-item="' + esc(it.id) + '">' +
       '<span class="dong-item-name">' + esc(it.name) + '</span>' +
-      (v ? '<span class="dong-item-val">' + esc(v) + '</span>' : (attach ? '' : '<span class="dong-item-empty">비어 있음 · 눌러서 열기</span>')) +
+      (v ? '<span class="dong-item-val">' + esc(v.replace(/ \/ /g, '\n').replace(/ · (?=\d+호)/g, '\n')) + '</span>' : (attach ? '' : '<span class="dong-item-empty">비어 있음 · 눌러서 열기</span>')) +
       (attach ? '<span class="dong-item-val">' + attach + '</span>' : '') +
       '</button>';
   }).join('');
