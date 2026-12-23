@@ -2794,9 +2794,6 @@ function renderDongView(folder){
     }
     el.innerHTML = '<div class="dong-admin-row"><button type="button" class="dong-admin-btn" data-act="dongItemAdmin">⚙ 항목 관리 · 관리자</button></div>' +
       '<p class="dong-guide">동을 누르면 라인별 현황이 나옵니다.</p><div class="dong-grid">' + buildings.map((b) => {
-      const pc = b.lines.reduce((n, x) => n + (x.doc ? (Number(x.doc.photoCount) || 0) : 0), 0);
-      const pn = b.lines.reduce((n, x) => n + (x.doc ? pdfCountOf(x.doc) : 0), 0);
-      const extra = [pc ? '사진 ' + pc + '장' : '', pn ? 'PDF ' + pn + '개' : ''].filter(Boolean).join(' · ');
       return '<button type="button" class="dong-card" data-dong="' + esc(b.name) + '">' +
         '<span class="dong-name">' + esc(b.name) + '</span>' +
 '</button>';
@@ -3474,7 +3471,7 @@ function renderDetailState(){
   const pdfOnly = !isDong && pdfCountOf(w) > 6;
   $('#secNote').hidden = isDong || pdfOnly;
   $('#secPhotos').hidden = pdfOnly;
-  const hdr = document.querySelector('.detail-head'); if (hdr) hdr.hidden = pdfOnly;
+  const hdr = document.querySelector('.detail-head'); if (hdr) hdr.hidden = false; // v66: 제목·뒤로 버튼 유지
   if (isDong) renderDongItems(w);
   renderFolderSelect(fid);
   $('#dTitle').value = w.title || '';
@@ -3513,10 +3510,14 @@ function renderTelLinks(w){
   const el = $('#telLinks'); if (!el) return;
   const rows = [];
   String((w && w.note) || '').split('\n').forEach((line) => {
-    const m = line.match(/(0\d{1,2}-\d{3,4}-\d{4}|1[0-9]{3}-\d{4}|\d{4}-\d{4})/);
-    if (!m) return;
-    const label = line.replace(m[0], '').replace(/[|·\s]+$/, '').replace(/\s*\|\s*/g, ' · ').trim();
-    rows.push('<a class="tel-row" href="tel:' + m[0].replace(/-/g, '') + '"><span>' + esc(label || '전화') + '</span><span class="tel-num">📞 ' + esc(m[0]) + '</span></a>');
+    const ms = line.match(/(0\d{1,2}-\d{3,4}-\d{4}|1[0-9]{3}-\d{4}|\d{4}-\d{4})/g); // v66: 한 줄 여러 번호 모두
+    if (!ms) return;
+    let rest = line;
+    ms.forEach((num) => { rest = rest.replace(num, ''); });
+    const label = rest.replace(/[|·\s]+$/, '').replace(/\s*\|\s*/g, ' · ').trim();
+    ms.forEach((num) => {
+      rows.push('<a class="tel-row" href="tel:' + num.replace(/-/g, '') + '"><span>' + esc(label || '전화') + '</span><span class="tel-num">📞 ' + esc(num) + '</span></a>');
+    });
   });
   el.innerHTML = rows.join('');
   el.hidden = !rows.length;
@@ -3637,9 +3638,15 @@ function onPdfs(workId, rawList){
           break;
         }
       }
-      if (S.autoPdf.win && !S.autoPdf.win.closed) S.autoPdf.win.location = pick.url;
-      else window.open(pick.url, '_blank');
       S.autoPdf = null;
+      const dAuto = circuitIndexData ? circuitDrawingFor(pick) : null;
+      if (dAuto) openCircuitViewer(pick, dAuto); // v66: 전열 도면은 회로 뷰어로
+      else if (/전열/.test(pick.name || '')) {
+        preloadCircuitIndex().then((data) => {
+          const d2 = data ? circuitDrawingFor(pick) : null;
+          if (d2) openCircuitViewer(pick, d2); else window.open(pick.url, '_blank', 'noopener');
+        });
+      } else window.open(pick.url, '_blank', 'noopener');
     }
   }
   renderList();
@@ -4057,15 +4064,15 @@ async function shareCircuitImage(){
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      toast('하이라이트 이미지를 저장했어요');
+      showToast('하이라이트 이미지를 저장했어요');
     }
   } catch (err) {
     if (err && err.name === 'AbortError') { /* 사용자가 공유 취소 */ }
     else {
       // 폴백: 회로 상태 담은 링크 복사
       const link = location.origin + location.pathname + '#circuit=' + encodeURIComponent(title) + '|' + encodeURIComponent(sel);
-      try { await navigator.clipboard.writeText(link); toast('이미지 공유가 안 돼서 회로 링크를 복사했어요'); }
-      catch (e) { toast('공유에 실패했어요'); }
+      try { await navigator.clipboard.writeText(link); showToast('이미지 공유가 안 돼서 회로 링크를 복사했어요'); }
+      catch (e) { showToast('공유에 실패했어요'); }
     }
   } finally {
     btn.disabled = false; btn.textContent = '공유';
@@ -4528,7 +4535,7 @@ function photoQualitySettings(){
   return hq ? { hq: true, maxDim: 1800, quality: 0.80, maxChars: 650000 } : { hq: false, maxDim: 1000, quality: 0.72, maxChars: 250000 };
 }
 async function handlePhotoFiles(fileList, tag){
-  { const w0 = activeWork(); if (w0 && !canEditWork(w0)) { showToast('수정은 관리자·작성자만 할 수 있어요', 2800); return; } }
+  { const w0 = activeWork(); if (w0 && isDongDoc(w0) && !isAdminUnlocked()) { showToast('동별 현황 사진은 관리자만 올릴 수 있어요', 2800); return; } if (w0 && !canEditWork(w0)) { showToast('수정은 관리자·작성자만 할 수 있어요', 2800); return; } }
   const files = Array.prototype.slice.call(fileList || []).filter((f) => f && ((f.type && f.type.indexOf('image/') === 0) || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name || '')));
   if (!files.length) { setCompressStatus('사진 파일이 아닙니다 — JPG·PNG·WebP 사진을 골라 주세요'); return; }
   const w = activeWork(); if (!w) return;
@@ -5168,6 +5175,7 @@ function wireEvents(){
   let swipeStart = null;
   document.addEventListener('touchstart', (e) => {
     const t = e.touches && e.touches[0];
+    if (e.target && e.target.closest && e.target.closest('.cv-btns')) { swipeStart = null; return; } // v66: 회로 버튼 줄 스크롤은 스와이프 닫힘 제외
     swipeStart = (t && t.clientX < 28) ? { x: t.clientX, y: t.clientY } : null;
   }, { passive: true });
   document.addEventListener('touchend', (e) => {
@@ -5236,8 +5244,8 @@ function wireEvents(){
     if (row) {
       const w = S.works.find((x) => x.id === row.dataset.work);
       if (S.q.trim() && w && pdfCountOf(w) > 0 && !isDongDoc(w)) {
-        S.autoPdf = { id: w.id, q: S.q.trim().toLowerCase(), win: window.open('about:blank', '_blank') };
-        setTimeout(() => { if (S.autoPdf && S.autoPdf.win && !S.autoPdf.win.closed) { S.autoPdf.win.close(); } S.autoPdf = null; }, 8000);
+        S.autoPdf = { id: w.id, q: S.q.trim().toLowerCase() }; // v66: about:blank 선오픈 제거
+        setTimeout(() => { S.autoPdf = null; }, 8000);
       }
       openWork(row.dataset.work);
     }
@@ -5507,7 +5515,27 @@ async function boot(){
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (swReloaded || !navigator.serviceWorker.controller) return;
       swReloaded = true;
-      if (!S.dirty || !S.dirty.size) location.reload();
+      const busy = (S.dirty && S.dirty.size) || S.folderId || S.activeId || S.view === 'detail' ||
+        S.modalResolve || (typeof cvState !== 'undefined' && cvState) ||
+        !$('#lightbox').hidden || !$('#adminBack').hidden || !$('#folderModalBack').hidden;
+      if (!busy) { location.reload(); return; }
+      // v66: 게시판/글/모달/뷰어 열림 상태에서는 튕기지 않게 배너로만 알림
+      if (!document.getElementById('swUpdateBanner')) {
+        const bar = document.createElement('div');
+        bar.id = 'swUpdateBanner';
+        bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:14px;z-index:300;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#1d3a2a;color:#fff;border-radius:14px;padding:12px 14px;font-weight:800;box-shadow:0 6px 24px rgba(0,0,0,.35)';
+        bar.innerHTML = '<span>새 버전이 있어요</span>';
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.textContent = '새로고침';
+        btn.style.cssText = 'border:0;border-radius:10px;padding:9px 14px;font-weight:900;background:#fff;color:#1d3a2a';
+        btn.addEventListener('click', () => location.reload());
+        const x = document.createElement('button');
+        x.type = 'button'; x.textContent = '닫기'; x.setAttribute('aria-label','닫기');
+        x.style.cssText = 'border:0;background:transparent;color:#fff;font-weight:800;padding:9px 4px';
+        x.addEventListener('click', () => bar.remove());
+        bar.appendChild(btn); bar.appendChild(x);
+        document.body.appendChild(bar);
+      }
     });
   }
 }

@@ -44,7 +44,7 @@
 //      confirmModal cancelLabel/message 옵션 정정 + 동별 현황 글 전환 시 선택 항목 초기화.
 // v32: 메인 뒤로가기 → 카톡식 "뒤로가기를 한 번 더 누르면 종료됩니다" (안드로이드 PWA 실제 종료 보장).
 // v57: 전열 회로 뷰어 — index.json 매칭 시 도면 이미지+회로 하이라이트, 실패 시 PDF 폴백.
-const CACHE_NAME = 'field-worklog-v65';
+const CACHE_NAME = 'field-worklog-v66';
 const ASSETS = [
   './',
   './index.html',
@@ -90,8 +90,9 @@ self.addEventListener('fetch', (event) => {
     url.pathname === scopePath ||
     url.pathname === scopePath + 'index.html';
   const isConfig = url.pathname === scopePath + 'firebase-config.js';
+  const isCircuitIndex = url.pathname === scopePath + 'circuit-index.json'; // v66: 회로 수정 즉시 반영
 
-  if (isHTML || isConfig) {
+  if (isHTML || isConfig || isCircuitIndex) {
     // 네트워크 우선: 최신 HTML·설정을 받아 캐시에 넣고, 오프라인이면 캐시 사용
     event.respondWith(
       fetch(req.url, { cache: 'no-cache' })
