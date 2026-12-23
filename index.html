@@ -1115,9 +1115,9 @@ svg{flex:none;}
     <div class="cv-canvas" id="cvCanvas">
       <img id="cvImg" alt="전열 도면">
       <svg id="cvSvg" preserveAspectRatio="none" aria-hidden="true">
-        <path id="cvUnder" fill="none" stroke="#ffea00" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" style="mix-blend-mode:multiply"></path>
+        <path id="cvUnder" fill="none" stroke="#00e676" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" style="mix-blend-mode:multiply"></path>
         <path id="cvOver" fill="none" stroke="none" stroke-linecap="round" stroke-linejoin="round"></path>
-        <path id="cvDots" fill="none" stroke="#ffea00" stroke-linecap="round" opacity="0.55" style="mix-blend-mode:multiply"></path>
+        <path id="cvDots" fill="none" stroke="#00e676" stroke-linecap="round" opacity="0.38" style="mix-blend-mode:multiply"></path>
       </svg>
     </div>
     <div class="cv-msg" id="cvMsg" hidden></div>
@@ -4041,8 +4041,8 @@ async function shareCircuitImage(){
         });
       };
       ctx.globalCompositeOperation = 'multiply';
-      drawPaths('rgba(255,234,0,0.55)', 26);
-      ctx.fillStyle = 'rgba(255,234,0,0.55)';
+      drawPaths('rgba(0,230,118,0.38)', 26);
+      ctx.fillStyle = 'rgba(0,230,118,0.38)';
       (Array.isArray(c.pts) ? c.pts : []).forEach((pt) => {
         if (!Array.isArray(pt)) return;
         ctx.beginPath(); ctx.arc(pt[0] * sx, band + pt[1] * sy, 20, 0, Math.PI * 2); ctx.fill();
