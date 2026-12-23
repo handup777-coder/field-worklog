@@ -369,6 +369,30 @@ svg{flex:none;}
 .lb-open{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;height:46px;margin-top:8px;padding:0 16px;border:1.5px solid rgba(255,255,255,.55);border-radius:10px;color:#fff;font-size:15.5px;font-weight:800;text-decoration:none;}
 .lb-open:hover{background:rgba(255,255,255,.12);}
 
+/* ── v57: 전열 회로 뷰어 ─────────────────── */
+.cv{position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;background:#0b0e0c;color:#eef0ea;}
+.cv-top{display:flex;align-items:center;gap:8px;padding:8px 10px 4px 14px;}
+.cv-title{flex:1;min-width:0;font-size:17px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cv-pdf{flex:none;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 13px;border:1.5px solid rgba(255,255,255,.55);border-radius:10px;color:#fff;font-size:15px;font-weight:800;text-decoration:none;white-space:nowrap;}
+.cv-close{flex:none;height:48px;padding:0 14px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:transparent;color:#fff;font-size:15.5px;font-weight:700;}
+.cv-btns{display:flex;flex-wrap:wrap;gap:8px;padding:8px 10px;max-height:36dvh;overflow-y:auto;}
+.cv-btn{flex:1 1 auto;min-width:58px;min-height:56px;padding:6px 12px;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;background:#1e2620;color:#fff;font-size:20px;font-weight:900;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.cv-btn small{display:block;font-size:12.5px;font-weight:700;color:#cfe0cf;white-space:nowrap;}
+.cv-btn:active{transform:scale(.97);}
+.cv-btn.on{background:#c62828;border-color:#ff8a80;color:#fff;}
+.cv-btn.on small{color:#ffe3e0;}
+.cv-btn[data-cv=""].on{background:#eef0ea;border-color:#eef0ea;color:#14201a;}
+.cv-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#20241f;touch-action:none;overscroll-behavior:contain;}
+.cv-canvas{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.5);}
+.cv-canvas img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;user-select:none;}
+.cv-canvas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.cv-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 40px);padding:12px 18px;border-radius:12px;background:rgba(16,20,18,.85);color:#fff;font-size:16px;font-weight:700;text-align:center;word-break:keep-all;}
+.cv-info-bar{padding:0 14px 8px;}
+.cv-info{display:block;font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cv-bottom{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:8px 14px calc(10px + env(safe-area-inset-bottom));font-size:14.5px;}
+.cv-hint{flex:none;color:#a7aea8;font-size:13px;}
+@media (max-width:520px){.cv-bottom{display:none;}}
+
 /* ── toast ──────────────────────────────── */
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:150;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:10px;background:#1c221e;color:#f3f5f1;font-size:15px;font-weight:600;line-height:1.45;box-shadow:0 10px 28px rgba(0,0,0,.24);word-break:keep-all;overflow-wrap:anywhere;}
 
@@ -1077,6 +1101,31 @@ svg{flex:none;}
   </div>
 </div>
 
+<!-- v57: 전열 회로 뷰어 -->
+<div class="cv" id="circuitViewer" hidden role="dialog" aria-modal="true" aria-label="전열 회로 뷰어">
+  <div class="cv-top">
+    <div class="cv-title" id="cvTitle"></div>
+    <a class="cv-pdf" id="cvPdf" target="_blank" rel="noopener">PDF로 열기</a>
+    <button type="button" class="cv-close" id="cvClose">닫기</button>
+  </div>
+  <div class="cv-btns" id="cvBtns"></div>
+  <div class="cv-info-bar"><span class="cv-info" id="cvInfo"></span></div>
+  <div class="cv-stage" id="cvStage">
+    <div class="cv-canvas" id="cvCanvas">
+      <img id="cvImg" alt="전열 도면">
+      <svg id="cvSvg" preserveAspectRatio="none" aria-hidden="true">
+        <path id="cvUnder" fill="none" stroke="#ffe600" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"></path>
+        <path id="cvOver" fill="none" stroke="#ff1a1a" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path id="cvDots" fill="none" stroke="#ff1a1a" stroke-linecap="round"></path>
+      </svg>
+    </div>
+    <div class="cv-msg" id="cvMsg" hidden></div>
+  </div>
+  <div class="cv-bottom">
+    <span class="cv-hint">핀치 확대 · 끌어서 이동 · 두 번 톡 = 확대/원위치</span>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -1135,6 +1184,10 @@ const LS = {
   demoPhotos: 'worklog.demoPhotos.v1'
 };
 const FB_VERSION = '11.1.0';
+/* v57: 전열 회로 뷰어 — 도면 이미지·회로 좌표 index.json 주소.
+   TODO(부모): R2에 index.json을 올린 뒤 실제 주소로 교체하세요.
+   이 주소를 못 불러오거나 도면이 index에 없으면 기존처럼 PDF가 새 탭으로 열립니다. */
+const CIRCUIT_INDEX_URL = 'https://field-worklog-upload.handup777.workers.dev/file/circuit-index.json';
 const TOMBSTONE_TTL = 7 * 24 * 60 * 60 * 1000; // 지운 항목 표시는 7일 뒤 정리
 const CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const DOTS_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="19" r="1.7" fill="currentColor"/></svg>';
@@ -3594,6 +3647,7 @@ function onPdfs(workId, rawList){
 function renderPdfs(){
   const w = activeWork(); if (!w) return;
   const list = isDongDoc(w) ? dongItemPdfs(w, dongSelKey()) : currentPdfs(w);
+  if (list.length) preloadCircuitIndex(); // v57: 전열 도면을 누르기 전에 회로 index를 미리 받아 둠
   const el = $('#pdfList');
   const addBox = '<button type="button" class="pdf-empty" data-act="addPdf">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 13h7M8.5 16.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
@@ -3605,7 +3659,7 @@ function renderPdfs(){
         '<div class="pdf-name">' + esc(p.name || '도면.pdf') + '</div>' +
         '<div class="pdf-meta">' + esc(fmtBytesSpaced(Number(p.size) || 0)) + ' · ' + esc(p.createdBy || '') + ' · ' + esc(fmtShort(p.createdAt)) + '</div>' +
       '</div>' +
-      (p.url ? '<a class="pdf-open" href="' + esc(p.url) + '" target="_blank" rel="noopener">열기</a>' : '') +
+      (p.url ? '<a class="pdf-open" data-pdf-open data-id="' + esc(p.id) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener">열기</a>' : '') +
       (p.url ? '<button type="button" class="pdf-share" data-act="pdfShare">공유</button>' : '') +
       (canEditWork(w) ? '<button type="button" class="pdf-del" data-act="pdfDel" aria-label="' + esc(p.name || '도면') + ' 빼기">빼기</button>' : '') +
     '</div>'
@@ -3613,7 +3667,7 @@ function renderPdfs(){
   if (list.length > 6 && !isDongDoc(w)) {
     const btns = list.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko', { numeric: true })).map((p) => {
       const label = String(p.name || '도면').replace(/\.pdf$/i, '');
-      return '<a class="pdf-btn" href="' + esc(p.url || '#') + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
+      return '<a class="pdf-btn" data-pdf-open data-id="' + esc(p.id) + '" href="' + esc(p.url || '#') + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
     }).join('');
     el.innerHTML = '<div class="pdf-btn-grid">' + btns + '</div>' + ((canEditWork(w)) ? addBox : '');
   } else {
@@ -3688,6 +3742,35 @@ async function handlePdfFiles(fileList){
   if (ok) { showToast('PDF ' + ok + '개를 올렸습니다'); if (isDongDoc(w)) renderDongItems(w); }
 }
 async function onPdfsClick(e){
+  // v57: 전열 도면이면 회로 뷰어로, 아니면(또는 index를 못 받으면) 기존처럼 PDF 새 탭
+  const openEl = e.target.closest('[data-pdf-open]');
+  if (openEl && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    const w0 = activeWork();
+    const p0 = w0 ? currentPdfs(w0).find((x) => x.id === openEl.dataset.id) : null;
+    if (p0 && p0.url) {
+      if (circuitIndexData) {
+        const d0 = circuitDrawingFor(p0);
+        if (d0) { e.preventDefault(); openCircuitViewer(p0, d0); }
+        return; // index에 없는 도면은 앵커 기본 동작(PDF 새 탭) 그대로
+      }
+      const likelyCircuit = /전열/.test(p0.name || '') || (isDongDoc(w0) && /-h$/.test(dongSelKey() || ''));
+      if (likelyCircuit) {
+        // index를 아직 받는 중이면 잠깐 기다렸다가 뷰어/PDF 중 하나로 엽니다.
+        e.preventDefault();
+        const data = await Promise.race([
+          preloadCircuitIndex(),
+          new Promise((resolve) => setTimeout(() => resolve(null), 2500))
+        ]);
+        const d1 = data ? circuitDrawingFor(p0) : null;
+        if (d1) openCircuitViewer(p0, d1);
+        else window.open(p0.url, '_blank', 'noopener');
+        return;
+      }
+      preloadCircuitIndex();
+      return;
+    }
+    return;
+  }
   const add = e.target.closest('[data-act="addPdf"]');
   if (add) { const inp = $('#pdfInput'); if (inp) inp.click(); return; }
   const share = e.target.closest('[data-act="pdfShare"]');
@@ -3725,6 +3808,291 @@ async function onPdfsClick(e){
     setPdfStatus('');
   } catch (err) { console.error(err); showToast('PDF를 빼지 못했습니다 — 연결을 확인하세요'); }
 }
+/* ──────────────────────────────────────────────────────────
+   v57: 전열 회로 뷰어
+   · index.json: {"drawings": {"59㎡형 전열-비확장": {"img": "...", "w": 1000, "h": 707,
+       "circuits": {"R1": {"paths": [[[x,y],...]], "pts": [[x,y]],
+                            "outlets": {"count": 3, "kinds": ["욕실장", "LED스위치"]}}},
+       "labels": {"R2": "식기세척기"}}}}
+   · PDF 파일명에서 .pdf를 뗀 이름으로 drawings를 조회하고, 없거나 index를
+     못 받으면 기존처럼 PDF가 새 탭으로 열립니다(Firestore 데이터는 건드리지 않음).
+   ────────────────────────────────────────────────────────── */
+let circuitIndexData = null, circuitIndexPromise = null, circuitIndexFailAt = 0;
+function preloadCircuitIndex(){
+  if (circuitIndexData) return Promise.resolve(circuitIndexData);
+  if (circuitIndexPromise) return circuitIndexPromise;
+  if (Date.now() - circuitIndexFailAt < 15000) return Promise.resolve(null); // 실패 시 잠깐 쉬고 재시도
+  circuitIndexPromise = fetch(CIRCUIT_INDEX_URL)
+    .then((res) => { if (!res.ok) throw new Error('circuit index ' + res.status); return res.json(); })
+    .then((j) => {
+      if (!j || typeof j !== 'object' || !j.drawings || typeof j.drawings !== 'object') throw new Error('circuit index 형식 오류');
+      circuitIndexData = j;
+      return j;
+    })
+    .catch((err) => {
+      console.warn('[circuit] index를 불러오지 못해 PDF로 엽니다', err);
+      circuitIndexFailAt = Date.now();
+      return null;
+    })
+    .then((v) => { circuitIndexPromise = null; return v; });
+  return circuitIndexPromise;
+}
+function circuitDrawingFor(p){
+  if (!circuitIndexData || !p) return null;
+  const name = String(p.name || '').replace(/\.pdf$/i, '').trim();
+  const d = circuitIndexData.drawings[name];
+  if (!d || typeof d !== 'object' || !d.img || !d.circuits || typeof d.circuits !== 'object') return null;
+  if (!Object.keys(d.circuits).length) return null;
+  return d;
+}
+function circuitImgUrl(img){
+  const s = String(img || '');
+  if (/^(https?:|data:|blob:|\/)/i.test(s)) return s;
+  try { return new URL(s, CIRCUIT_INDEX_URL).href; } catch (e) { return s; }
+}
+function circuitRank(name){
+  const m = /^R(\d+)$/i.exec(name);
+  if (m) return Number(m[1]);
+  if (name === '실외기') return 100;
+  if (/^APU$/i.test(name)) return 101;
+  return 200;
+}
+let cvState = null; // {pdf, drawing, sel, scale, tx, ty, baseW, baseH, fit}
+let cvHasHist = false;
+function openCircuitViewer(pdf, drawing){
+  const w = Number(drawing.w) > 0 ? Number(drawing.w) : 1000;
+  const h = Number(drawing.h) > 0 ? Number(drawing.h) : 707;
+  cvState = { pdf: pdf, drawing: drawing, w: w, h: h, sel: '', scale: 1, tx: 0, ty: 0, baseW: 0, baseH: 0, fit: 1 };
+  $('#cvTitle').textContent = String(pdf.name || '전열 도면').replace(/\.pdf$/i, '');
+  $('#cvPdf').href = pdf.url || '#';
+  const labels = (drawing.labels && typeof drawing.labels === 'object') ? drawing.labels : {};
+  const names = Object.keys(drawing.circuits).sort((a, b) => circuitRank(a) - circuitRank(b) || String(a).localeCompare(String(b), 'ko', { numeric: true }));
+  $('#cvBtns').innerHTML = '<button type="button" class="cv-btn on" data-cv="">전체</button>' + names.map((n) => {
+    const lab = labels[n] ? '<small>' + esc(labels[n]) + '</small>' : '';
+    return '<button type="button" class="cv-btn" data-cv="' + esc(n) + '">' + esc(n) + lab + '</button>';
+  }).join('');
+  const svg = $('#cvSvg');
+  svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+  const msg = $('#cvMsg');
+  msg.hidden = false; msg.textContent = '도면 불러오는 중…';
+  const img = $('#cvImg');
+  img.onload = () => { msg.hidden = true; };
+  img.onerror = () => { msg.hidden = false; msg.textContent = '도면 이미지를 불러오지 못했어요 — 위의 ‘PDF로 열기’를 눌러 주세요'; };
+  img.src = circuitImgUrl(drawing.img);
+  $('#circuitViewer').hidden = false;
+  document.body.classList.add('no-scroll');
+  cvHasHist = histLevel({ modal: 'circuit' });
+  selectCircuit('');
+  cvFit(true);
+  requestAnimationFrame(() => cvFit(true)); // 버튼 줄 높이가 잡힌 뒤 한 번 더 맞춤
+  $('#cvClose').focus();
+}
+function closeCircuitViewer(fromPop){
+  if ($('#circuitViewer').hidden) return;
+  $('#circuitViewer').hidden = true;
+  document.body.classList.remove('no-scroll');
+  const img = $('#cvImg');
+  img.onload = null; img.onerror = null; img.removeAttribute('src');
+  cvState = null;
+  const hadHist = cvHasHist;
+  cvHasHist = false;
+  if (!fromPop && hadHist && history.state && history.state.modal === 'circuit' && curHistIdx > 0) {
+    S.exiting = true;
+    try { history.back(); } catch (err) {}
+    setTimeout(() => { S.exiting = false; }, 120);
+  }
+}
+function cvNum(v){ const n = Number(v); return Number.isFinite(n) ? Math.round(n * 10) / 10 : null; }
+function cvPathsD(paths, dots){
+  let d = '';
+  (Array.isArray(paths) ? paths : []).forEach((line) => {
+    const pts = (Array.isArray(line) ? line : []).map((pt) => {
+      if (!Array.isArray(pt)) return null;
+      const x = cvNum(pt[0]), y = cvNum(pt[1]);
+      return (x === null || y === null) ? null : [x, y];
+    }).filter(Boolean);
+    if (pts.length === 1) { dots.push(pts[0]); return; }
+    pts.forEach((pt, i) => { d += (i === 0 ? 'M' : 'L') + pt[0] + ' ' + pt[1]; });
+  });
+  return d;
+}
+function cvDotsD(pts){
+  let d = '';
+  (Array.isArray(pts) ? pts : []).forEach((pt) => {
+    if (!Array.isArray(pt)) return;
+    const x = cvNum(pt[0]), y = cvNum(pt[1]);
+    if (x === null || y === null) return;
+    d += 'M' + x + ' ' + y + 'L' + x + ' ' + y; // 둥근 캡으로 동그라미 표시
+  });
+  return d;
+}
+function selectCircuit(name){
+  if (!cvState) return;
+  cvState.sel = name || '';
+  Array.prototype.forEach.call($('#cvBtns').children, (b) => {
+    b.classList.toggle('on', (b.dataset.cv || '') === cvState.sel);
+  });
+  const c = cvState.sel ? cvState.drawing.circuits[cvState.sel] : null;
+  const extraDots = [];
+  const pathsD = c ? cvPathsD(c.paths, extraDots) : '';
+  const dotsD = c ? cvDotsD((Array.isArray(c.pts) ? c.pts : []).concat(extraDots)) : '';
+  $('#cvUnder').setAttribute('d', pathsD + dotsD);
+  $('#cvOver').setAttribute('d', pathsD);
+  $('#cvDots').setAttribute('d', dotsD);
+  const labels = (cvState.drawing.labels && typeof cvState.drawing.labels === 'object') ? cvState.drawing.labels : {};
+  if (!cvState.sel) {
+    $('#cvInfo').textContent = '전체 도면 — 회로 버튼을 누르면 그 회로만 빨갛게 보입니다';
+  } else {
+    // 예: 'R7 화장실 · 콘센트 3개 (욕실장, LED스위치)' — outlets/kinds가 없으면 그 부분은 생략
+    let info = cvState.sel + (labels[cvState.sel] ? ' ' + labels[cvState.sel] : '');
+    const outlets = (c && c.outlets && typeof c.outlets === 'object') ? c.outlets : null;
+    if (outlets) {
+      const cnt = Number(outlets.count);
+      const kinds = (Array.isArray(outlets.kinds) ? outlets.kinds : [])
+        .map((k) => String(k == null ? '' : k).trim()).filter(Boolean);
+      if (Number.isFinite(cnt) || kinds.length) {
+        info += ' · 콘센트' + (Number.isFinite(cnt) ? ' ' + cnt + '개' : '') +
+          (kinds.length ? ' (' + kinds.join(', ') + ')' : '');
+      }
+    }
+    $('#cvInfo').textContent = info;
+  }
+  cvApplyStroke();
+}
+function cvFit(reset){
+  if (!cvState) return;
+  const stage = $('#cvStage');
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  if (!sw || !sh) return;
+  cvState.fit = Math.min(sw / cvState.w, sh / cvState.h);
+  cvState.baseW = cvState.w * cvState.fit;
+  cvState.baseH = cvState.h * cvState.fit;
+  const canvas = $('#cvCanvas');
+  canvas.style.width = cvState.baseW + 'px';
+  canvas.style.height = cvState.baseH + 'px';
+  if (reset || cvState.scale <= 1) {
+    cvState.scale = 1;
+    cvState.tx = (sw - cvState.baseW) / 2;
+    cvState.ty = (sh - cvState.baseH) / 2;
+  }
+  cvClamp();
+  cvApply();
+}
+function cvClamp(){
+  if (!cvState) return;
+  const stage = $('#cvStage');
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  const cw = cvState.baseW * cvState.scale, ch = cvState.baseH * cvState.scale;
+  cvState.tx = cw <= sw ? (sw - cw) / 2 : Math.min(0, Math.max(sw - cw, cvState.tx));
+  cvState.ty = ch <= sh ? (sh - ch) / 2 : Math.min(0, Math.max(sh - ch, cvState.ty));
+}
+function cvApply(){
+  if (!cvState) return;
+  $('#cvCanvas').style.transform = 'translate(' + cvState.tx + 'px,' + cvState.ty + 'px) scale(' + cvState.scale + ')';
+  cvApplyStroke();
+}
+function cvApplyStroke(){
+  if (!cvState) return;
+  const unit = 1 / Math.max(0.01, cvState.fit * cvState.scale); // 화면 1px에 해당하는 도면 좌표 단위
+  $('#cvUnder').setAttribute('stroke-width', 10 * unit);
+  $('#cvOver').setAttribute('stroke-width', 5 * unit);
+  $('#cvDots').setAttribute('stroke-width', 15 * unit);
+}
+function cvZoomAt(cx, cy, nextScale){
+  if (!cvState) return;
+  const clamped = Math.min(8, Math.max(1, nextScale));
+  const ratio = clamped / cvState.scale;
+  cvState.tx = cx - (cx - cvState.tx) * ratio;
+  cvState.ty = cy - (cy - cvState.ty) * ratio;
+  cvState.scale = clamped;
+  cvClamp();
+  cvApply();
+}
+function wireCircuitViewer(){
+  $('#cvClose').addEventListener('click', () => closeCircuitViewer(false));
+  $('#cvBtns').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-cv]');
+    if (b) selectCircuit(b.dataset.cv || '');
+  });
+  const stage = $('#cvStage');
+  const pointers = new Map();
+  let pinch = null; // {dist, midX, midY}
+  let tapStart = null, lastTap = null;
+  const stagePos = (e) => {
+    const r = stage.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  stage.addEventListener('pointerdown', (e) => {
+    if (!cvState) return;
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    const pos = stagePos(e);
+    pointers.set(e.pointerId, pos);
+    if (pointers.size === 1) {
+      tapStart = { t: Date.now(), x: pos.x, y: pos.y };
+    } else if (pointers.size === 2) {
+      tapStart = null;
+      const pts = Array.from(pointers.values());
+      pinch = {
+        dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1,
+        midX: (pts[0].x + pts[1].x) / 2, midY: (pts[0].y + pts[1].y) / 2
+      };
+    }
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!cvState || !pointers.has(e.pointerId)) return;
+    const prev = pointers.get(e.pointerId);
+    const pos = stagePos(e);
+    pointers.set(e.pointerId, pos);
+    if (pointers.size === 1) {
+      cvState.tx += pos.x - prev.x;
+      cvState.ty += pos.y - prev.y;
+      cvClamp();
+      cvApply();
+    } else if (pointers.size === 2 && pinch) {
+      const pts = Array.from(pointers.values());
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+      const midX = (pts[0].x + pts[1].x) / 2, midY = (pts[0].y + pts[1].y) / 2;
+      cvZoomAt(midX, midY, cvState.scale * (dist / pinch.dist));
+      cvState.tx += midX - pinch.midX;
+      cvState.ty += midY - pinch.midY;
+      cvClamp();
+      cvApply();
+      pinch = { dist: dist, midX: midX, midY: midY };
+    }
+  });
+  const endPointer = (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    const pos = pointers.get(e.pointerId);
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (!cvState || e.type === 'pointercancel') { tapStart = null; return; }
+    if (tapStart && pointers.size === 0) {
+      const moved = Math.hypot(pos.x - tapStart.x, pos.y - tapStart.y);
+      if (Date.now() - tapStart.t < 300 && moved < 12) {
+        const now = Date.now();
+        if (lastTap && now - lastTap.t < 350 && Math.hypot(pos.x - lastTap.x, pos.y - lastTap.y) < 48) {
+          lastTap = null;
+          if (cvState.scale > 1.05) cvFit(true); // 두 번 톡: 원위치
+          else cvZoomAt(pos.x, pos.y, 2.6);     // 두 번 톡: 그 자리 확대
+        } else {
+          lastTap = { t: now, x: pos.x, y: pos.y };
+        }
+      }
+    }
+    tapStart = null;
+  };
+  stage.addEventListener('pointerup', endPointer);
+  stage.addEventListener('pointercancel', endPointer);
+  stage.addEventListener('wheel', (e) => {
+    if (!cvState) return;
+    e.preventDefault();
+    const pos = stagePos(e);
+    cvZoomAt(pos.x, pos.y, cvState.scale * Math.exp(-e.deltaY * 0.0015));
+  }, { passive: false });
+  document.addEventListener('gesturestart', (e) => { if (cvState) e.preventDefault(); }); // iOS 사파리 페이지 핀치 방지
+  window.addEventListener('resize', () => { if (cvState) cvFit(false); });
+}
+
 /* ──────────────────────────────────────────────────────────
    저장 · 작업 열기/닫기
    ────────────────────────────────────────────────────────── */
@@ -3881,6 +4249,7 @@ function goBackFromDetail(){
   window.scrollTo(0, 0);
 }
 function goUpLevel(){
+  if (!$('#circuitViewer').hidden) { closeCircuitViewer(true); return true; }
   if (!$('#lightbox').hidden) { closeLightbox(true); return true; }
   if (S.view === 'detail') {
     if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; }
@@ -4743,6 +5112,7 @@ function wireEvents(){
     const dx = t ? t.clientX - swipeStart.x : 0;
     const dy = t ? Math.abs(t.clientY - swipeStart.y) : 999;
     swipeStart = null;
+    if (cvState && cvState.scale > 1.05) return; // v57: 회로 뷰어 확대 중에는 가장자리 끌기가 이동 우선
     if (dx > 70 && dy < 70) goUpLevel();
   }, { passive: true });
   $('#folderBackBtn').addEventListener('click', () => {
@@ -4960,6 +5330,9 @@ function wireEvents(){
   $('#pdfInput').addEventListener('change', (e) => handlePdfFiles(e.target.files));
   $('#pdfList').addEventListener('click', onPdfsClick);
 
+  // 전열 회로 뷰어 (v57)
+  wireCircuitViewer();
+
   // 라이트박스
   $('#lbClose').addEventListener('click', closeLightbox);
   let lbTouchX = null, lbTouchY = null;
@@ -4983,6 +5356,10 @@ function wireEvents(){
 
   // 키보드
   document.addEventListener('keydown', (e) => {
+    if (!$('#circuitViewer').hidden) {
+      if (e.key === 'Escape') closeCircuitViewer(false);
+      return;
+    }
     if (!$('#lightbox').hidden) {
       if (e.key === 'Escape') closeLightbox();
       else if (e.key === 'ArrowLeft') stepLightbox(-1);

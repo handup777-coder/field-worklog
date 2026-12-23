@@ -43,7 +43,8 @@
 // v31: 메인 뒤로가기 종료 수정(wlIdx 정확 계산·종료 확인 전 pushState 제거·window.close+history.back) +
 //      confirmModal cancelLabel/message 옵션 정정 + 동별 현황 글 전환 시 선택 항목 초기화.
 // v32: 메인 뒤로가기 → 카톡식 "뒤로가기를 한 번 더 누르면 종료됩니다" (안드로이드 PWA 실제 종료 보장).
-const CACHE_NAME = 'field-worklog-v56';
+// v57: 전열 회로 뷰어 — index.json 매칭 시 도면 이미지+회로 하이라이트, 실패 시 PDF 폴백.
+const CACHE_NAME = 'field-worklog-v57';
 const ASSETS = [
   './',
   './index.html',
