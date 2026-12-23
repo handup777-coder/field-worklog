@@ -703,6 +703,7 @@ svg{flex:none;}
   .note-input{min-height:260px;}
 }
 .pdf-btn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pdf-btn{display:flex;align-items:center;justify-content:center;min-height:84px;padding:10px 4px;border:1.5px solid var(--line,#d8d2c4);border-radius:12px;background:var(--card,#fff);color:inherit;font-weight:900;font-size:clamp(24px,8.5vw,34px);white-space:nowrap;text-decoration:none;text-align:center}.pdf-btn:active{background:#e7f0e9}
+.pdf-btn-wrap{display:flex;flex-direction:column;gap:4px}.pdf-btn-wrap .pdf-btn{flex:1}.pdf-btn-actions{display:flex;gap:4px}.pdf-btn-actions button{flex:1;min-height:34px;border:1.5px solid var(--line,#d8d2c4);border-radius:10px;background:var(--card,#fff);color:inherit;font-weight:800;font-size:14px}.pdf-highlight{outline:4px solid #e53935!important;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -3510,13 +3511,21 @@ function renderTelLinks(w){
   const el = $('#telLinks'); if (!el) return;
   const rows = [];
   String((w && w.note) || '').split('\n').forEach((line) => {
-    const ms = line.match(/(0\d{1,2}-\d{3,4}-\d{4}|1[0-9]{3}-\d{4}|\d{4}-\d{4})/g); // v66: 한 줄 여러 번호 모두
-    if (!ms) return;
-    let rest = line;
-    ms.forEach((num) => { rest = rest.replace(num, ''); });
-    const label = rest.replace(/[|·\s]+$/, '').replace(/\s*\|\s*/g, ' · ').trim();
-    ms.forEach((num) => {
-      rows.push('<a class="tel-row" href="tel:' + num.replace(/-/g, '') + '"><span>' + esc(label || '전화') + '</span><span class="tel-num">📞 ' + esc(num) + '</span></a>');
+    const re = /(0\d{1,2}-\d{3,4}-\d{4}|1[0-9]{3}-\d{4}|\d{4}-\d{4})/g;
+    const ms = []; let m;
+    while ((m = re.exec(line)) !== null) ms.push({ num: m[0], at: m.index });
+    if (!ms.length) return;
+    // v67: 번호 앞 구간을 각 번호의 라벨로 분리 (한 줄 여러 번호 라벨 섞임 방지)
+    const clean = (t) => t.replace(/\s*\|\s*/g, ' · ').replace(/^[|·,/:\s]+/, '').replace(/[|·,/:\s]+$/, '').trim();
+    let labels = ms.map((x, i) => clean(line.slice(i ? ms[i - 1].at + ms[i - 1].num.length : 0, x.at)));
+    if (ms.length > 1 && labels[0]) {
+      const parts = labels[0].split(/\s*[/·]\s*/).filter(Boolean);
+      if (parts.length === ms.length && labels.slice(1).every((l) => !l)) labels = parts;
+    }
+    let lastLabel = '';
+    ms.forEach((x, i) => {
+      if (labels[i]) lastLabel = labels[i];
+      rows.push('<a class="tel-row" href="tel:' + x.num.replace(/-/g, '') + '"><span>' + esc(labels[i] || lastLabel || '전화') + '</span><span class="tel-num">📞 ' + esc(x.num) + '</span></a>');
     });
   });
   el.innerHTML = rows.join('');
@@ -3619,6 +3628,15 @@ function currentPdfs(w){
   if (list == null) return [];
   return sortPdfs(list.filter((p) => p && !p.deleted));
 }
+function openPdfTab(p){ // v67: 팝업 차단 시 안내+버튼 강조
+  const win = window.open(p.url, '_blank', 'noopener');
+  if (win) return true;
+  showToast('팝업이 막혔어요. 강조된 도면 버튼을 눌러 주세요', 3500);
+  const el = document.querySelector('[data-pdf-open][data-id="' + p.id + '"]');
+  if (el) { el.classList.add('pdf-highlight'); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => el.classList.remove('pdf-highlight'), 4000); }
+  return false;
+}
 function onPdfs(workId, rawList){
   if (rawList === null) { S.pdfSubcol = false; S.pdfs[workId] = null; }
   else { S.pdfSubcol = true; S.pdfs[workId] = sortPdfs((rawList || []).filter((p) => p && !p.deleted)); }
@@ -3644,9 +3662,9 @@ function onPdfs(workId, rawList){
       else if (/전열/.test(pick.name || '')) {
         preloadCircuitIndex().then((data) => {
           const d2 = data ? circuitDrawingFor(pick) : null;
-          if (d2) openCircuitViewer(pick, d2); else window.open(pick.url, '_blank', 'noopener');
+          if (d2) openCircuitViewer(pick, d2); else openPdfTab(pick);
         });
-      } else window.open(pick.url, '_blank', 'noopener');
+      } else openPdfTab(pick);
     }
   }
   renderList();
@@ -3675,7 +3693,12 @@ function renderPdfs(){
   if (list.length > 6 && !isDongDoc(w)) {
     const btns = list.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko', { numeric: true })).map((p) => {
       const label = String(p.name || '도면').replace(/\.pdf$/i, '');
-      return '<a class="pdf-btn" data-pdf-open data-id="' + esc(p.id) + '" href="' + esc(p.url || '#') + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
+      return '<div class="pdf-btn-wrap" data-id="' + esc(p.id) + '">' +
+        '<a class="pdf-btn" data-pdf-open data-id="' + esc(p.id) + '" href="' + esc(p.url || '#') + '" target="_blank" rel="noopener">' + esc(label) + '</a>' +
+        '<div class="pdf-btn-actions">' +
+          (p.url ? '<button type="button" data-act="pdfShare" data-id="' + esc(p.id) + '">공유</button>' : '') +
+          (canEditWork(w) ? '<button type="button" data-act="pdfDel" data-id="' + esc(p.id) + '">빼기</button>' : '') +
+        '</div></div>'; // v67: 그리드에서도 파일별 공유/빼기
     }).join('');
     el.innerHTML = '<div class="pdf-btn-grid">' + btns + '</div>' + ((canEditWork(w)) ? addBox : '');
   } else {
@@ -3783,9 +3806,9 @@ async function onPdfsClick(e){
   if (add) { const inp = $('#pdfInput'); if (inp) inp.click(); return; }
   const share = e.target.closest('[data-act="pdfShare"]');
   if (share) {
-    const row = share.closest('.pdf-row'); if (!row) return;
+    const row = share.closest('.pdf-row,.pdf-btn-wrap'); if (!row && !share.dataset.id) return;
     const w = activeWork(); if (!w) return;
-    const p = currentPdfs(w).find((x) => x.id === row.dataset.id);
+    const p = currentPdfs(w).find((x) => x.id === (share.dataset.id || row.dataset.id));
     if (p) sharePdf(p);
     return;
   }
@@ -3793,8 +3816,8 @@ async function onPdfsClick(e){
   if (!del) return;
   const w = activeWork(); if (!w) return;
   if (!canEditWork(w)) { showToast('수정은 관리자·작성자만 할 수 있어요', 2800); return; }
-  const row = del.closest('.pdf-row'); if (!row) return;
-  const id = row.dataset.id;
+  const row = del.closest('.pdf-row,.pdf-btn-wrap'); if (!row && !del.dataset.id) return;
+  const id = del.dataset.id || row.dataset.id;
   const p = currentPdfs(w).find((x) => x.id === id); if (!p) return;
   const ok = await confirmModal({
     title: 'PDF를 뺄까요?',
@@ -5516,8 +5539,10 @@ async function boot(){
       if (swReloaded || !navigator.serviceWorker.controller) return;
       swReloaded = true;
       const busy = (S.dirty && S.dirty.size) || S.folderId || S.activeId || S.view === 'detail' ||
+        (S.q && S.q.trim()) || S.showArchived ||
         S.modalResolve || (typeof cvState !== 'undefined' && cvState) ||
-        !$('#lightbox').hidden || !$('#adminBack').hidden || !$('#folderModalBack').hidden;
+        !$('#lightbox').hidden || !$('#adminBack').hidden || !$('#folderModalBack').hidden ||
+        !$('#todoModalBack').hidden || !$('#dongItemModalBack').hidden; // v67: 검색·삭제목록·할일/항목 모달도 보류
       if (!busy) { location.reload(); return; }
       // v66: 게시판/글/모달/뷰어 열림 상태에서는 튕기지 않게 배너로만 알림
       if (!document.getElementById('swUpdateBanner')) {
