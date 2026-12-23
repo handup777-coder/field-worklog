@@ -1978,7 +1978,8 @@ function workHaystack(w){
 function matchesQuery(w, q){
   if (!q) return true;
   const hay = workHaystack(w);
-  return q.split(/\s+/).filter(Boolean).every((tok) => hay.indexOf(tok) >= 0);
+  const hayFlat = hay.replace(/[-\s]/g, '');
+  return q.split(/\s+/).filter(Boolean).every((tok) => hay.indexOf(tok) >= 0 || hayFlat.indexOf(tok.replace(/[-\s]/g, '')) >= 0);
 }
 
 function noteFirstLine(note){
