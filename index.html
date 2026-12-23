@@ -1866,7 +1866,7 @@ const S = {
   q: '', showArchived: false,
   renderedFor: null, pendingRemote: false,
   localRev: 0, lastSavedAt: 0, saveTimer: null, listTimer: null, savingPromise: null,
-  dirty: new Set(),
+  dirty: new Set(), dirtyVer: {},
   _unsubPhotos: null, _unsubPdfs: null,
   newTags: { work: '작업 전', doc: '안내문' }, lbIndex: -1, lbToken: 0, fullCache: {}, lbOpenBlob: null,
   ytTimer: null, ytSignature: null,
@@ -3353,7 +3353,10 @@ function touch(w){
   updateRevLine();
 }
 function markDirty(){
-  for (let i = 0; i < arguments.length; i++) { if (arguments[i]) S.dirty.add(arguments[i]); }
+  for (let i = 0; i < arguments.length; i++) {
+    const k = arguments[i];
+    if (k) { S.dirty.add(k); S.dirtyVer[k] = (S.dirtyVer[k] || 0) + 1; }
+  }
 }
 
 function renderFolderSelect(currentId){
@@ -3688,12 +3691,13 @@ async function doSave(){
   const id = w.id;
   const dirtySet = S.dirty;
   const dirty = new Set(dirtySet);
+  const dirtyVers = Object.assign({}, S.dirtyVer);
   const snapshot = clone(w);
   const userName = S.userName;
   S.savingPromise = (async () => {
     try {
       const merged = await S.store.saveWork(snapshot, dirty, userName);
-      dirty.forEach((k) => dirtySet.delete(k));
+      dirty.forEach((k) => { if (S.dirtyVer[k] === dirtyVers[k]) dirtySet.delete(k); });
       if (merged) {
         const cur = S.works.find((x) => x.id === id);
         if (cur && dirtySet.size === 0 && cur.updatedAt === snapshot.updatedAt) {
@@ -3701,11 +3705,12 @@ async function doSave(){
           S.localRev = merged.updatedAt;
         }
       }
-      if (S.activeId === id) {
+      if (S.activeId === id && dirtySet.size === 0) {
         S.lastSavedAt = Date.now();
         setSaveState('saved');
         updateRevLine();
       }
+      if (S.activeId === id && dirtySet.size > 0) scheduleSave();
     } catch (err) {
       console.error('[save]', err);
       if (S.activeId === id) setSaveState('error');
@@ -4057,7 +4062,7 @@ async function handlePhotoFiles(fileList, tag){
       const now = Date.now();
       const photo = {
         id: uid('p'), workId: w.id, thumb: thumb.dataUrl, data: full.dataUrl,
-        tag: tag || ((isDongDoc(w) && S.dongItemSel) ? ('item:' + dongSelKey()).slice(0, 20) : newTagOf(kind)), caption: '',
+        tag: ((isDongDoc(w) && S.dongItemSel) ? ('item:' + dongSelKey()).slice(0, 20) : (tag || newTagOf(kind))), caption: '',
         createdAt: now, createdBy: S.userName, updatedAt: now, updatedBy: S.userName,
         w: full.w, h: full.h, bytes: full.bytes, hq: qs.hq
       };
