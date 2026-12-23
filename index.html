@@ -3455,10 +3455,15 @@ function autosizeAll(root){
 
 function renderPhotos(){
   const w = activeWork(); if (!w) return;
+  const dongLocked = isDongDoc(w) && !isAdminUnlocked();
+  const addRow = document.querySelector('.photo-add-row');
+  if (addRow) addRow.hidden = dongLocked;
+  const hq = document.querySelector('.hq-toggle');
+  if (hq) hq.hidden = dongLocked;
   const photos = isDongDoc(w) ? dongItemPhotos(w, dongSelKey()) : (S.photos[w.id] || []);
   const grid = $('#photoGrid');
   if (!photos.length) {
-    grid.innerHTML = canEditWork(w) ? '<button type="button" class="photo-empty" data-act="addPhoto">' + CAM_SVG +
+    grid.innerHTML = (canEditWork(w) && !dongLocked) ? '<button type="button" class="photo-empty" data-act="addPhoto">' + CAM_SVG +
       '<strong>사진 올리기</strong><span>촬영하거나 앨범에서 고르기</span></button>' : '<p class="quiet-line">사진이 없어요.</p>';
   } else {
     grid.innerHTML = photos.map((p, i) => (
@@ -3590,7 +3595,7 @@ function setPdfStatus(text){
   const el = $('#pdfStatus'); if (el) el.textContent = text || '';
 }
 async function handlePdfFiles(fileList){
-  { const w0 = activeWork(); if (w0 && !canEditWork(w0)) { showToast('수정은 관리자·작성자만 할 수 있어요', 2800); return; } }
+  { const w0 = activeWork(); if (w0 && isDongDoc(w0) && !isAdminUnlocked()) { showToast('동별 현황 사진은 관리자만 올릴 수 있어요', 2800); return; } if (w0 && !canEditWork(w0)) { showToast('수정은 관리자·작성자만 할 수 있어요', 2800); return; } }
   const files = Array.prototype.slice.call(fileList || []);
   const inp = $('#pdfInput'); if (inp) inp.value = '';
   if (!files.length) return;
