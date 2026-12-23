@@ -156,7 +156,7 @@ svg{flex:none;}
 .empty-hint strong{color:var(--ink-2);}
 
 /* ── detail ─────────────────────────────── */
-.detail-top{position:sticky;top:var(--bar-h);z-index:20;display:flex;align-items:center;gap:6px;height:58px;padding:0 12px;background:rgba(241,239,233,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-soft);}
+.detail-top{position:sticky;top:var(--bar-h);z-index:20;display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-height:54px;padding:6px 12px;background:rgba(241,239,233,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-soft);}
 .back-btn{display:inline-flex;align-items:center;gap:2px;height:48px;margin-left:-4px;padding:0 8px 0 4px;border:0;border-radius:8px;background:transparent;font-size:16px;font-weight:700;color:var(--ink);flex:none;}
 .back-btn svg{width:22px;height:22px;}
 .save-state{margin-left:auto;font-size:14px;font-weight:700;color:var(--accent);white-space:nowrap;}
@@ -297,6 +297,12 @@ svg{flex:none;}
 .pdf-share{flex:none;height:48px;padding:0 13px;border-radius:10px;border:1.5px solid var(--accent-line);background:var(--accent-tint);color:var(--accent-strong);font-size:15.5px;font-weight:800;white-space:nowrap;}
 .pdf-del{flex:none;height:44px;padding:0 8px;border:0;border-radius:8px;background:transparent;font-size:14.5px;font-weight:700;color:var(--muted);white-space:nowrap;}
 .pdf-del:hover{background:var(--danger-tint);color:var(--danger);}
+@media (max-width:480px){
+  .pdf-row{flex-wrap:wrap;}
+  .pdf-info{min-width:calc(100% - 54px);}
+  .pdf-open,.pdf-share{flex:1;height:44px;padding:0 10px;}
+  .pdf-del{height:44px;padding:0 10px;}
+}
 
 .note-input{display:block;width:100%;min-height:220px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:17.5px;line-height:1.65;color:var(--ink);resize:none;overflow:hidden;word-break:keep-all;}
 .note-input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(29,74,57,.10);}
@@ -562,7 +568,7 @@ svg{flex:none;}
 .dong-ic{font-size:24px;line-height:1;}
 .dong-name{font-size:27px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);word-break:keep-all;}
 .dong-sub{margin-top:auto;font-size:15.5px;font-weight:700;color:var(--muted);}
-.dong-head{display:flex;align-items:center;gap:8px;padding:12px 14px 4px;}
+.dong-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 14px 4px;}
 .dong-back{height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15.5px;font-weight:800;color:var(--accent);}
 .dong-head-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;}
 .dong-roof{font-size:13.5px;font-weight:700;color:var(--muted);}
@@ -653,7 +659,7 @@ svg{flex:none;}
   .list-foot{flex:none;max-height:46%;overflow-y:auto;}
   .detail-pane{display:block;min-height:0;overflow-y:auto;overscroll-behavior:contain;}
   .detail-empty{display:flex;align-items:center;min-height:100%;padding:48px 56px;}
-  .detail-top{top:0;height:56px;padding:0 24px 0 28px;}
+  .detail-top{top:0;height:56px;flex-wrap:nowrap;padding:0 24px 0 28px;}
   .back-btn{display:none;}
   .detail-body{padding:0 28px 8px;max-width:880px;}
 }
@@ -2772,6 +2778,7 @@ async function createDongLine(dong, line){
   };
   await S.store.saveWork(clone(w), new Set(), S.userName);
   if (!S.works.find((x) => x.id === w.id)) S.works = sortWorks([w].concat(S.works));
+  S.myNewIds[w.id] = true;
   S.localRev = now;
   return w;
 }
@@ -2955,6 +2962,7 @@ function renderDongItemManager(){
     '</div></div>').join('');
 }
 function addDongItemFromForm(){
+  if (!isAdminUnlocked()) return;
   const name = ($('#ndiName').value || '').replace(/\s+/g, ' ').trim().slice(0, 20);
   if (!name) { $('#ndiName').focus(); showToast('항목 이름을 먼저 적어 주세요'); return; }
   if (!S.dongItems) S.dongItems = clone(DEFAULT_DONG_ITEMS);
@@ -3037,8 +3045,8 @@ function renderList(){
   updateUsage();
 }
 function openFolder(id){
-  histLevel();
   const f = folderById(id); if (!f) return;
+  histLevel();
   S.folderId = f.id; S.dongSel = null; S.q = ''; const si = $('#searchInput'); if (si) si.value = '';
   if (S.showArchived) { S.showArchived = false; $('#showArchived').checked = false; }
   renderList();
@@ -3065,6 +3073,7 @@ function applyFoldersFromDoc(cfgDoc){
   S.folders = parsed;
   S.foldersUpdatedAt = ru;
   S.foldersLoaded = true;
+  renderList();
   if (S.activeId) { const w = activeWork(); if (w) renderFolderSelect(folderIdOf(w)); }
   if (!$('#folderModalBack').hidden) renderFolderManager();
 }
@@ -3157,6 +3166,7 @@ function isAdminUnlocked(){ return ssGet(ADMIN_SESSION_KEY) === '1'; }
 function canEditWork(w){ return isAdminUnlocked() || !!(w && ((S.myNewIds && S.myNewIds[w.id]) || (S.userName && w.createdBy === S.userName))); }
 function requestFolderAdmin(withNew){
   if (isAdminUnlocked()) { openFolderModal(!!withNew); return; }
+  S.adminPending = null;
   S.adminPendingWithNew = !!withNew;
   $('#adminPin').value = '';
   $('#adminErr').hidden = true;
@@ -3165,8 +3175,9 @@ function requestFolderAdmin(withNew){
   setTimeout(() => { const el = $('#adminPin'); if (el) { try { el.focus(); } catch (e) {} } }, 40);
 }
 function closeAdminModal(){
+  S.adminPending = null;
   $('#adminBack').hidden = true;
-  if ($('#folderModalBack').hidden) document.body.classList.remove('no-scroll');
+  if ($('#folderModalBack').hidden && $('#dongItemModalBack').hidden) document.body.classList.remove('no-scroll');
 }
 async function submitAdminPin(){
   const inp = $('#adminPin');
@@ -3357,7 +3368,7 @@ function renderFolderSelect(currentId){
   sel.value = currentId;
 }
 function moveDocToFolder(newId){
-  const w = activeWork(); if (!w) return;
+  const w = activeWork(); if (!w || !canEditWork(w)) return;
   const nf = folderById(newId); if (!nf) return;
   if (folderIdOf(w) === nf.id && w.category === nf.id) { renderFolderSelect(nf.id); return; }
   w.category = nf.id;
@@ -3526,6 +3537,8 @@ function onPdfs(workId, rawList){
   if (rawList === null) { S.pdfSubcol = false; S.pdfs[workId] = null; }
   else { S.pdfSubcol = true; S.pdfs[workId] = sortPdfs((rawList || []).filter((p) => p && !p.deleted)); }
   if (workId === S.activeId) { renderPdfs(); const w = activeWork(); if (w && isDongDoc(w)) renderDongItems(w); }
+  renderList();
+  updateUsage();
 }
 function renderPdfs(){
   const w = activeWork(); if (!w) return;
@@ -3628,9 +3641,10 @@ async function onPdfsClick(e){
   }
   const del = e.target.closest('[data-act="pdfDel"]');
   if (!del) return;
+  const w = activeWork(); if (!w) return;
+  if (!canEditWork(w)) { showToast('수정은 관리자·작성자만 할 수 있어요', 2800); return; }
   const row = del.closest('.pdf-row'); if (!row) return;
   const id = row.dataset.id;
-  const w = activeWork(); if (!w) return;
   const p = currentPdfs(w).find((x) => x.id === id); if (!p) return;
   const ok = await confirmModal({
     title: 'PDF를 뺄까요?',
@@ -3722,10 +3736,11 @@ function initHist(){
     history.replaceState(base, '', location.pathname + location.search);
   } catch (e) {}
 }
-function histLevel(){
+function histLevel(extra){
   const next = curHistIdx + 1;
   try {
-    history.pushState({ wlApp: true, wlIdx: next }, '', location.pathname + location.search + '#nav=' + next);
+    const st = Object.assign({ wlApp: true, wlIdx: next }, extra || {});
+    history.pushState(st, '', location.pathname + location.search + '#nav=' + next);
     curHistIdx = next;
     return true;
   } catch (e) { return false; }
@@ -3757,6 +3772,7 @@ function openWork(id, opts){
   const w = S.works.find((x) => x.id === id); if (!w) return;
   if (S.activeId !== id) {
     S.dongItemSel = null;
+    S.dongSubSel = null;
     if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; }
     flushActiveSave();
     S.dirty = new Set();
@@ -3776,11 +3792,12 @@ function openWork(id, opts){
   else if (!histPush(id)) histReplace(id);
 }
 function closeActive(){
-  if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; doSave(); }
+  if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; }
+  flushActiveSave();
   S.dirty = new Set();
   if (S._unsubPhotos) { try { S._unsubPhotos(); } catch (e) {} S._unsubPhotos = null; }
   if (S._unsubPdfs) { try { S._unsubPdfs(); } catch (e) {} S._unsubPdfs = null; }
-  S.activeId = null; S.renderedFor = null; S.pendingRemote = false;
+  S.activeId = null; S.renderedFor = null; S.pendingRemote = false; S.dongItemSel = null; S.dongSubSel = null;
   S.view = 'list'; syncView();
   histReplace(null);
   renderDetailState();
@@ -3789,19 +3806,31 @@ function closeActive(){
   if (isMobile()) window.scrollTo(0, 0);
 }
 function goBackFromDetail(){
-  if (history.state && history.state.work) { history.back(); return; }
-  if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; doSave(); }
+  if (history.state && history.state.work && curHistIdx > 0) { history.back(); return; }
+  if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; }
+  flushActiveSave();
   S.dirty = new Set();
+  if (S._unsubPhotos) { try { S._unsubPhotos(); } catch (e) {} S._unsubPhotos = null; }
+  if (S._unsubPdfs) { try { S._unsubPdfs(); } catch (e) {} S._unsubPdfs = null; }
+  S.activeId = null; S.renderedFor = null; S.pendingRemote = false; S.dongItemSel = null; S.dongSubSel = null;
   S.view = 'list'; syncView();
   histReplace(null);
   renderList();
+  document.title = '강서 힐스테이트 설비노트';
   window.scrollTo(0, 0);
 }
 function goUpLevel(){
-  if (!$('#lightbox').hidden) { closeLightbox(); return true; }
+  if (!$('#lightbox').hidden) { closeLightbox(true); return true; }
   if (S.view === 'detail') {
-    if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; doSave(); }
-    S.dirty = new Set(); S.view = 'list'; syncView(); renderList(); window.scrollTo(0, 0);
+    if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; }
+    flushActiveSave();
+    S.dirty = new Set();
+    if (S._unsubPhotos) { try { S._unsubPhotos(); } catch (e) {} S._unsubPhotos = null; }
+    if (S._unsubPdfs) { try { S._unsubPdfs(); } catch (e) {} S._unsubPdfs = null; }
+    S.activeId = null; S.renderedFor = null; S.pendingRemote = false; S.dongItemSel = null; S.dongSubSel = null;
+    S.view = 'list'; syncView(); renderList();
+    document.title = '강서 힐스테이트 설비노트';
+    window.scrollTo(0, 0);
     return true;
   }
   if (S.q) { S.q = ''; const si = $('#searchInput'); if (si) si.value = ''; renderList(); return true; }
@@ -3816,7 +3845,6 @@ function onPopState(e){
   // 뒤로가기/스와이프는 한 단계씩만 올라갑니다.
   if (goUpLevel()) {
     clearExitWarn();
-    if (curHistIdx === 0) histLevel();
     return;
   }
   // 메인 화면: 스택 맨 바닥(wlIdx: 0)으로 내려두고 "한 번 더 누르면 종료" 안내.
@@ -3827,7 +3855,7 @@ function onPopState(e){
   if (curHistIdx > 0) {
     S.exiting = true;
     try { history.go(-curHistIdx); } catch (err) {}
-    setTimeout(() => { S.exiting = false; }, 120);
+    setTimeout(() => { S.exiting = false; }, 250);
   }
   showToast('뒤로가기를 한 번 더 누르면 종료됩니다', 2200);
 }
@@ -3884,7 +3912,7 @@ function onPhotos(workId, rawList){
   const w = S.works.find((x) => x.id === workId);
   if (w && (Number(w.photoCount) || 0) !== list.length) {
     w.photoCount = list.length;
-    if (workId === S.activeId) { markDirty('photoCount'); scheduleSave(); }
+    if (workId === S.activeId && canEditWork(w)) { markDirty('photoCount'); scheduleSave(); }
     renderList();
   }
   if (workId === S.activeId) { renderPhotos(); updateDetailCounters(); const w2 = activeWork(); if (w2 && isDongDoc(w2)) renderDongItems(w2); }
@@ -3937,6 +3965,7 @@ async function archiveActiveWork(){
 
 async function restoreWork(id){
   const w = S.works.find((x) => x.id === id); if (!w) return;
+  if (!canEditWork(w)) { showToast('복구는 관리자·작성자만 할 수 있어요', 2800); return; }
   const now = Date.now();
   const local = clone(w);
   local.archived = false; local.updatedAt = now; local.updatedBy = S.userName;
@@ -4055,6 +4084,7 @@ async function handlePhotoFiles(fileList, tag){
 
 async function updatePhotoField(photoId, field, value){
   const workId = S.activeId; if (!workId) return;
+  const w0 = activeWork(); if (w0 && !canEditWork(w0)) { showToast('수정은 관리자·작성자만 할 수 있어요', 2800); return; }
   const list = S.photos[workId] || [];
   const p = list.find((x) => x.id === photoId); if (!p) return;
   if (p[field] === value) return;
@@ -4078,6 +4108,7 @@ async function onPhotosClick(e){
   }
   const del = e.target.closest('[data-act="photoDel"]');
   if (del) {
+    const w0 = activeWork(); if (w0 && !canEditWork(w0)) { showToast('수정은 관리자·작성자만 할 수 있어요', 2800); return; }
     const fig = del.closest('.photo'); const id = fig.dataset.id;
     const list = S.photos[S.activeId] || []; const p = list.find((x) => x.id === id); if (!p) return;
     const ok = await confirmModal({ title: '이 사진을 뺄까요?', message: (p.caption || '사진') + ' · ' + (p.w || '?') + '×' + (p.h || '?') + ' 사진이 이 글에서 빠집니다.', okLabel: '사진 빼기', danger: true });
@@ -4101,14 +4132,23 @@ function openLightbox(i){
   S.lbIndex = i;
   $('#lightbox').hidden = false;
   document.body.classList.add('no-scroll');
+  S._lbHasHist = histLevel({ modal: 'lightbox' });
   updateLightbox();
   $('#lbClose').focus();
 }
-function closeLightbox(){
+function closeLightbox(fromPop){
+  if ($('#lightbox').hidden) return;
   $('#lightbox').hidden = true;
   document.body.classList.remove('no-scroll');
   setLbOpen(null);
   S.lbIndex = -1; S.lbToken++;
+  const hadHist = S._lbHasHist;
+  S._lbHasHist = false;
+  if (!fromPop && hadHist && history.state && history.state.modal === 'lightbox' && curHistIdx > 0) {
+    S.exiting = true;
+    try { history.back(); } catch (err) {}
+    setTimeout(() => { S.exiting = false; }, 120);
+  }
 }
 function stepLightbox(d){
   const photos = currentPhotos();
@@ -4622,6 +4662,7 @@ function wireEvents(){
     $('#adminPin').value = ''; $('#adminErr').hidden = true;
     $('#adminBack').hidden = false;
     document.body.classList.add('no-scroll');
+    setTimeout(() => { const el = $('#adminPin'); if (el) { try { el.focus(); } catch (e) {} } }, 40);
   });
   const dimb = $('#dongItemManageBtn');
   if (dimb) dimb.addEventListener('click', () => renameDongItem(null));
@@ -4739,6 +4780,7 @@ function wireEvents(){
   $('#ndiAdd').addEventListener('click', addDongItemFromForm);
   $('#ndiName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addDongItemFromForm(); } });
   $('#dongItemManageList').addEventListener('click', (e) => {
+    if (!isAdminUnlocked()) return;
     const btn = e.target.closest('[data-act]'); if (!btn) return;
     const row = btn.closest('.fm-row'); if (!row) return;
     if (!S.dongItems) S.dongItems = clone(DEFAULT_DONG_ITEMS);
@@ -4751,6 +4793,7 @@ function wireEvents(){
     persistDongItems(); renderDongItemManager();
   });
   $('#dongItemManageList').addEventListener('change', (e) => {
+    if (!isAdminUnlocked()) return;
     if (!e.target.classList.contains('di-name')) return;
     const row = e.target.closest('.fm-row'); if (!row) return;
     if (!S.dongItems) S.dongItems = clone(DEFAULT_DONG_ITEMS);
@@ -4799,20 +4842,21 @@ function wireEvents(){
     $('#adminPin').value = ''; $('#adminErr').hidden = true;
     $('#adminBack').hidden = false;
     document.body.classList.add('no-scroll');
+    setTimeout(() => { const el = $('#adminPin'); if (el) { try { el.focus(); } catch (e) {} } }, 40);
   });
   $('#restoreBtn').addEventListener('click', () => { if (S.activeId) restoreWork(S.activeId); });
   $('#dTitle').addEventListener('input', (e) => {
-    const w = activeWork(); if (!w) return;
+    const w = activeWork(); if (!w || !canEditWork(w)) return;
     w.title = e.target.value; touch(w); markDirty('title'); scheduleSave(); scheduleListRefresh();
     document.title = (w.title || '강서 힐스테이트 설비노트') + ' · 강서 힐스테이트 설비노트';
   });
   $('#dFolder').addEventListener('change', (e) => { moveDocToFolder(e.target.value); });
   $('#dLocation').addEventListener('input', (e) => {
-    const w = activeWork(); if (!w) return;
+    const w = activeWork(); if (!w || !canEditWork(w)) return;
     w.location = e.target.value; touch(w); markDirty('location'); scheduleSave(); scheduleListRefresh();
   });
   $('#dNote').addEventListener('input', (e) => {
-    const w = activeWork(); if (!w) return;
+    const w = activeWork(); if (!w || !canEditWork(w)) return;
     w.note = e.target.value; autosize(e.target); touch(w); markDirty('note'); scheduleSave();
     scheduleYoutubeRender();
   });
@@ -4905,7 +4949,6 @@ function wireEvents(){
     if (curHistIdx === 0) histLevel();
   };
   document.addEventListener('pointerdown', armHist, { passive: true });
-  document.addEventListener('touchstart', armHist, { passive: true });
   window.addEventListener('beforeunload', () => {
     if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; }
     flushActiveSave();
