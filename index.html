@@ -1187,7 +1187,7 @@ const FB_VERSION = '11.1.0';
 /* v57: 전열 회로 뷰어 — 도면 이미지·회로 좌표 index.json 주소.
    TODO(부모): R2에 index.json을 올린 뒤 실제 주소로 교체하세요.
    이 주소를 못 불러오거나 도면이 index에 없으면 기존처럼 PDF가 새 탭으로 열립니다. */
-const CIRCUIT_INDEX_URL = 'https://field-worklog-upload.handup777.workers.dev/file/circuit-index.json';
+const CIRCUIT_INDEX_URL = new URL('circuit-index.json', location.href).href;
 const TOMBSTONE_TTL = 7 * 24 * 60 * 60 * 1000; // 지운 항목 표시는 7일 뒤 정리
 const CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const DOTS_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="19" r="1.7" fill="currentColor"/></svg>';
