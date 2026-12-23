@@ -1106,6 +1106,7 @@ svg{flex:none;}
   <div class="cv-top">
     <div class="cv-title" id="cvTitle"></div>
     <a class="cv-pdf" id="cvPdf" target="_blank" rel="noopener">PDF로 열기</a>
+    <button type="button" class="cv-close" id="cvShare">공유</button>
     <button type="button" class="cv-close" id="cvClose">닫기</button>
   </div>
   <div class="cv-btns" id="cvBtns"></div>
@@ -4008,8 +4009,74 @@ function cvZoomAt(cx, cy, nextScale){
   cvClamp();
   cvApply();
 }
+
+async function shareCircuitImage(){
+  if (!cvState) return;
+  const title = $('#cvTitle').textContent || '전열 도면';
+  const info = $('#cvInfo').textContent || '';
+  const sel = cvState.sel || '전체';
+  const btn = $('#cvShare');
+  btn.disabled = true; btn.textContent = '만드는 중…';
+  try {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = circuitImgUrl(cvState.drawing.img); });
+    const W = 2000, H = Math.round(W * cvState.h / cvState.w), band = 92;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H + band;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H + band);
+    ctx.fillStyle = '#173d2c'; ctx.fillRect(0, 0, W, band);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 40px sans-serif'; ctx.textBaseline = 'middle';
+    ctx.fillText(title + ' · ' + info, 28, band / 2, W - 56);
+    ctx.drawImage(img, 0, band, W, H);
+    const c = cvState.sel ? cvState.drawing.circuits[cvState.sel] : null;
+    if (c) {
+      const sx = W / cvState.w, sy = H / cvState.h;
+      const drawPaths = (style, width) => {
+        ctx.strokeStyle = style; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        (Array.isArray(c.paths) ? c.paths : []).forEach((line) => {
+          const pts = (Array.isArray(line) ? line : []).filter((pt) => Array.isArray(pt));
+          if (pts.length < 2) return;
+          ctx.beginPath();
+          pts.forEach((pt, i) => { const x = pt[0] * sx, y = band + pt[1] * sy; i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
+          ctx.stroke();
+        });
+      };
+      drawPaths('rgba(255,230,0,0.85)', 16);
+      drawPaths('#ff1a1a', 8);
+      ctx.fillStyle = '#ff1a1a';
+      (Array.isArray(c.pts) ? c.pts : []).forEach((pt) => {
+        if (!Array.isArray(pt)) return;
+        ctx.beginPath(); ctx.arc(pt[0] * sx, band + pt[1] * sy, 13, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+    const blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', 0.88));
+    if (!blob) throw new Error('이미지 생성 실패');
+    const file = new File([blob], title + '-' + sel + '.jpg', { type: 'image/jpeg' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: title + ' ' + sel, text: info });
+    } else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      toast('하이라이트 이미지를 저장했어요');
+    }
+  } catch (err) {
+    if (err && err.name === 'AbortError') { /* 사용자가 공유 취소 */ }
+    else {
+      // 폴백: 회로 상태 담은 링크 복사
+      const link = location.origin + location.pathname + '#circuit=' + encodeURIComponent(title) + '|' + encodeURIComponent(sel);
+      try { await navigator.clipboard.writeText(link); toast('이미지 공유가 안 돼서 회로 링크를 복사했어요'); }
+      catch (e) { toast('공유에 실패했어요'); }
+    }
+  } finally {
+    btn.disabled = false; btn.textContent = '공유';
+  }
+}
 function wireCircuitViewer(){
   $('#cvClose').addEventListener('click', () => closeCircuitViewer(false));
+  $('#cvShare').addEventListener('click', shareCircuitImage);
   $('#cvBtns').addEventListener('click', (e) => {
     const b = e.target.closest('[data-cv]');
     if (b) selectCircuit(b.dataset.cv || '');
@@ -5385,7 +5452,19 @@ function wireEvents(){
     if (!$('#folderModalBack').hidden && e.key === 'Escape') closeFolderModal();
   });
   window.addEventListener('popstate', onPopState);
+  const circuitHash = (location.hash || '').match(/^#circuit=([^|]+)(?:\|(.+))?$/);
   initHist();
+  if (circuitHash) {
+    const dName = decodeURIComponent(circuitHash[1]);
+    const dSel = circuitHash[2] ? decodeURIComponent(circuitHash[2]) : '';
+    preloadCircuitIndex().then((data) => {
+      const d = data && data.drawings ? data.drawings[dName] : null;
+      if (d && d.circuits && Object.keys(d.circuits).length) {
+        openCircuitViewer({ name: dName + '.pdf', url: '' }, d);
+        if (dSel && dSel !== '전체' && d.circuits[dSel]) selectCircuit(dSel);
+      }
+    });
+  }
   // 갤럭시 제스처 뒤로가기는 사용자 터치 없이 쌓은 기록을 건너뛰므로,
   // 사용자 터치 때 curHistIdx가 0이면 단계 기록 1칸을 쌓아 둡니다.
   // (단, "한 번 더 누르면 종료" 안내 직후 2.5초 동안은 쌓지 않아 바로 종료되게 합니다)
