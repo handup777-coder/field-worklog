@@ -307,6 +307,10 @@ svg{flex:none;}
 .note-input{display:block;width:100%;min-height:220px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:17.5px;line-height:1.65;color:var(--ink);resize:none;overflow:hidden;word-break:keep-all;}
 .note-input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(29,74,57,.10);}
 .note-input::placeholder{color:var(--muted-2);}
+.tel-links{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+.tel-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:16px;}
+.tel-row b{font-weight:800;}
+.tel-num{color:var(--accent-strong);font-weight:800;white-space:nowrap;}
 .yt-embed{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
 .yt-card{border:1px solid var(--line-soft);border-radius:14px;background:#fff;overflow:hidden;}
 .yt-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;}
@@ -846,6 +850,7 @@ svg{flex:none;}
           <section class="sec sec-card" id="secNote" aria-labelledby="hNote">
             <h2 class="card-label" id="hNote">내용</h2>
             <textarea id="dNote" class="auto note-input" maxlength="5000" placeholder="여기에 내용을 편하게 적어 주세요&#10;(유튜브 링크를 붙여넣으면 아래에 영상이 바로 뜹니다)" aria-label="내용"></textarea>
+            <div class="tel-links" id="telLinks" hidden></div>
             <div class="yt-embed" id="ytEmbed" hidden aria-label="유튜브 영상"></div>
             <div class="ai-row">
               <button type="button" class="btn-ai" id="aiAskBtn">🤖 AI 의견 받기</button>
@@ -3433,7 +3438,7 @@ function renderDetailState(){
     ? '지금은 목록에 보이지 않는 삭제 상태입니다. ‘복구하기’를 누르면 목록에 다시 나타나고 팀원도 볼 수 있어요.'
     : '이 글을 삭제합니다. 기록은 그대로 남고 실수로 지웠다면 ‘백업·관리 → 삭제한 글 보기’에서 다시 살릴 수 있어요.';
   updateRevLine();
-  renderPhotos(); renderPdfs(); updateDetailCounters();
+  renderPhotos(); renderPdfs(); updateDetailCounters(); renderTelLinks(w);
   autosize($('#dNote'));
   S.ytSignature = null;
   renderYoutubeEmbeds();
@@ -3444,6 +3449,18 @@ function renderDetailState(){
   document.title = (w.title || '설비노트') + ' · 강서 힐스테이트 설비노트';
 }
 
+function renderTelLinks(w){
+  const el = $('#telLinks'); if (!el) return;
+  const rows = [];
+  String((w && w.note) || '').split('\n').forEach((line) => {
+    const m = line.match(/(0\d{1,2}-\d{3,4}-\d{4}|1[0-9]{3}-\d{4}|\d{4}-\d{4})/);
+    if (!m) return;
+    const label = line.replace(m[0], '').replace(/[|·\s]+$/, '').replace(/\s*\|\s*/g, ' · ').trim();
+    rows.push('<a class="tel-row" href="tel:' + m[0].replace(/-/g, '') + '"><span>' + esc(label || '전화') + '</span><span class="tel-num">📞 ' + esc(m[0]) + '</span></a>');
+  });
+  el.innerHTML = rows.join('');
+  el.hidden = !rows.length;
+}
 function autosize(ta){
   if (!ta) return;
   ta.style.height = 'auto';
