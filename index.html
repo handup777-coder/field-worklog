@@ -678,6 +678,7 @@ svg{flex:none;}
   .title-input{font-size:22px;}
   .note-input{min-height:260px;}
 }
+.pdf-btn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pdf-btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 4px;border:1.5px solid var(--line,#d8d2c4);border-radius:12px;background:var(--card,#fff);color:inherit;font-weight:800;font-size:17px;text-decoration:none;text-align:center}.pdf-btn:active{background:#e7f0e9}
 </style>
 </head>
 <body>
@@ -3605,7 +3606,15 @@ function renderPdfs(){
       (canEditWork(w) ? '<button type="button" class="pdf-del" data-act="pdfDel" aria-label="' + esc(p.name || '도면') + ' 빼기">빼기</button>' : '') +
     '</div>'
   )).join('');
-  el.innerHTML = rows + ((canEditWork(w) && !isDongDoc(w)) ? addBox : '');
+  if (list.length > 6 && !isDongDoc(w)) {
+    const btns = list.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko', { numeric: true })).map((p) => {
+      const label = String(p.name || '도면').replace(/\.pdf$/i, '');
+      return '<a class="pdf-btn" href="' + esc(p.url || '#') + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
+    }).join('');
+    el.innerHTML = '<div class="pdf-btn-grid">' + btns + '</div>' + ((canEditWork(w)) ? addBox : '');
+  } else {
+    el.innerHTML = rows + ((canEditWork(w) && !isDongDoc(w)) ? addBox : '');
+  }
   $('#pdfsSummary').textContent = list.length ? list.length + '개' : '';
 }
 async function sharePdf(p){
