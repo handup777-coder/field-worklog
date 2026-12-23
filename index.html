@@ -2871,6 +2871,10 @@ function selectDongSub(subId){
   S.dongSubSel = (S.dongSubSel === subId) ? null : subId;
   const w = activeWork(); if (!w) return;
   renderDongItems(w); renderPhotos(); renderPdfs();
+  if (S.dongSubSel) {
+    const sec = $('#secPdfs');
+    if (sec) requestAnimationFrame(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
 }
 async function addDongSub(){
   if (!isAdminUnlocked()) return;
@@ -3538,7 +3542,7 @@ function renderPdfs(){
       (canEditWork(w) ? '<button type="button" class="pdf-del" data-act="pdfDel" aria-label="' + esc(p.name || '도면') + ' 빼기">빼기</button>' : '') +
     '</div>'
   )).join('');
-  el.innerHTML = rows + (canEditWork(w) ? addBox : '');
+  el.innerHTML = rows + ((canEditWork(w) && !isDongDoc(w)) ? addBox : '');
   $('#pdfsSummary').textContent = list.length ? list.length + '개' : '';
 }
 async function sharePdf(p){
