@@ -3417,6 +3417,10 @@ function renderDetailState(){
     $('#hPhotos').firstChild.textContent = '사진 ';
     $('#hPdfs').firstChild.textContent = '파일 첨부 ';
   }
+  const pdfOnly = !isDong && pdfCountOf(w) > 6;
+  $('#secNote').hidden = isDong || pdfOnly;
+  $('#secPhotos').hidden = pdfOnly;
+  const hdr = document.querySelector('.detail-head'); if (hdr) hdr.hidden = pdfOnly;
   if (isDong) renderDongItems(w);
   renderFolderSelect(fid);
   $('#dTitle').value = w.title || '';
