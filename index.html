@@ -564,6 +564,8 @@ svg{flex:none;}
 .dong-head{display:flex;align-items:center;gap:8px;padding:12px 14px 4px;}
 .dong-back{height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15.5px;font-weight:800;color:var(--accent);}
 .dong-head-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;}
+.dong-roof{font-size:13.5px;font-weight:700;color:var(--muted);}
+.dong-roof.ok{color:var(--accent-strong);}
 .dong-guide{padding:8px 16px 2px;font-size:14.5px;line-height:1.55;color:var(--muted);word-break:keep-all;}
 
 /* ── v18: 동별 현황 항목 카드 ── */
@@ -2628,6 +2630,7 @@ function dongTemplateNote(areaText){
     '- '
   ].join('\n');
 }
+const DONG_ROOF = {"101동": "옥상 12↔34 이동 불가", "102동": "옥상 12↔34 이동 불가", "104동": "옥상 12↔34 이동 불가", "105동": "옥상 12↔34 이동 불가", "107동": "옥상 12↔34 이동 불가", "109동": "옥상 12↔34 이동 가능", "110동": "옥상 12↔34 이동 불가", "111동": "옥상 12↔34 이동 불가", "115동": "옥상 12↔34·34↔56 이동 불가", "116동": "옥상 12↔34 이동 불가", "120동": "옥상 12↔34 이동 불가", "121동": "옥상 12↔34 이동 가능", "123동": "옥상 12↔34 이동 불가", "124동": "옥상 12↔34 이동 불가", "125동": "옥상 12↔34 이동 불가", "129동": "옥상 12↔34·34↔56 이동 가능", "131동": "옥상 123↔45 이동 가능", "132동": "옥상 12↔34 불가 · 34↔56 가능", "133동": "옥상 12↔345 이동 불가", "135동": "옥상 12↔34 불가 · 34↔56 가능", "136동": "옥상 12↔34·34↔56 이동 불가", "137동": "옥상 12↔34 이동 가능"};
 function renderDongView(folder){
   $('#folderMeta').hidden = false;
   $('#workList').hidden = false;
@@ -2661,7 +2664,9 @@ function renderDongView(folder){
   newBtn.textContent = '＋ ' + sel.name + ' 라인 추가';
   $('#listCount').textContent = sel.name + ' · 라인 ' + sel.lines.length + '개';
   el.innerHTML = '<div class="dong-head"><button type="button" class="dong-back" data-act="dongBack">‹ 동 목록</button>' +
-    '<span class="dong-head-name">🏢 ' + esc(sel.name) + '</span></div>' +
+    '<span class="dong-head-name">' + esc(sel.name) + '</span>' +
+    (DONG_ROOF[sel.name] ? '<span class="dong-roof' + (DONG_ROOF[sel.name].indexOf('가능') >= 0 && DONG_ROOF[sel.name].indexOf('불가') < 0 ? ' ok' : '') + '">' + esc(DONG_ROOF[sel.name]) + '</span>' : '') +
+    '</div>' +
     sel.lines.map((x) => {
       const w = x.doc;
       const area = dongAreaText(x.name, x.areas);
