@@ -3790,6 +3790,7 @@ function goBackFromDetail(){
   window.scrollTo(0, 0);
 }
 function goUpLevel(){
+  if (!$('#lightbox').hidden) { closeLightbox(); return true; }
   if (S.view === 'detail') {
     if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; doSave(); }
     S.dirty = new Set(); S.view = 'list'; syncView(); renderList(); window.scrollTo(0, 0);
@@ -4840,6 +4841,17 @@ function wireEvents(){
 
   // 라이트박스
   $('#lbClose').addEventListener('click', closeLightbox);
+  let lbTouchX = null, lbTouchY = null;
+  $('#lightbox').addEventListener('touchstart', (e) => {
+    const t = e.changedTouches[0]; lbTouchX = t.clientX; lbTouchY = t.clientY;
+  }, { passive: true });
+  $('#lightbox').addEventListener('touchend', (e) => {
+    if (lbTouchX === null) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - lbTouchX, dy = t.clientY - lbTouchY;
+    lbTouchX = null; lbTouchY = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) stepLightbox(dx < 0 ? 1 : -1);
+  }, { passive: true });
   $('#lbPrev').addEventListener('click', () => stepLightbox(-1));
   $('#lbNext').addEventListener('click', () => stepLightbox(1));
 
