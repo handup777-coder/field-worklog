@@ -2545,7 +2545,23 @@ const DONG_SUBS_DOC_ID = 'dong-subs-config';
 const DEFAULT_DONG_SUBS = [
   { id: 'p59', name: '59㎡ 도면' }, { id: 'p84', name: '84㎡ 도면' }, { id: 'p128', name: '128㎡ 도면' }
 ];
-function dongSubs(){ return (S.dongSubs && S.dongSubs.length) ? S.dongSubs : DEFAULT_DONG_SUBS; }
+function dongSubs(){ return (S.dongSubs && S.dongSubs.length) ? S.dongSubs : []; }
+function dongSubsFor(w){
+  const area = dongItemValue(w, 'area');
+  const types = [];
+  const re = /(\d+)㎡(?:-([A-Z]))?/g; let m;
+  while ((m = re.exec(area))) {
+    const t = m[1] + '㎡' + (m[2] ? '-' + m[2] : '');
+    if (!types.includes(t)) types.push(t);
+  }
+  const derived = [];
+  types.forEach((t) => {
+    const base = t.replace('㎡', '').replace('-', '');
+    derived.push({ id: base + '-l', name: t + ' 전등 도면' });
+    derived.push({ id: base + '-h', name: t + ' 전열 도면' });
+  });
+  return derived.concat(dongSubs());
+}
 function dongSelKey(){ return S.dongItemSel + ((S.dongItemSel === 'water' && S.dongSubSel) ? ':' + S.dongSubSel : ''); }
 function applyDongSubsFromDoc(docData){
   if (!docData || typeof docData.note !== 'string') return;
@@ -2798,7 +2814,7 @@ function renderDongItems(w){
       '<span class="dong-item-name">' + esc(it.name) + '</span>' +
       (v ? '<span class="dong-item-val">' + esc(v.replace(/ \/ /g, '\n').replace(/ · (?=\d+호)/g, '\n')) + '</span>' : (attach ? '' : '<span class="dong-item-empty">비어 있음 · 눌러서 열기</span>')) +
       (attach ? '<span class="dong-item-val">' + attach + '</span>' : '') +
-      (it.id === 'water' ? '<span class="dong-thumbs">' + dongSubs().map((sb) => {
+      (it.id === 'water' ? '<span class="dong-thumbs">' + dongSubsFor(w).map((sb) => {
         const sf = dongItemPhotos(w, 'water:' + sb.id).length + dongItemPdfs(w, 'water:' + sb.id).length > 0;
         return '<span class="dong-thumb' + (sf ? ' filled' : '') + '">' + esc(sb.name) + '</span>';
       }).join('') + '</span>' : '') +
@@ -2823,7 +2839,7 @@ function renderDongItems(w){
   const subsEl = $('#dongSubs');
   if (sel && sel.id === 'water') {
     subsEl.hidden = false;
-    subsEl.innerHTML = dongSubs().map((sb) => {
+    subsEl.innerHTML = dongSubsFor(w).map((sb) => {
       const sp = dongItemPhotos(w, 'water:' + sb.id).length, sn = dongItemPdfs(w, 'water:' + sb.id).length;
       const st = [sp ? '사진 ' + sp + '장' : '', sn ? 'PDF ' + sn + '개' : ''].filter(Boolean).join(' · ') || '비어 있음';
       return '<button type="button" class="dong-sub' + ((sp || sn) ? ' filled' : '') + (S.dongSubSel === sb.id ? ' selected' : '') + '" data-dong-sub="' + esc(sb.id) + '">' + esc(sb.name) + '<small>' + st + '</small></button>';
@@ -2833,7 +2849,7 @@ function renderDongItems(w){
   $('#secPhotos').hidden = !showAttach;
   $('#secPdfs').hidden = !showAttach;
   if (showAttach) {
-    const subName = (sel.id === 'water' && S.dongSubSel) ? (dongSubs().find((x) => x.id === S.dongSubSel) || {}).name : '';
+    const subName = (sel.id === 'water' && S.dongSubSel) ? (dongSubsFor(w).find((x) => x.id === S.dongSubSel) || {}).name : '';
     const label = subName || sel.name;
     $('#hPhotos').firstChild.textContent = label + ' 사진 ';
     $('#hPdfs').firstChild.textContent = label + ' 파일 첨부 ';
@@ -2864,12 +2880,13 @@ async function addDongSub(){
 }
 async function editDongSub(subId){
   if (!isAdminUnlocked()) return;
-  const sb = dongSubs().find((x) => x.id === subId); if (!sb) return;
+  const sb = dongSubs().find((x) => x.id === subId);
+  if (!sb) { showToast('평형 게시판은 면적에 맞춰 자동 생성돼요', 2800); return; }
   const v = await confirmModal({ title: '게시판 이름 변경', message: '이름을 비우고 확인하면 게시판이 삭제돼요. 올린 도면은 남아 있어요.', input: { value: sb.name, placeholder: '게시판 이름' }, okLabel: '확인' });
   if (v === false || v === null || v === undefined) return;
   const name = String(v).trim();
   if (!name) {
-    if (dongSubs().length <= 1) { showToast('게시판은 하나 이상 있어야 해요', 2600); return; }
+    /* custom board delete */
     S.dongSubs = dongSubs().filter((x) => x.id !== subId);
     if (S.dongSubSel === subId) S.dongSubSel = null;
   } else {
