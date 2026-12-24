@@ -645,6 +645,12 @@ svg{flex:none;}
 .dong-item:active{transform:scale(.985);}
 .dong-item-name{font-size:19px;font-weight:900;letter-spacing:-0.01em;padding:3px 10px;border-radius:999px;background:#d8d2c4;color:#6b6557;}
 .dong-item.filled .dong-item-name{background:var(--accent);color:#fff;}
+/* v86: 면적 배지 옆 기계실(A/B/C) 알약 배지 */
+.dong-item-head{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%;}
+.dong-item-mech{flex:none;padding:2px 9px;border-radius:999px;border:1.5px solid;font-size:14px;font-weight:900;line-height:1.35;letter-spacing:-0.01em;white-space:nowrap;}
+.dong-item-mech[data-mech="A"]{background:#dbe8f6;border-color:#8aaed3;color:#1b4a7c;}
+.dong-item-mech[data-mech="B"]{background:#d2e8d6;border-color:#79ad86;color:#1d5a2e;}
+.dong-item-mech[data-mech="C"]{background:#f8e5c4;border-color:#d6a05a;color:#7a430a;}
 .dong-item-val{font-size:15.5px;font-weight:700;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
 .dong-item-empty{font-size:14px;font-weight:600;}
 .dong-admin-row{display:flex;justify-content:flex-end;padding:0 14px 4px;}
@@ -2629,6 +2635,19 @@ function isDongDoc(w){ return !!(w && w.category === DONG_CAT); }
 /* v17: 단지 동·라인·면적 기본표 (101~137동, 37개 동 · 66개 라인)
    엑셀 동·라인·면적 표를 그대로 옮긴 것으로, 글은 라인을 처음 열 때 만들어집니다. */
 const DONG_SEED = {"101동": {"12라인": ["128㎡-C형", "128㎡-D형"], "34라인": ["128㎡-D형", "84㎡-E형"]}, "102동": {"12라인": ["128㎡-C형", "128㎡-D형"], "34라인": ["128㎡-D형", "84㎡-E형"]}, "103동": {"1234라인": ["128㎡-E형", "84㎡-D형", "84㎡-D형", "128㎡-E형"]}, "104동": {"12라인": ["128㎡-A형", "128㎡-A형"], "34라인": ["84㎡-C형", "84㎡-C형"]}, "105동": {"12라인": ["59㎡형", "59㎡형"], "34라인": ["128㎡-A형", "128㎡-A형"]}, "106동": {"12라인": ["152㎡형", "152㎡형"]}, "107동": {"12라인": ["152㎡형", "152㎡형"], "34라인": ["119㎡형", "119㎡형"]}, "108동": {"12라인": ["59㎡형", "59㎡형"]}, "109동": {"12라인": ["59㎡형", "59㎡형"], "34라인": ["59㎡형", "59㎡형"]}, "110동": {"12라인": ["59㎡형", "59㎡형"], "34라인": ["59㎡형", "59㎡형"]}, "111동": {"12라인": ["84㎡-C형", "84㎡-C형"], "34라인": ["128㎡-A형", "128㎡-A형"]}, "112동": {"12라인": ["59㎡형", "59㎡형"]}, "113동": {"1234라인": ["84㎡-F형", "84㎡-F형", "84㎡-F형", "84㎡-F형"]}, "114동": {"1234라인": ["84㎡-F형", "84㎡-F형", "84㎡-F형", "84㎡-F형"]}, "115동": {"12라인": ["84㎡-A형", "84㎡-B형"], "34라인": ["59㎡형", "59㎡형"], "56라인": ["59㎡형", "59㎡형"]}, "116동": {"12라인": ["128㎡-A형", "128㎡-A형"], "34라인": ["84㎡-C형", "84㎡-C형"]}, "117동": {"12라인": ["59㎡형", "59㎡형"]}, "118동": {"1234라인": ["84㎡-F형", "84㎡-F형", "84㎡-F형", "84㎡-F형"]}, "119동": {"1234라인": ["84㎡-F형", "84㎡-F형", "84㎡-F형", "84㎡-F형"]}, "120동": {"12라인": ["59㎡형", "59㎡형"], "34라인": ["59㎡형", "59㎡형"], "56라인": ["84㎡-B형", "84㎡-A형"]}, "121동": {"12라인": ["84㎡-C형", "84㎡-C형"], "34라인": ["128㎡-A형", "128㎡-A형"]}, "122동": {"12라인": ["152㎡형", "152㎡형"]}, "123동": {"12라인": ["59㎡형", "59㎡형"], "34라인": ["128㎡-A형", "128㎡-A형"]}, "124동": {"12라인": ["119㎡형", "119㎡형"], "34라인": ["152㎡형", "152㎡형"]}, "125동": {"12라인": ["128㎡-A형", "128㎡-A형"], "34라인": ["128㎡-A형", "128㎡-A형"]}, "126동": {"1234라인": ["128㎡-E형", "84㎡-D형", "84㎡-D형", "128㎡-E형"]}, "127동": {"1234라인": ["128㎡-E형", "84㎡-D형", "84㎡-D형", "128㎡-E형"]}, "128동": {"1234라인": ["128㎡-E형", "84㎡-D형", "84㎡-D형", "128㎡-E형"]}, "129동": {"12라인": ["59㎡형", "59㎡형"], "34라인": ["84㎡-A형", "84㎡-B형"], "56라인": ["59㎡형", "59㎡형"]}, "130동": {"12라인": ["84㎡-A형", "84㎡-A형"]}, "131동": {"123라인": ["84㎡-A형", "128㎡-B형", "128㎡-B형"], "45라인": ["84㎡-A형", "84㎡-A형"]}, "132동": {"12라인": ["128㎡-A형", "128㎡-A형"], "34라인": ["128㎡-B형", "128㎡-B형"], "56라인": ["84㎡-A형", "84㎡-A형"]}, "133동": {"12라인": ["84㎡-A형", "84㎡-A형"], "345라인": ["128㎡-B형", "128㎡-B형", "84㎡-A형"]}, "134동": {"123라인": ["84㎡-A형", "128㎡-B형", "128㎡-B형"], "45라인": ["84㎡-A형", "84㎡-A형"]}, "135동": {"12라인": ["128㎡-A형", "128㎡-A형"], "34라인": ["128㎡-B형", "128㎡-B형"], "56라인": ["84㎡-A형", "84㎡-A형"]}, "136동": {"12라인": ["84㎡-A형", "84㎡-A형"], "34라인": ["84㎡-C형", "84㎡-C형"], "56라인": ["84㎡-A형", "84㎡-A형"]}, "137동": {"12라인": ["59㎡형", "59㎡형"], "34라인": ["59㎡형", "59㎡형"]}};
+/* v86: 동별 기계실(A/B/C) 매핑 — A 14개 동 · B 13개 동 · C 10개 동, 37개 동 중복·누락 없음 */
+const DONG_MECH_GROUPS = {
+  A: ['101동','102동','104동','105동','106동','111동','112동','113동','116동','117동','118동','121동','122동','123동'],
+  B: ['103동','107동','108동','109동','110동','114동','115동','119동','120동','124동','125동','128동','129동'],
+  C: ['126동','127동','130동','131동','132동','133동','134동','135동','136동','137동']
+};
+const DONG_MECH = (() => { const m = {}; Object.keys(DONG_MECH_GROUPS).forEach((k) => DONG_MECH_GROUPS[k].forEach((d) => { m[d] = k; })); return m; })();
+function dongMechOf(w){
+  const raw = dongNameOf(w);
+  const mm = /(\d+)\s*동/.exec(raw);
+  const key = mm ? (mm[1] + '동') : raw;
+  return DONG_MECH[key] || '';
+}
 function dongSeedAreas(dong, line){ return (DONG_SEED[dong] && DONG_SEED[dong][line]) || null; }
 function dongAreaText(line, areas){
   if (!areas || !areas.length) return '';
@@ -3186,8 +3205,11 @@ function renderDongItems(w){
     const pc = dongItemPhotos(w, it.id).length, pn = dongItemPdfs(w, it.id).length;
     const filled = !!v || pc > 0 || pn > 0;
     const attach = [pc ? '사진 ' + pc + '장' : '', pn ? 'PDF ' + pn + '개' : ''].filter(Boolean).join(' · ');
+    const isAreaItem = it.id === 'area' || /면적/.test(String(it.name || ''));
+    const mech = isAreaItem ? dongMechOf(w) : '';
     return '<button type="button" class="dong-item' + (filled ? ' filled' : '') + (S.dongItemSel === it.id ? ' selected' : '') + '" data-dong-item="' + esc(it.id) + '">' +
-      '<span class="dong-item-name">' + esc(it.name) + '</span>' +
+      '<span class="dong-item-head"><span class="dong-item-name">' + esc(it.name) + '</span>' +
+      (mech ? '<span class="dong-item-mech" data-mech="' + mech + '">' + mech + ' 기계실</span>' : '') + '</span>' +
       (v ? '<span class="dong-item-val">' + esc(v.replace(/ \/ /g, '\n').replace(/ · (?=\d+호)/g, '\n')) + '</span>' : (attach ? '' : '<span class="dong-item-empty">비어 있음 · 눌러서 열기</span>')) +
       (attach ? '<span class="dong-item-val">' + attach + '</span>' : '') +
       (it.id === 'water' ? '<span class="dong-thumbs">' + dongSubsFor(w).map((sb) => {
