@@ -596,21 +596,42 @@ svg{flex:none;}
 .dong-ic{font-size:24px;line-height:1;}
 .dong-name{font-size:clamp(24px,8.5vw,34px);white-space:nowrap;font-weight:800;letter-spacing:-0.02em;color:var(--ink);word-break:keep-all;}
 .dong-sub{margin-top:auto;font-size:15.5px;font-weight:700;color:var(--muted);}
-.dong-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 14px 4px;}
-.dong-back{height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15.5px;font-weight:800;color:var(--accent);}
+/* v81: 상단 .dong-head 고정(불투명 배경·하단 구분선) — 스크롤해도 카드가 잘려 보이지 않게 */
+.dong-head{position:sticky;top:var(--bar-h);z-index:12;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line-soft);}
+.dong-back{flex:none;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15.5px;font-weight:800;color:var(--accent);}
 .dong-head-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;}
-.dong-roof{font-size:13.5px;font-weight:700;color:var(--muted);}
+.dong-roof{font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.35;}
 .dong-roof.ok{color:var(--accent-strong);}
-.dwg-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line-soft);}
-.dwg-row:first-of-type{border-top:0;}
-.dwg-type{flex:1;min-width:0;font-size:16px;font-weight:800;white-space:nowrap;}
-.dwg-btn{flex:none;min-width:76px;height:44px;padding:0 14px;border:1.5px solid var(--accent-line);border-radius:10px;background:var(--accent-tint);color:var(--accent-strong);font-size:16px;font-weight:900;}
+/* v81: 라인당 한 장짜리 카드 — 평형 옆에 [전등][전열] 버튼을 붙여 왼쪽 정렬 */
+.line-cards{display:flex;flex-direction:column;gap:10px;padding:12px 14px 18px;}
+.line-card{border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 1px 2px rgba(20,30,25,.04);overflow:hidden;}
+.line-card.is-active{border-color:var(--accent-line);box-shadow:inset 3px 0 0 var(--accent),0 1px 2px rgba(20,30,25,.04);}
+.line-card .work-row.line-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;width:100%;padding:12px 14px 10px;border:0;border-radius:0;background:transparent;text-align:left;}
+.line-card .work-row.line-head:hover{background:rgba(29,74,57,.035);}
+.line-card .work-row.line-head:active{background:rgba(29,74,57,.07);}
+.line-card.no-dwg .line-head{padding-bottom:12px;}
+.line-card.is-active .work-row.line-head.is-active{box-shadow:none;background:var(--accent-tint);}
+.line-title{font-size:19px;font-weight:900;line-height:1.3;letter-spacing:-0.02em;color:var(--ink);word-break:keep-all;}
+.line-units{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--surface-2);font-size:14px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.line-empty-tag{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap;}
+.line-area-raw{margin:0 14px 10px;font-size:14px;line-height:1.45;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+.line-dwg{padding:0 14px 12px;}
+.dwg-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:0;border:0;}
+.dwg-row + .dwg-row{margin-top:8px;padding-top:8px;border-top:1px solid var(--line-soft);}
+.dwg-type{flex:none;min-width:84px;font-size:16px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.dwg-row.is-multi .dwg-type{min-width:112px;}
+.dwg-btn{flex:none;min-width:72px;min-height:46px;padding:0 14px;border:1.5px solid var(--accent-line);border-radius:10px;background:var(--accent-tint);color:var(--accent-strong);font-size:16px;font-weight:900;}
 .dwg-btn:active{transform:scale(.97);}
 .dwg-btn.is-none{opacity:.35;border-color:var(--line);background:var(--surface-2);color:var(--muted);}
-.line-card{border-top:1px solid var(--line-soft);}
-.line-card .work-row{border-top:0;padding-bottom:4px;}
-.line-dwg{padding:2px 14px 12px;}
-.line-dwg .dwg-row{border-top:0;padding:4px 0;}
+@media (max-width:899px){
+  .line-cards{padding:10px 12px 16px;gap:9px;}
+  .line-card .work-row.line-head{padding:13px 14px 11px;}
+  .dwg-row{gap:8px;}
+  .dwg-btn{min-width:76px;min-height:48px;padding:0 16px;}
+}
+@media (min-width:900px){
+  .dong-head{top:0;}
+}
 .dwg-sheet-back{position:fixed;inset:0;z-index:125;background:rgba(10,14,11,.5);display:flex;align-items:flex-end;justify-content:center;}
 .dwg-sheet{width:100%;max-width:560px;max-height:80dvh;overflow:auto;background:var(--surface);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));}
 .dwg-sheet h3{font-size:18px;font-weight:900;margin-bottom:10px;}
@@ -2749,8 +2770,8 @@ async function openDrawing(type, kind, workId){
   }
   showDwgSheet(type + ' ' + kindName + ' 도면', pdfs);
 }
-function dwgRowsHtml(types, workId){
-  return types.map((t) => '<div class="dwg-row"><span class="dwg-type">' + esc(t) + '</span>' +
+function dwgRowsHtml(types, workId, labels, multi){
+  return types.map((t) => '<div class="dwg-row' + (multi ? ' is-multi' : '') + '"><span class="dwg-type">' + esc((labels && labels[t]) || t) + '</span>' +
     ['l', 'h'].map((kind) => {
       const none = dwgKnown[t + '|' + kind] === false;
       return '<button type="button" class="dwg-btn' + (none ? ' is-none' : '') + '" data-dwg-type="' + esc(t) +
@@ -2895,6 +2916,41 @@ function dongTemplateNote(areaText){
   ].join('\n');
 }
 const DONG_ROOF = {"101동": "옥상 12↔34 이동 불가", "102동": "옥상 12↔34 이동 불가", "104동": "옥상 12↔34 이동 불가", "105동": "옥상 12↔34 이동 불가", "107동": "옥상 12↔34 이동 불가", "109동": "옥상 12↔34 이동 가능", "110동": "옥상 12↔34 이동 불가", "111동": "옥상 12↔34 이동 불가", "115동": "옥상 12↔34·34↔56 이동 불가", "116동": "옥상 12↔34 이동 불가", "120동": "옥상 12↔34 이동 불가", "121동": "옥상 12↔34 이동 가능", "123동": "옥상 12↔34 이동 불가", "124동": "옥상 12↔34 이동 불가", "125동": "옥상 12↔34 이동 불가", "129동": "옥상 12↔34·34↔56 이동 가능", "131동": "옥상 123↔45 이동 가능", "132동": "옥상 12↔34 불가 · 34↔56 가능", "133동": "옥상 12↔345 이동 불가", "135동": "옥상 12↔34 불가 · 34↔56 가능", "136동": "옥상 12↔34·34↔56 이동 불가", "137동": "옥상 12↔34 이동 가능"};
+/* v81: 라인 카드 정보 — 호수와 평형을 한 번만 깔끔하게 정리 */
+function dongAreaUnits(line, areas, docAreaText){
+  let units = [];
+  if (areas && areas.length) {
+    const digits = String(line || '').replace(/[^0-9]/g, '').split('');
+    if (digits.length === areas.length) units = digits.map((d, i) => ({ no: d, area: String(areas[i] || '').trim() }));
+    else units = areas.map((a) => ({ no: '', area: String(a || '').trim() }));
+  } else {
+    units = String(docAreaText || '').trim().split(/\s*·\s*/).filter(Boolean).map((part) => {
+      const m = /^(?:(\d+)\s*호\s*)?(.+)$/.exec(part);
+      return { no: m && m[1] ? m[1] : '', area: m && m[2] ? m[2].trim() : part };
+    });
+  }
+  return units.filter((u) => u.area);
+}
+function dongLineInfo(line, areas, docAreaText){
+  const units = dongAreaUnits(line, areas, docAreaText);
+  const groups = [], extras = [];
+  units.forEach((u) => {
+    const ts = dwgTypesFromText(u.area);
+    if (!ts.length) { extras.push((u.no ? u.no + '호 ' : '') + u.area); return; }
+    const type = ts[0];
+    let g = groups.find((x) => x.type === type);
+    if (!g) { g = { type: type, nos: [] }; groups.push(g); }
+    if (u.no && g.nos.indexOf(u.no) < 0) g.nos.push(u.no);
+  });
+  const nos = units.map((u) => u.no);
+  const allNos = units.length > 0 && nos.every(Boolean);
+  const multi = groups.length > 1;
+  return {
+    groups: groups, extras: extras, multi: multi,
+    unitText: (!multi && groups.length && allNos) ? nos.join('·') + '호' : '',
+    rawText: extras.join(' · ')
+  };
+}
 function renderDongView(folder){
   $('#folderMeta').hidden = false;
   $('#workList').hidden = false;
@@ -2924,30 +2980,35 @@ function renderDongView(folder){
   }
   newBtn.textContent = '＋ ' + sel.name + ' 라인 추가';
   $('#listCount').textContent = sel.name + ' · 라인 ' + sel.lines.length + '개';
+  const scTop = el.scrollTop; // v81: 도면 상태 갱신으로 다시 그려도 스크롤 위치 유지
   el.innerHTML = '<div class="dong-head"><button type="button" class="dong-back" data-act="dongBack">‹ 동 목록</button>' +
     '<span class="dong-head-name">' + esc(sel.name) + '</span>' +
     (DONG_ROOF[sel.name] ? '<span class="dong-roof' + (DONG_ROOF[sel.name].indexOf('가능') >= 0 && DONG_ROOF[sel.name].indexOf('불가') < 0 ? ' ok' : '') + '">' + esc(DONG_ROOF[sel.name]) + '</span>' : '') +
     '</div>' +
-    sel.lines.map((x) => {
+    '<div class="line-cards">' + sel.lines.map((x) => {
       const w = x.doc;
       const area = dongAreaText(x.name, x.areas);
-      const types = dwgTypesFromText(area || (w ? dongItemValue(w, 'area') : ''));
+      const docArea = w ? dongItemValue(w, 'area') : '';
+      const types = dwgTypesFromText(area || docArea);
       dwgPrefetch(types);
-      const dwg = types.length ? '<div class="line-dwg">' + dwgRowsHtml(types, w ? w.id : null) + '</div>' : '';
+      const info = dongLineInfo(x.name, x.areas, docArea);
+      const labels = {};
+      if (info.multi) info.groups.forEach((g) => { if (g.nos.length) labels[g.type] = g.nos.join('·') + '호 ' + g.type; });
+      const dwg = types.length ? '<div class="line-dwg">' + dwgRowsHtml(types, w ? w.id : null, labels, info.multi) + '</div>' : '';
+      const unitChip = info.unitText ? '<span class="line-units">' + esc(info.unitText) + '</span>' : '';
+      const rawHint = info.rawText ? '<div class="line-area-raw">면적: ' + esc(info.rawText) + '</div>' : '';
+      const cardCls = 'line-card' + (dwg ? '' : ' no-dwg');
       if (!w) {
-        return '<div class="line-card"><button type="button" class="work-row" data-seed-dong="' + esc(sel.name) + '" data-seed-line="' + esc(x.name) + '">' +
-          '<div class="row-title">' + esc(x.name) + '</div>' +
-          (area ? '<div class="row-note">면적: ' + esc(area) + '</div>' : '') +
-          '<div class="row-rev">아직 안 채움 — 눌러서 시작하기</div></button>' + dwg + '</div>';
+        return '<div class="' + cardCls + '"><button type="button" class="work-row line-head" data-seed-dong="' + esc(sel.name) + '" data-seed-line="' + esc(x.name) + '">' +
+          '<span class="line-title">' + esc(x.name) + '</span>' + unitChip +
+          '<span class="line-empty-tag">아직 안 채움</span></button>' + rawHint + dwg + '</div>';
       }
-      const pc = Number(w.photoCount) || 0, pn = pdfCountOf(w);
-      const stats = [pc ? '사진 ' + pc + '장' : '', pn ? 'PDF ' + pn + '개' : ''].filter(Boolean).join(' · ');
-      return '<div class="line-card"><button type="button" class="work-row' + (w.id === S.activeId ? ' is-active' : '') + '" data-work="' + esc(w.id) + '">' +
-        '<div class="row-title">' + esc(x.name) + '</div>' +
-        (area ? '<div class="row-note">면적: ' + esc(area) + '</div>' : '') +
-        (stats ? '<div class="row-stats">' + stats + '</div>' : '') +
-        '</button>' + dwg + '</div>';
-    }).join('');
+      const active = w.id === S.activeId;
+      return '<div class="' + cardCls + (active ? ' is-active' : '') + '"><button type="button" class="work-row line-head' + (active ? ' is-active' : '') + '" data-work="' + esc(w.id) + '">' +
+        '<span class="line-title">' + esc(x.name) + '</span>' + unitChip +
+        '</button>' + rawHint + dwg + '</div>';
+    }).join('') + '</div>';
+  if (el.scrollTop !== scTop) el.scrollTop = scTop;
 }
 async function createDongLine(dong, line){
   const now = Date.now();
@@ -5408,8 +5469,8 @@ function wireEvents(){
     const clear = e.target.closest('[data-act="clearFilter"]');
     if (clear) { S.q = ''; $('#searchInput').value = ''; renderList(); return; }
     const dongCard = e.target.closest('[data-dong]');
-    if (dongCard) { histLevel(); S.dongSel = dongCard.dataset.dong; renderList(); window.scrollTo(0, 0); return; }
-    if (e.target.closest('[data-act="dongBack"]')) { S.dongSel = null; renderList(); window.scrollTo(0, 0); return; }
+    if (dongCard) { histLevel(); S.dongSel = dongCard.dataset.dong; renderList(); $('#workList').scrollTop = 0; window.scrollTo(0, 0); return; }
+    if (e.target.closest('[data-act="dongBack"]')) { S.dongSel = null; renderList(); $('#workList').scrollTop = 0; window.scrollTo(0, 0); return; }
     if (e.target.closest('[data-act="dongItemAdmin"]')) { requestDongItemAdmin(); return; }
     const seedBtn = e.target.closest('[data-seed-line]');
     if (seedBtn) { openSeedLine(seedBtn.dataset.seedDong, seedBtn.dataset.seedLine); return; }
