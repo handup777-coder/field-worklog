@@ -602,32 +602,21 @@ svg{flex:none;}
 .dong-head-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;}
 .dong-roof{font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.35;}
 .dong-roof.ok{color:var(--accent-strong);}
-/* v81: 라인당 한 장짜리 카드 — 평형 옆에 [전등][전열] 버튼을 붙여 왼쪽 정렬 */
+/* v82: 라인 카드 = 통째로 누르는 버튼 — [전등][전열] 도면 버튼 줄 제거, 카드 어디를 눌러도 라인 상세가 열림 */
 .line-cards{display:flex;flex-direction:column;gap:10px;padding:12px 14px 18px;}
-.line-card{border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 1px 2px rgba(20,30,25,.04);overflow:hidden;}
-.line-card.is-active{border-color:var(--accent-line);box-shadow:inset 3px 0 0 var(--accent),0 1px 2px rgba(20,30,25,.04);}
-.line-card .work-row.line-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;width:100%;padding:12px 14px 10px;border:0;border-radius:0;background:transparent;text-align:left;}
-.line-card .work-row.line-head:hover{background:rgba(29,74,57,.035);}
-.line-card .work-row.line-head:active{background:rgba(29,74,57,.07);}
-.line-card.no-dwg .line-head{padding-bottom:12px;}
-.line-card.is-active .work-row.line-head.is-active{box-shadow:none;background:var(--accent-tint);}
-.line-title{font-size:19px;font-weight:900;line-height:1.3;letter-spacing:-0.02em;color:var(--ink);word-break:keep-all;}
-.line-units{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--surface-2);font-size:14px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;}
-.line-empty-tag{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap;}
-.line-area-raw{margin:0 14px 10px;font-size:14px;line-height:1.45;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
-.line-dwg{padding:0 14px 12px;}
-.dwg-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:0;border:0;}
-.dwg-row + .dwg-row{margin-top:8px;padding-top:8px;border-top:1px solid var(--line-soft);}
-.dwg-type{flex:none;min-width:84px;font-size:16px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;}
-.dwg-row.is-multi .dwg-type{min-width:112px;}
-.dwg-btn{flex:none;min-width:72px;min-height:46px;padding:0 14px;border:1.5px solid var(--accent-line);border-radius:10px;background:var(--accent-tint);color:var(--accent-strong);font-size:16px;font-weight:900;}
-.dwg-btn:active{transform:scale(.97);}
-.dwg-btn.is-none{opacity:.35;border-color:var(--line);background:var(--surface-2);color:var(--muted);}
+.work-row.line-card{display:block;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 1px 2px rgba(20,30,25,.04);text-align:left;}
+.work-row.line-card:hover{background:var(--surface);border-color:var(--accent-line);}
+.work-row.line-card:active{transform:scale(.99);background:var(--accent-tint);}
+.work-row.line-card.is-active{border-color:var(--accent-line);background:var(--accent-tint);box-shadow:inset 3px 0 0 var(--accent),0 1px 2px rgba(20,30,25,.04);}
+.line-head-row{display:flex;align-items:center;gap:8px;}
+.line-title{font-size:20px;font-weight:900;line-height:1.3;letter-spacing:-0.02em;color:var(--ink);word-break:keep-all;}
+.line-go{margin-left:auto;flex:none;font-size:24px;font-weight:800;line-height:1;color:var(--accent);}
+.line-area{display:block;margin-top:4px;font-size:15px;line-height:1.45;font-weight:700;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere;}
+.line-empty-tag{display:block;margin-top:5px;font-size:14px;font-weight:700;color:var(--muted);word-break:keep-all;}
+.line-stats{display:block;margin-top:5px;font-size:14px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;}
 @media (max-width:899px){
   .line-cards{padding:10px 12px 16px;gap:9px;}
-  .line-card .work-row.line-head{padding:13px 14px 11px;}
-  .dwg-row{gap:8px;}
-  .dwg-btn{min-width:76px;min-height:48px;padding:0 16px;}
+  .work-row.line-card{padding:14px 14px;}
 }
 @media (min-width:900px){
   .dong-head{top:0;}
@@ -2683,7 +2672,7 @@ function dongSubsFor(w){
 }
 function dongSelKey(){ return S.dongItemSel + ((S.dongItemSel === 'water' && S.dongSubSel) ? ':' + S.dongSubSel : ''); }
 /* v79: 도면 바로 열기 — 평형별 [전등][전열] 버튼 */
-const dwgPdfCache = {}, dwgKnown = {}, dwgFetching = {};
+const dwgPdfCache = {}, dwgKnown = {};
 function dwgTypeBase(t){ return String(t || '').replace('㎡', '').replace('-', ''); }
 function dwgTypesFromText(text){
   const types = [], re = /(\d+)㎡(?:-([A-Z]))?/g; let m;
@@ -2731,17 +2720,6 @@ async function dwgDrawings(type, kind, workId){
   dwgKnown[type + '|' + kind] = out.length > 0;
   return out;
 }
-function dwgPrefetch(types){
-  types.forEach((type) => ['l', 'h'].forEach((kind) => {
-    const key = type + '|' + kind;
-    if (key in dwgKnown || dwgFetching[key]) return;
-    dwgFetching[key] = true;
-    dwgDrawings(type, kind).then(() => {
-      delete dwgFetching[key];
-      if ((key in dwgKnown) && S.folderId === DONG_CAT && !S.q.trim()) renderList();
-    }).catch(() => { delete dwgFetching[key]; });
-  }));
-}
 function dwgVariantLabel(name){
   return String(name || '도면').replace(/\.pdf$/i, '').replace(/^.*?전[등열]-/, '');
 }
@@ -2769,15 +2747,6 @@ async function openDrawing(type, kind, workId){
     if (d) { openCircuitViewer(pick, d, pdfs); return; }
   }
   showDwgSheet(type + ' ' + kindName + ' 도면', pdfs);
-}
-function dwgRowsHtml(types, workId, labels, multi){
-  return types.map((t) => '<div class="dwg-row' + (multi ? ' is-multi' : '') + '"><span class="dwg-type">' + esc((labels && labels[t]) || t) + '</span>' +
-    ['l', 'h'].map((kind) => {
-      const none = dwgKnown[t + '|' + kind] === false;
-      return '<button type="button" class="dwg-btn' + (none ? ' is-none' : '') + '" data-dwg-type="' + esc(t) +
-        '" data-dwg-kind="' + kind + '"' + (workId ? ' data-dwg-work="' + esc(workId) + '"' : '') + '>' +
-        (kind === 'h' ? '전열' : '전등') + (none ? ' 없음' : '') + '</button>';
-    }).join('') + '</div>').join('');
 }
 function applyDongSubsFromDoc(docData){
   if (!docData || typeof docData.note !== 'string') return;
@@ -2980,33 +2949,28 @@ function renderDongView(folder){
   }
   newBtn.textContent = '＋ ' + sel.name + ' 라인 추가';
   $('#listCount').textContent = sel.name + ' · 라인 ' + sel.lines.length + '개';
-  const scTop = el.scrollTop; // v81: 도면 상태 갱신으로 다시 그려도 스크롤 위치 유지
+  const scTop = el.scrollTop; // v82: 다시 그려도 스크롤 위치 유지
   el.innerHTML = '<div class="dong-head"><button type="button" class="dong-back" data-act="dongBack">‹ 동 목록</button>' +
     '<span class="dong-head-name">' + esc(sel.name) + '</span>' +
     (DONG_ROOF[sel.name] ? '<span class="dong-roof' + (DONG_ROOF[sel.name].indexOf('가능') >= 0 && DONG_ROOF[sel.name].indexOf('불가') < 0 ? ' ok' : '') + '">' + esc(DONG_ROOF[sel.name]) + '</span>' : '') +
     '</div>' +
     '<div class="line-cards">' + sel.lines.map((x) => {
       const w = x.doc;
-      const area = dongAreaText(x.name, x.areas);
-      const docArea = w ? dongItemValue(w, 'area') : '';
-      const types = dwgTypesFromText(area || docArea);
-      dwgPrefetch(types);
-      const info = dongLineInfo(x.name, x.areas, docArea);
-      const labels = {};
-      if (info.multi) info.groups.forEach((g) => { if (g.nos.length) labels[g.type] = g.nos.join('·') + '호 ' + g.type; });
-      const dwg = types.length ? '<div class="line-dwg">' + dwgRowsHtml(types, w ? w.id : null, labels, info.multi) + '</div>' : '';
-      const unitChip = info.unitText ? '<span class="line-units">' + esc(info.unitText) + '</span>' : '';
-      const rawHint = info.rawText ? '<div class="line-area-raw">면적: ' + esc(info.rawText) + '</div>' : '';
-      const cardCls = 'line-card' + (dwg ? '' : ' no-dwg');
+      const area = dongAreaText(x.name, x.areas) || (w ? dongItemValue(w, 'area') : '');
+      const go = '<span class="line-go" aria-hidden="true">›</span>';
       if (!w) {
-        return '<div class="' + cardCls + '"><button type="button" class="work-row line-head" data-seed-dong="' + esc(sel.name) + '" data-seed-line="' + esc(x.name) + '">' +
-          '<span class="line-title">' + esc(x.name) + '</span>' + unitChip +
-          '<span class="line-empty-tag">아직 안 채움</span></button>' + rawHint + dwg + '</div>';
+        return '<button type="button" class="work-row line-card" data-seed-dong="' + esc(sel.name) + '" data-seed-line="' + esc(x.name) + '">' +
+          '<span class="line-head-row"><span class="line-title">' + esc(x.name) + '</span>' + go + '</span>' +
+          (area ? '<span class="line-area">면적: ' + esc(area) + '</span>' : '') +
+          '<span class="line-empty-tag">아직 안 채움 — 눌러서 시작하기</span></button>';
       }
+      const pc = Number(w.photoCount) || 0, pn = pdfCountOf(w);
+      const stats = [pc ? '사진 ' + pc + '장' : '', pn ? 'PDF ' + pn + '개' : ''].filter(Boolean).join(' · ');
       const active = w.id === S.activeId;
-      return '<div class="' + cardCls + (active ? ' is-active' : '') + '"><button type="button" class="work-row line-head' + (active ? ' is-active' : '') + '" data-work="' + esc(w.id) + '">' +
-        '<span class="line-title">' + esc(x.name) + '</span>' + unitChip +
-        '</button>' + rawHint + dwg + '</div>';
+      return '<button type="button" class="work-row line-card' + (active ? ' is-active' : '') + '" data-work="' + esc(w.id) + '" aria-current="' + (active ? 'true' : 'false') + '">' +
+        '<span class="line-head-row"><span class="line-title">' + esc(x.name) + '</span>' + go + '</span>' +
+        (area ? '<span class="line-area">면적: ' + esc(area) + '</span>' : '') +
+        (stats ? '<span class="line-stats">' + stats + '</span>' : '') + '</button>';
     }).join('') + '</div>';
   if (el.scrollTop !== scTop) el.scrollTop = scTop;
 }
