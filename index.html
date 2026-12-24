@@ -3091,7 +3091,7 @@ function renderList(){
   const q = S.q.trim().toLowerCase();
   const archivedView = !q && S.showArchived;
   let folder = (!q && !S.showArchived && S.folderId) ? folderById(S.folderId) : null;
-  if (!q && !S.showArchived && S.folderId && !folder) S.folderId = null;
+  if (S.foldersLoaded && !q && !S.showArchived && S.folderId && !folder) S.folderId = null; // v78: 초기 로딩 중에는 folderId 유지
   const home = !q && !S.showArchived && !S.folderId;
   $('#homeView').hidden = !home;
   $('#folderView').hidden = home;
@@ -5538,13 +5538,7 @@ async function boot(){
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (swReloaded || !navigator.serviceWorker.controller) return;
       swReloaded = true;
-      const busy = (S.dirty && S.dirty.size) || S.folderId || S.activeId || S.view === 'detail' ||
-        (S.q && S.q.trim()) || S.showArchived ||
-        S.modalResolve || (typeof cvState !== 'undefined' && cvState) ||
-        !$('#lightbox').hidden || !$('#adminBack').hidden || !$('#folderModalBack').hidden ||
-        !$('#todoModalBack').hidden || !$('#dongItemModalBack').hidden; // v67: 검색·삭제목록·할일/항목 모달도 보류
-      if (!busy) { location.reload(); return; }
-      // v66: 게시판/글/모달/뷰어 열림 상태에서는 튕기지 않게 배너로만 알림
+      // v78: 자동 새로고침 제거 — 상태와 무관하게 배너만 표시, 리로드는 버튼 눌렀을 때만
       if (!document.getElementById('swUpdateBanner')) {
         const bar = document.createElement('div');
         bar.id = 'swUpdateBanner';
