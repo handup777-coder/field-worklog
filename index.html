@@ -791,7 +791,7 @@ svg{flex:none;}
             <h2 class="home-title">게시판</h2>
             <p class="home-sub" id="homeSub"></p>
           </div>
-          <div class="home-manage">
+          <div class="home-manage" hidden>
             <button type="button" class="btn-line btn-folder-manage" id="folderManageBtn">📋 게시판 관리</button>
             <span class="admin-hint">🔒 관리자 전용</span>
           </div>
@@ -837,7 +837,7 @@ svg{flex:none;}
       </div>
 
       <div class="list-foot">
-        <details class="manage" id="manageDetails">
+        <details class="manage" id="manageDetails" hidden>
           <summary>백업·관리</summary>
           <div class="manage-body">
             <div class="foot-actions">
@@ -2050,6 +2050,9 @@ function submitName(){
   S.nameFirst = false;
   $('#nameBack').hidden = true;
   document.body.classList.remove('no-scroll');
+  applyOwnerVisibility(); // v87: 이름이 바뀌면 관리자 전용 메뉴를 새로고침 없이 바로 보이거나 숨긴다
+  renderList();
+  if (S.activeId && S.view === 'detail') renderDetailState();
   if (!wasFirst) showToast('작성자 이름을 ‘' + v + '’(으)로 바꿨습니다');
 }
 
@@ -3105,7 +3108,7 @@ function renderDongView(folder){
       el.innerHTML = '<div class="list-empty"><strong>동별 현황이 비어 있습니다</strong><p>위의 <b>＋ 동·라인 추가</b>를 눌러<br>예: 101동 → 1·2라인 순서로 만들어 보세요.<br>층수·고층부·소방·전기 도면 항목 양식이 자동으로 들어갑니다.</p></div>';
       return;
     }
-    el.innerHTML = '<div class="dong-admin-row"><button type="button" class="dong-admin-btn" data-act="dongItemAdmin">⚙ 항목 관리 · 관리자</button></div>' +
+    el.innerHTML = (isOwnerUser() ? '<div class="dong-admin-row"><button type="button" class="dong-admin-btn" data-act="dongItemAdmin">⚙ 항목 관리 · 관리자</button></div>' : '') +
       '<p class="dong-guide">동을 누르면 라인별 현황이 나옵니다.</p><div class="dong-grid">' + buildings.map((b) => {
       return '<button type="button" class="dong-card" data-dong="' + esc(b.name) + '">' +
         '<span class="dong-name">' + esc(b.name) + '</span>' +
@@ -3118,6 +3121,7 @@ function renderDongView(folder){
   const scTop = el.scrollTop; // v82: 다시 그려도 스크롤 위치 유지
   const roofTxt = DONG_ROOF[sel.name] || '';
   /* v85: 옥상 아이콘 높이차에 쓸 라인별 최고층을 이 동의 라인 문서에서 모은다 (예: {'12': 20, '34': 21}) */
+  applyOwnerVisibility(); // v87: 관리자 전용 노출 갱신
   const roofFloors = {};
   if (roofTxt) sel.lines.forEach((x) => {
     if (!x.doc) return;
@@ -3198,6 +3202,7 @@ async function addDongFlow(){
 }
 
 function renderDongItems(w){
+  applyOwnerVisibility(); // v87: 동별 현황 항목 관리 버튼은 권민철일 때만
   const items = dongItems();
   $('#dongItemsSummary').textContent = dongFilledCount(w) + '/' + items.length + ' 채움';
   $('#dongItemsGrid').innerHTML = items.map((it) => {
@@ -3229,7 +3234,7 @@ function renderDongItems(w){
     const canEdit = isAdminUnlocked();
     ta.readOnly = !canEdit;
     ta.placeholder = canEdit ? sel.name + ' 내용을 적어 주세요' : '관리자만 수정할 수 있어요';
-    $('#dongItemEditBtn').hidden = canEdit;
+    $('#dongItemEditBtn').hidden = canEdit || !isOwnerUser(); // v87: 관리자 전용 — 권민철일 때만
     $('#dongItemAttachNote').textContent = canEdit
       ? '사진·파일은 아래에서 올리면 이 항목 안에 들어갑니다.'
       : '보기 전용이에요. 수정하려면 관리자 확인이 필요해요.';
@@ -3241,7 +3246,7 @@ function renderDongItems(w){
       const sp = dongItemPhotos(w, 'water:' + sb.id).length, sn = dongItemPdfs(w, 'water:' + sb.id).length;
       const st = [sp ? '사진 ' + sp + '장' : '', sn ? 'PDF ' + sn + '개' : ''].filter(Boolean).join(' · ') || '비어 있음';
       return '<button type="button" class="dong-sub' + ((sp || sn) ? ' filled' : '') + (S.dongSubSel === sb.id ? ' selected' : '') + '" data-dong-sub="' + esc(sb.id) + '">' + esc(sb.name) + '<small>' + st + '</small></button>';
-    }).join('') + (isAdminUnlocked() ? '<button type="button" class="dong-sub" data-dong-sub-add="1">＋ 게시판 추가<small>관리자 · 길게 눌러 이름 변경·삭제</small></button>' : '');
+    }).join('') + ((isAdminUnlocked() && isOwnerUser()) ? '<button type="button" class="dong-sub" data-dong-sub-add="1">＋ 게시판 추가<small>관리자 · 길게 눌러 이름 변경·삭제</small></button>' : '');
   } else subsEl.hidden = true;
   const showAttach = !!sel && (sel.id !== 'water' || !!S.dongSubSel);
   $('#secPhotos').hidden = !showAttach;
@@ -3273,7 +3278,7 @@ function selectDongSub(subId){
   }
 }
 async function addDongSub(){
-  if (!isAdminUnlocked()) return;
+  if (!isAdminUnlocked() || !isOwnerUser()) return;
   const v = await confirmModal({ title: '게시판 추가', message: '예: 59㎡ 도면, 84A 도면', input: { value: '', placeholder: '게시판 이름' }, okLabel: '추가' });
   const name = String(v || '').trim(); if (!name) return;
   S.dongSubs = dongSubs().concat([{ id: 's' + Date.now().toString(36), name: name.slice(0, 20) }]);
@@ -3281,7 +3286,7 @@ async function addDongSub(){
   const w = activeWork(); if (w) renderDongItems(w);
 }
 async function editDongSub(subId){
-  if (!isAdminUnlocked()) return;
+  if (!isAdminUnlocked() || !isOwnerUser()) return;
   const sb = dongSubs().find((x) => x.id === subId);
   if (!sb) { showToast('평형 게시판은 면적에 맞춰 자동 생성돼요', 2800); return; }
   const v = await confirmModal({ title: '게시판 이름 변경', message: '이름을 비우고 확인하면 게시판이 삭제돼요. 올린 도면은 남아 있어요.', input: { value: sb.name, placeholder: '게시판 이름' }, okLabel: '확인' });
@@ -3316,6 +3321,7 @@ function renameDongItem(itemId){
   requestDongItemAdmin();
 }
 function requestDongItemAdmin(){
+  if (!isOwnerUser()) return; // v87: 관리자 전용 메뉴는 권민철일 때만 열린다
   if (isAdminUnlocked()) { openDongItemModal(); return; }
   S.adminPending = 'dongItems';
   $('#adminPin').value = ''; $('#adminErr').hidden = true;
@@ -3360,6 +3366,7 @@ function addDongItemFromForm(){
 }
 
 function renderHome(){
+  applyOwnerVisibility(); // v87: 게시판 관리·관리자 전용 문구는 권민철일 때만
   const vis = visibleFolders();
   const total = S.works.filter((w) => w.archived !== true).length;
   $('#homeSub').textContent = '게시판 ' + vis.length + '개 · 글 ' + total + '건';
@@ -3548,8 +3555,30 @@ async function verifyAdminPin(pin){
   return adminPinFallback(v) === ADMIN_PIN_FALLBACK;
 }
 function isAdminUnlocked(){ return ssGet(ADMIN_SESSION_KEY) === '1'; }
+/* v87: 관리자 전용 메뉴는 사용자 이름이 '권민철'일 때만 화면에 보인다.
+   노출만 제어하고, 실제 잠금은 기존 관리자 PIN 확인(isAdminUnlocked)을 그대로 거친다. */
+function isOwnerUser(){ return String(S.userName || '').trim() === '권민철'; }
+function applyOwnerVisibility(){
+  const owner = isOwnerUser();
+  const hm = document.querySelector('.home-manage'); if (hm) hm.hidden = !owner;
+  const md = $('#manageDetails');
+  if (md) {
+    md.hidden = !owner;
+    if (!owner) {
+      if (md.open) md.open = false;
+      if (S.showArchived) { S.showArchived = false; const cb = $('#showArchived'); if (cb) cb.checked = false; }
+    }
+  }
+  const dimb = $('#dongItemManageBtn'); if (dimb) dimb.hidden = !owner;
+  const dar = document.querySelector('.dong-admin-row'); if (dar) dar.hidden = !owner;
+  if (!owner) {
+    const aeb = $('#adminEditBtn'); if (aeb) aeb.hidden = true;
+    const dieb = $('#dongItemEditBtn'); if (dieb) dieb.hidden = true;
+  }
+}
 function canEditWork(w){ return isAdminUnlocked() || !!(w && ((S.myNewIds && S.myNewIds[w.id]) || (S.userName && w.createdBy === S.userName))); }
 function requestFolderAdmin(withNew){
+  if (!isOwnerUser()) return; // v87: 관리자 전용 메뉴는 권민철일 때만 열린다
   if (isAdminUnlocked()) { openFolderModal(!!withNew); return; }
   S.adminPending = null;
   S.adminPendingWithNew = !!withNew;
@@ -3816,7 +3845,7 @@ function renderDetailState(){
   ['#dTitle', '#dLocation', '#dNote'].forEach((sel) => { const el = $(sel); if (el) el.readOnly = !canEdit; });
   const df = $('#dFolder'); if (df) df.disabled = !canEdit;
   $('#archiveBtn').hidden = arch || !canEdit;
-  $('#adminEditBtn').hidden = canEdit;
+  $('#adminEditBtn').hidden = canEdit || !isOwnerUser(); // v87: 관리자 수정 버튼도 권민철일 때만
   $('#restoreBtn').hidden = !arch;
   $('#archiveDesc').textContent = arch
     ? '지금은 목록에 보이지 않는 삭제 상태입니다. ‘복구하기’를 누르면 목록에 다시 나타나고 팀원도 볼 수 있어요.'
@@ -5534,6 +5563,7 @@ function wireEvents(){
   });
   const dieb = $('#dongItemEditBtn');
   if (dieb) dieb.addEventListener('click', () => {
+    if (!isOwnerUser()) return; // v87
     S.adminPending = 'dongItemEdit';
     $('#adminPin').value = ''; $('#adminErr').hidden = true;
     $('#adminBack').hidden = false;
@@ -5726,6 +5756,7 @@ function wireEvents(){
   $('#tdAiClose').addEventListener('click', closeTodoAi);
   $('#archiveBtn').addEventListener('click', archiveActiveWork);
   $('#adminEditBtn').addEventListener('click', () => {
+    if (!isOwnerUser()) return; // v87
     S.adminPending = 'detailEdit';
     $('#adminPin').value = ''; $('#adminErr').hidden = true;
     $('#adminBack').hidden = false;
@@ -5877,6 +5908,7 @@ async function boot(){
   const hq = lsGet(LS.hq);
   $('#hqPhoto').checked = (hq === '1');
   renderUserName();
+  applyOwnerVisibility(); // v87: 처음 열 때 이름(권민철 여부)에 맞춰 관리자 전용 메뉴 노출
   wireEvents();
   const cfg = (window.FIREBASE_CONFIG || {});
   const pin = cfg.accessPin == null ? '' : String(cfg.accessPin).trim();
