@@ -600,12 +600,13 @@ svg{flex:none;}
 .dong-head{position:sticky;top:var(--bar-h);z-index:12;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line-soft);}
 .dong-back{flex:none;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15.5px;font-weight:800;color:var(--accent);}
 .dong-head-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;}
-.dong-roof{font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.35;}
+.dong-roof{font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.35;min-width:0;overflow-wrap:anywhere;}
 .dong-roof.ok{color:var(--accent-strong);}
 /* v83: 옥상 텍스트 오른쪽 라인 연결 미니 아이콘 — 라인 블록 + 초록 ↔(연결) / 빨간 ×(막힘) */
-.dong-roof-group{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;}
-.roof-ic{flex:none;display:inline-flex;align-items:center;line-height:0;}
-.roof-ic svg{display:block;width:auto;}
+/* v84: 좁은 화면·큰 글꼴에서도 옥상 문구와 아이콘이 화면 밖으로 잘리지 않게 줄바꿈 허용 */
+.dong-roof-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;max-width:100%;min-width:0;}
+.roof-ic{flex:none;display:inline-flex;align-items:center;line-height:0;max-width:100%;}
+.roof-ic svg{display:block;width:auto;max-width:100%;height:auto;}
 /* v82: 라인 카드 = 통째로 누르는 버튼 — [전등][전열] 도면 버튼 줄 제거, 카드 어디를 눌러도 라인 상세가 열림 */
 .line-cards{display:flex;flex-direction:column;gap:10px;padding:12px 14px 18px;}
 .work-row.line-card{display:block;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 1px 2px rgba(20,30,25,.04);text-align:left;}
@@ -613,11 +614,13 @@ svg{flex:none;}
 .work-row.line-card:active{transform:scale(.99);background:var(--accent-tint);}
 .work-row.line-card.is-active{border-color:var(--accent-line);background:var(--accent-tint);box-shadow:inset 3px 0 0 var(--accent),0 1px 2px rgba(20,30,25,.04);}
 .line-head-row{display:flex;align-items:center;gap:8px;}
+.line-head-main{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;flex:1 1 auto;min-width:0;}
 .line-title{font-size:20px;font-weight:900;line-height:1.3;letter-spacing:-0.02em;color:var(--ink);word-break:keep-all;}
+/* v84: 라인명 옆 층수 배지 — '저층 • 고층 구분' 항목에서 저층 시작~고층 끝만 뽑아 작은 알약 배지로 */
+.line-floor{flex:none;display:inline-flex;align-items:center;padding:3px 9px 2px;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-tint);color:var(--accent-strong);font-size:13.5px;font-weight:800;line-height:1.2;letter-spacing:-0.01em;white-space:nowrap;font-variant-numeric:tabular-nums;}
 .line-go{margin-left:auto;flex:none;font-size:24px;font-weight:800;line-height:1;color:var(--accent);}
 .line-area{display:block;margin-top:4px;font-size:15px;line-height:1.45;font-weight:700;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere;}
 .line-empty-tag{display:block;margin-top:5px;font-size:14px;font-weight:700;color:var(--muted);word-break:keep-all;}
-.line-stats{display:block;margin-top:5px;font-size:14px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;}
 @media (max-width:899px){
   .line-cards{padding:10px 12px 16px;gap:9px;}
   .work-row.line-card{padding:14px 14px;}
@@ -2988,6 +2991,35 @@ function dongLineInfo(line, areas, docAreaText){
     rawText: extras.join(' · ')
   };
 }
+/* v84: 라인 카드 층수 배지 — '저층 • 고층 구분' 항목(현재 id: elevator)의 값에서
+   저층 시작~고층 끝 숫자를 모아 가장 낮은 층~가장 높은 층 한 값으로 줄인다. 예: '1~20층'
+   · 호수마다 달라도 min~max 하나로만 보여 카드가 지저분해지지 않게 한다.
+   · 항목 값이 비어 있으면 빈 배지를 띄우지 않는다. */
+function dongFloorItemId(){
+  const items = dongItems();
+  const byName = items.find((it) => /저층|고층/.test(it.name || ''));
+  if (byName) return byName.id;
+  return items.some((it) => it.id === 'elevator') ? 'elevator' : '';
+}
+function dongFloorRange(text){
+  const s = String(text || '');
+  const nums = [];
+  const re = /(\d+)\s*(?:[~∼-]\s*(\d+))?\s*층/g;
+  let m;
+  while ((m = re.exec(s))) {
+    nums.push(parseInt(m[1], 10));
+    if (m[2]) nums.push(parseInt(m[2], 10));
+  }
+  if (!nums.length) return { short: '', raw: '' };
+  const lo = Math.min.apply(null, nums), hi = Math.max.apply(null, nums);
+  return { short: (lo === hi ? String(hi) : lo + '~' + hi) + '층', raw: s.trim() };
+}
+function dongLineFloor(w){
+  if (!w) return { short: '', raw: '' };
+  const id = dongFloorItemId();
+  if (!id) return { short: '', raw: '' };
+  return dongFloorRange(dongItemValue(w, id));
+}
 function renderDongView(folder){
   $('#folderMeta').hidden = false;
   $('#workList').hidden = false;
@@ -3029,17 +3061,17 @@ function renderDongView(folder){
       const go = '<span class="line-go" aria-hidden="true">›</span>';
       if (!w) {
         return '<button type="button" class="work-row line-card" data-seed-dong="' + esc(sel.name) + '" data-seed-line="' + esc(x.name) + '">' +
-          '<span class="line-head-row"><span class="line-title">' + esc(x.name) + '</span>' + go + '</span>' +
+          '<span class="line-head-row"><span class="line-head-main"><span class="line-title">' + esc(x.name) + '</span></span>' + go + '</span>' +
           (area ? '<span class="line-area">면적: ' + esc(area) + '</span>' : '') +
           '<span class="line-empty-tag">아직 안 채움 — 눌러서 시작하기</span></button>';
       }
-      const pc = Number(w.photoCount) || 0, pn = pdfCountOf(w);
-      const stats = [pc ? '사진 ' + pc + '장' : '', pn ? 'PDF ' + pn + '개' : ''].filter(Boolean).join(' · ');
+      /* v84: 라인 카드에서 사진/PDF 개수(사진 N장 · PDF N개) 줄 제거 — 개수는 라인 상세에서만 본다 */
+      const floor = dongLineFloor(w);
+      const floorBadge = floor.short ? '<span class="line-floor" title="저층·고층 구분: ' + esc(floor.raw) + '">' + esc(floor.short) + '</span>' : '';
       const active = w.id === S.activeId;
       return '<button type="button" class="work-row line-card' + (active ? ' is-active' : '') + '" data-work="' + esc(w.id) + '" aria-current="' + (active ? 'true' : 'false') + '">' +
-        '<span class="line-head-row"><span class="line-title">' + esc(x.name) + '</span>' + go + '</span>' +
-        (area ? '<span class="line-area">면적: ' + esc(area) + '</span>' : '') +
-        (stats ? '<span class="line-stats">' + stats + '</span>' : '') + '</button>';
+        '<span class="line-head-row"><span class="line-head-main"><span class="line-title">' + esc(x.name) + '</span>' + floorBadge + '</span>' + go + '</span>' +
+        (area ? '<span class="line-area">면적: ' + esc(area) + '</span>' : '') + '</button>';
     }).join('') + '</div>';
   if (el.scrollTop !== scTop) el.scrollTop = scTop;
 }
