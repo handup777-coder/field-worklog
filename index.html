@@ -32,7 +32,7 @@
   --amber-tint:#f7ecd2;
   --amber-line:#e0c98a;
   --radius:10px;
-  --bar-h:58px;
+  --bar-h:52px;
   --sans:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
   --mono:"Cascadia Mono","SF Mono",Consolas,ui-monospace,Menlo,monospace;
 }
@@ -72,11 +72,11 @@ svg{flex:none;}
 .list-pane,.detail-pane{display:block;min-width:0;}
 
 /* ── list pane ──────────────────────────── */
-.list-head{padding:12px 14px 0;}
-.search-wrap{display:flex;align-items:center;gap:8px;height:52px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);}
+.list-head{padding:8px 14px 0;}
+.search-wrap{display:flex;align-items:center;gap:8px;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);}
 .search-wrap:focus-within{border-color:var(--accent);}
 .search-wrap svg{width:20px;height:20px;color:var(--muted);}
-.search-wrap input{flex:1;min-width:0;height:46px;border:0;background:transparent;font-size:16px;outline:none;}
+.search-wrap input{flex:1;min-width:0;height:42px;border:0;background:transparent;font-size:16px;outline:none;}
 .search-wrap input::placeholder{color:var(--muted-2);}
 .search-wrap input::-webkit-search-cancel-button{-webkit-appearance:none;}
 .cat-tabs{display:flex;align-items:stretch;gap:2px;margin-top:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line-soft);}
@@ -84,7 +84,7 @@ svg{flex:none;}
 .cat-tab{flex:none;height:48px;padding:0 11px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:transparent;font-size:15.5px;font-weight:600;color:var(--muted);white-space:nowrap;}
 .cat-tab:first-child{padding-left:4px;}
 .cat-tab.is-on{color:var(--ink);font-weight:800;border-bottom-color:var(--accent);}
-.list-meta{display:flex;flex-direction:column;gap:8px;padding:12px 14px 12px;}
+.list-meta{display:flex;flex-direction:column;gap:8px;padding:8px 14px 10px;}
 .list-meta-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
 .list-count{font-size:15px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;}
 .autosave-inline{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;}
@@ -148,10 +148,6 @@ svg{flex:none;}
 .empty-kicker{font-size:14px;font-weight:800;color:var(--accent);letter-spacing:0.02em;}
 .empty-inner h2{margin-top:8px;font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1.2;}
 .empty-desc{margin-top:10px;font-size:16px;line-height:1.65;color:var(--ink-2);word-break:keep-all;}
-.empty-stats{display:flex;gap:24px;margin-top:22px;}
-.empty-stats > div{flex:1;padding-top:10px;border-top:1px solid var(--line);}
-.empty-stats dt{font-size:14px;color:var(--muted);}
-.empty-stats dd{margin-top:2px;font-family:var(--mono);font-size:26px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;}
 .empty-hint{margin-top:20px;font-size:15px;color:var(--muted);word-break:keep-all;}
 .empty-hint strong{color:var(--ink-2);}
 
@@ -322,8 +318,8 @@ svg{flex:none;}
 .danger-zone{margin-top:20px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);}
 .danger-desc{font-size:14px;line-height:1.55;color:var(--muted);word-break:keep-all;}
 .danger-actions{display:flex;gap:8px;margin-top:10px;}
-.btn-archive{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 18px;border:1.5px solid #d8a49c;border-radius:10px;background:#fff6f4;font-size:16px;font-weight:800;color:var(--danger);}
-.btn-archive:hover{background:var(--danger-tint);}
+.btn-archive{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:transparent;font-size:15.5px;font-weight:700;color:var(--muted);}
+.btn-archive:hover,.btn-archive:focus-visible{border-color:#d8a49c;background:var(--danger-tint);color:var(--danger);}
 .btn-restore{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:16px;font-weight:800;}
 
 /* ── modal ──────────────────────────────── */
@@ -407,15 +403,14 @@ svg{flex:none;}
 .lock-err{margin-top:10px;font-size:15px;color:var(--danger);font-weight:700;}
 
 /* ── v6: 홈 폴더 화면 ───────────────────── */
-.home-view{padding:12px 14px 6px;}
+.home-view{padding:8px 14px 6px;}
 .home-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
-.home-title{font-size:21px;font-weight:800;letter-spacing:-0.02em;}
-.home-sub{margin-top:2px;font-size:14px;color:var(--muted);}
-.btn-folder-manage{height:46px;padding:0 11px;font-size:14.5px;flex:none;}
+.home-title{font-size:20px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;}
+.btn-folder-manage{height:44px;padding:0 11px;font-size:14.5px;flex:none;}
 .home-manage{display:flex;flex-direction:column;align-items:flex-end;flex:none;}
 .admin-hint{margin-top:2px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.01em;}
 .admin-err{margin-top:8px;font-size:14.5px;font-weight:700;line-height:1.5;color:var(--danger);word-break:keep-all;}
-.folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
 .folder-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:84px;padding:16px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;}
 .folder-card:hover{border-color:var(--accent-line);background:#fff;}
 .folder-card:active{transform:scale(.985);}
@@ -424,10 +419,9 @@ svg{flex:none;}
 .folder-card[data-todo="1"] .folder-ic{background:var(--accent-tint);color:var(--accent-strong);}
 .folder-name{font-size:clamp(25px,9vw,38px);white-space:nowrap;font-weight:800;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
 .folder-foot{display:flex;align-items:center;gap:6px;margin-top:auto;width:100%;}
-.folder-count{margin-left:auto;font-size:14.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
 
-.folder-top{display:flex;align-items:center;gap:4px;padding:4px 10px 0 6px;min-height:54px;}
-.folder-back{display:inline-flex;align-items:center;gap:1px;height:48px;padding:0 8px 0 4px;border:0;border-radius:8px;background:transparent;font-size:16px;font-weight:800;color:var(--accent);flex:none;}
+.folder-top{display:flex;align-items:center;gap:4px;padding:2px 10px 0 6px;min-height:48px;}
+.folder-back{display:inline-flex;align-items:center;gap:1px;height:44px;padding:0 8px 0 4px;border:0;border-radius:8px;background:transparent;font-size:16px;font-weight:800;color:var(--accent);flex:none;}
 .folder-back svg{width:21px;height:21px;}
 .folder-back:hover{background:var(--accent-tint);}
 .folder-top-title{display:flex;align-items:center;gap:5px;min-width:0;margin-left:2px;}
@@ -709,8 +703,8 @@ svg{flex:none;}
 
 /* ── v11: 모바일 상단 헤더 2줄 배치 — 앱 이름이 한 글자도 잘리지 않게 ── */
 @media (max-width:899px){
-  :root{--bar-h:92px;}
-  .topbar{height:auto;flex-wrap:wrap;align-items:center;row-gap:4px;padding:8px 12px;}
+  :root{--bar-h:86px;}
+  .topbar{height:auto;flex-wrap:wrap;align-items:center;row-gap:2px;padding:6px 12px;}
   .brand{width:100%;}
   .brand-name{font-size:18px;line-height:1.25;overflow:visible;text-overflow:clip;}
   .topbar-right{width:100%;margin-left:0;justify-content:space-between;}
@@ -724,9 +718,9 @@ svg{flex:none;}
   .brand-name{font-size:17.5px;}
   .layout{display:grid;grid-template-columns:392px minmax(0,1fr);height:calc(100dvh - var(--bar-h));}
   .list-pane{display:flex;flex-direction:column;min-height:0;overflow:hidden;border-right:1px solid var(--line);}
-  .list-head{padding:14px 16px 0;flex:none;}
-  .list-meta{padding:12px 16px;}
-  .home-view{flex:1;min-height:0;overflow-y:auto;padding:12px 16px 10px;}
+  .list-head{padding:10px 16px 0;flex:none;}
+  .list-meta{padding:8px 16px 10px;}
+  .home-view{flex:1;min-height:0;overflow-y:auto;padding:8px 16px 10px;}
   .folder-view{flex:1;min-height:0;display:flex;flex-direction:column;}
   .folder-top{padding-left:10px;}
   .work-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;}
@@ -753,10 +747,9 @@ svg{flex:none;}
 .pdf-btn-wrap{display:flex;flex-direction:column;gap:4px}.pdf-btn-wrap .pdf-btn{flex:1}.pdf-btn-actions{display:flex;gap:4px}.pdf-btn-actions button{flex:1;min-height:34px;border:1.5px solid var(--line,#d8d2c4);border-radius:10px;background:var(--card,#fff);color:inherit;font-weight:800;font-size:14px}.pdf-highlight{outline:4px solid #e53935!important;outline-offset:2px}
 
 /* ── v89: 미학 · 편의성 전면 개선 ─────────────────────────── */
-/* 홈 게시판 6개: 가운데 정렬 + 균형 있는 글자 크기 + 작은 글 건수 */
-.folder-card{align-items:center;justify-content:center;text-align:center;padding:16px 12px 14px;gap:5px;min-height:96px;}
+/* 홈 게시판 6개: 가운데 정렬 + 균형 있는 글자 크기 (v90: 건수 대신 작은 아이콘) */
+.folder-card{align-items:center;justify-content:center;text-align:center;padding:12px 12px 11px;gap:5px;min-height:88px;}
 .folder-name{font-size:clamp(22px,7vw,29px);line-height:1.25;}
-.folder-card .folder-count{margin-left:0;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0;line-height:1.3;}
 @media (min-width:1120px){.folder-name{font-size:30px;}}
 
 /* 세대 도면 카드 안 4개 버튼: '도면' 중복 제거 + 한 줄 알약 */
@@ -878,6 +871,73 @@ svg{flex:none;}
   .cv-zoom{display:flex;}
 }
 @media (max-width:899px){.cv-bottom{display:none;}}
+
+/* ── v90: 홈 요약·아이콘·삭제 버튼 경량화·세대 도면 바로 열기 ─────────── */
+/* 홈 게시판 카드: 건수 대신 작은 아이콘 */
+.folder-ic-sm{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--accent-tint);font-size:18px;line-height:1;flex:none;}
+.folder-card[data-kind="doc"] .folder-ic-sm{background:var(--amber-tint);}
+@media (min-width:1120px){.folder-card{min-height:92px;}}
+
+/* 홈 아래 요약: 미완료 할 일 · 최근 글 */
+.home-summary{display:flex;flex-direction:column;gap:14px;margin-top:16px;}
+.home-summary[hidden]{display:none;}
+.home-sec{display:flex;flex-direction:column;gap:6px;}
+.home-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;}
+.home-sec-title{font-size:15px;font-weight:800;letter-spacing:-0.01em;color:var(--ink-2);}
+.home-sec-more{display:inline-flex;align-items:center;height:36px;padding:0 8px;margin-right:-6px;border:0;border-radius:8px;background:transparent;font-size:13.5px;font-weight:800;color:var(--accent);white-space:nowrap;}
+.home-sec-more:hover{background:var(--accent-tint);}
+.home-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;}
+.home-row{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:10px 14px 11px;border:0;border-top:1px solid var(--line-soft);border-radius:0;background:transparent;text-align:left;}
+.home-row:first-child{border-top:0;}
+.home-row:hover{background:rgba(29,74,57,.045);}
+.home-row-top{display:flex;align-items:center;gap:8px;width:100%;}
+.home-row-cat{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid var(--accent-line);background:var(--accent-tint);font-size:12px;font-weight:800;color:var(--accent-strong);white-space:nowrap;}
+.home-row-cat[data-kind="doc"]{border-color:var(--amber-line);background:var(--amber-tint);color:var(--amber);}
+.home-row-date{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.home-row-title{font-size:16px;font-weight:800;line-height:1.35;letter-spacing:-0.015em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.home-row.todo{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 8px;}
+.home-row.todo .home-row-title{flex:1 1 auto;min-width:0;-webkit-line-clamp:1;}
+.home-row.todo .todo-when{flex:none;}
+
+/* 삭제 버튼 무게 낮추기 */
+.todo-side .mini.danger{color:var(--muted);font-weight:600;}
+.todo-side .mini.danger:hover,.todo-side .mini.danger:focus-visible{color:var(--danger);background:var(--danger-tint);}
+
+/* 세대 도면 카드 알약 = 바로 열기 버튼 */
+.dong-thumb[data-dong-dwg-open]{cursor:pointer;font-family:inherit;}
+.dong-thumb[data-dong-dwg-open]:hover{border-color:var(--accent);}
+.dong-item[role="button"]{cursor:pointer;}
+
+/* 도면 목록 시트: 도면 옆 공유 버튼 */
+.dwg-sheet-row{display:flex;align-items:stretch;gap:6px;margin-top:8px;}
+.dwg-sheet-row .dwg-sheet-btn{flex:1;min-width:0;margin-top:0;}
+.dwg-sheet-share{flex:none;min-width:64px;min-height:54px;padding:0 12px;border:1.5px solid var(--accent-line);border-radius:12px;background:var(--accent-tint);color:var(--accent-strong);font-size:15px;font-weight:800;}
+.dwg-sheet-share:hover{background:#cfdfd6;}
+
+/* 전열 회로 뷰어 상단 액션 바: PDF/공유/인쇄/닫기 — 390px에서도 한 줄 유지 */
+.cv-pdf-short{display:none;}
+@media (max-width:520px){
+  .cv-top{gap:4px;padding:5px 6px 2px 8px;}
+  .cv-pdf-long{display:none;}
+  .cv-pdf-short{display:inline;}
+  .cv-close,.cv-pdf{height:38px;padding:0 9px;font-size:13px;}
+  .cv-title{font-size:13px;}
+}
+
+.cv-tabs-row{display:flex;align-items:center;gap:5px;}
+.cv-tabs-row .cv-tabs{flex:1 1 auto;min-width:0;padding:0;}
+.cv-bundle{flex:none;min-height:38px;padding:4px 9px;border:1.5px solid rgba(255,255,255,.45);border-radius:9px;background:rgba(255,255,255,.12);color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap;}
+.cv-bundle:hover{background:rgba(255,255,255,.22);}
+.cv-bundle:disabled{opacity:.7;}
+
+/* PDF 공유 준비 시트 */
+.share-sheet-back{position:fixed;inset:0;z-index:140;background:rgba(10,14,11,.5);display:flex;align-items:flex-end;justify-content:center;}
+.share-sheet{width:100%;max-width:560px;background:var(--surface);border-radius:18px 18px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;}
+.share-sheet-title{font-size:18px;font-weight:900;letter-spacing:-0.01em;color:var(--ink);}
+.share-sheet-desc{font-size:14.5px;line-height:1.5;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+.share-sheet-go{width:100%;height:54px;font-size:18px;border-radius:12px;box-shadow:0 6px 16px rgba(29,74,57,.22);margin-top:6px;}
+.share-sheet-close{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;background:transparent;font-size:16px;font-weight:800;color:var(--ink);}
+@media (min-width:600px){.share-sheet-back{align-items:center;padding:20px;}.share-sheet{border-radius:16px;}}
 </style>
 </head>
 <body>
@@ -922,7 +982,6 @@ svg{flex:none;}
         <div class="home-top">
           <div>
             <h2 class="home-title">게시판</h2>
-            <p class="home-sub" id="homeSub"></p>
           </div>
           <div class="home-manage" hidden>
             <button type="button" class="btn-line btn-folder-manage" id="folderManageBtn">📋 게시판 관리</button>
@@ -930,6 +989,7 @@ svg{flex:none;}
           </div>
         </div>
         <div class="folder-grid" id="folderGrid"></div>
+        <div class="home-summary" id="homeSummary" hidden></div>
       </div>
 
       <div class="folder-view" id="folderView" hidden>
@@ -989,10 +1049,6 @@ svg{flex:none;}
           <p class="empty-kicker">강서 힐스테이트 설비노트</p>
           <h2>게시판을 고르고 글을 보세요</h2>
           <p class="empty-desc">왼쪽 <b>게시판</b>을 누르면 그 안의 글이 열립니다. 어느 게시판이든 글·사진과 함께 안내문·도면 PDF도 올릴 수 있습니다.</p>
-          <dl class="empty-stats">
-            <div><dt>전체 글</dt><dd id="statWorks">0</dd></div>
-            <div><dt>게시판</dt><dd id="statFolders">0</dd></div>
-          </dl>
           <p class="empty-hint">새 글은 왼쪽 <strong>게시판 안</strong>의 <strong>＋ 새 글 올리기</strong> 버튼으로 시작합니다.</p>
         </div>
       </div>
@@ -1278,16 +1334,20 @@ svg{flex:none;}
 <div class="cv" id="circuitViewer" hidden role="dialog" aria-modal="true" aria-label="전열 회로 뷰어">
   <div class="cv-top">
     <div class="cv-title" id="cvTitle"></div>
-    <a class="cv-pdf" id="cvPdf" target="_blank" rel="noopener">PDF로 열기</a>
+    <a class="cv-pdf" id="cvPdf" target="_blank" rel="noopener"><span class="cv-pdf-long">PDF로 열기</span><span class="cv-pdf-short">PDF</span></a>
     <button type="button" class="cv-close" id="cvShare">공유</button>
+    <button type="button" class="cv-close" id="cvPrint">인쇄</button>
     <button type="button" class="cv-close" id="cvClose">닫기</button>
   </div>
-  <div class="cv-tabs" id="cvTabs" hidden></div>
+  <div class="cv-tabs-row" id="cvTabsRow" hidden>
+    <div class="cv-tabs" id="cvTabs"></div>
+    <button type="button" class="cv-bundle" id="cvBundle">묶음 PDF</button>
+  </div>
   <div class="cv-btns" id="cvBtns"></div>
   <div class="cv-info-bar"><span class="cv-info" id="cvInfo"></span></div>
   <div class="cv-stage" id="cvStage">
     <div class="cv-canvas" id="cvCanvas">
-      <img id="cvImg" alt="전열 도면">
+      <img id="cvImg" alt="전열 도면" crossorigin="anonymous">
       <svg id="cvSvg" preserveAspectRatio="none" aria-hidden="true">
         <path id="cvUnder" fill="none" stroke="#00e676" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" style="mix-blend-mode:multiply"></path>
         <path id="cvOver" fill="none" stroke="none" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -1309,6 +1369,14 @@ svg{flex:none;}
 <div class="dwg-sheet-back" id="dwgSheetBack" hidden><div class="dwg-sheet" role="dialog" aria-modal="true" aria-label="도면 목록">
   <h3 id="dwgSheetTitle"></h3><div id="dwgSheetList"></div>
   <button type="button" class="dwg-sheet-close" id="dwgSheetClose">닫기</button>
+</div></div>
+
+<!-- v90: PDF 공유 준비 시트 — fetch 뒤 사용자 제스처가 만료되면 여기서 한 번 더 눌러 바로 공유 -->
+<div class="share-sheet-back" id="shareSheetBack" hidden><div class="share-sheet" role="dialog" aria-modal="true" aria-labelledby="shareSheetTitle">
+  <strong class="share-sheet-title" id="shareSheetTitle">PDF 준비됐어요</strong>
+  <p class="share-sheet-desc" id="shareSheetDesc"></p>
+  <button type="button" class="btn-primary share-sheet-go" id="shareSheetGo">공유하기</button>
+  <button type="button" class="share-sheet-close" id="shareSheetClose">닫기</button>
 </div></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -2900,6 +2968,14 @@ function dwgSubShort(name){
   const s = String(name || '').replace(/\s*도면\s*$/, '').trim();
   return s || String(name || '');
 }
+/* v90: 평형 도면 알약(전등 -l · 전열 -h)이면 바로 열 수 있게 평형·종류를 읽어 냅니다. */
+function dongSubDwgInfo(sb){
+  const m = /-([lh])$/.exec(String((sb && sb.id) || ''));
+  if (!m) return null;
+  const types = dwgTypesFromText(sb && sb.name);
+  if (!types.length) return null;
+  return { type: types[0], kind: m[1] };
+}
 /* v89: 옥상 연결 문구에 상태 색 — '불가'는 부드러운 빨강, '가능'은 초록 */
 function dongRoofTextHtml(spec){
   return esc(spec).replace(/(이동\s*)?불가/g, (m) => '<span class="roof-bad">' + m + '</span>')
@@ -2910,7 +2986,10 @@ function showDwgSheet(title, pdfs){
   dwgSheetPdfs = pdfs;
   $('#dwgSheetTitle').textContent = title;
   $('#dwgSheetList').innerHTML = pdfs.map((p, i) =>
-    '<button type="button" class="dwg-sheet-btn" data-dwg-sheet="' + i + '">' + esc(dwgVariantLabel(p.name)) + '</button>').join('');
+    '<div class="dwg-sheet-row">' +
+      '<button type="button" class="dwg-sheet-btn" data-dwg-sheet="' + i + '">' + esc(dwgVariantLabel(p.name)) + '</button>' +
+      (p.url ? '<button type="button" class="dwg-sheet-share" data-dwg-sheet-share="' + i + '" aria-label="' + esc(dwgVariantLabel(p.name) + ' 공유') + '">공유</button>' : '') +
+    '</div>').join('');
   $('#dwgSheetBack').hidden = false;
   document.body.classList.add('no-scroll');
 }
@@ -2927,6 +3006,12 @@ async function openDrawing(type, kind, workId){
     const pick = pdfs.find((p) => circuitDrawingFor(p)) || pdfs[0];
     const d = circuitDrawingFor(pick);
     if (d) { openCircuitViewer(pick, d, pdfs); return; }
+  }
+  // v90: 일반 PDF(전등 등) — 1개면 바로 새 탭으로 열고, 여러 개면 도면별 열기·공유가 있는 목록 시트를 바로 띄웁니다.
+  if (pdfs.length === 1 && pdfs[0].url) {
+    let win = null;
+    try { win = window.open(pdfs[0].url, '_blank'); } catch (e) {}
+    if (win) { try { win.opener = null; } catch (e) {} return; }
   }
   showDwgSheet(type + ' ' + kindName + ' 도면', pdfs);
 }
@@ -3391,16 +3476,23 @@ function renderDongItems(w){
     const isAreaItem = it.id === 'area' || /면적/.test(String(it.name || ''));
     const mech = isAreaItem ? dongMechOf(w) : '';
     const elevRows = (v && isDongElevItem(it)) ? dongElevRows(v) : null; // v88
-    return '<button type="button" class="dong-item' + (filled ? ' filled' : '') + (S.dongItemSel === it.id ? ' selected' : '') + '" data-dong-item="' + esc(it.id) + '">' +
+    // v90: 세대 도면 카드는 안에 알약 버튼(바로 열기)을 둬야 해서 div(role=button)로 만듭니다.
+    const isWaterCard = it.id === 'water';
+    const tag = isWaterCard ? 'div' : 'button';
+    const tagAttr = isWaterCard ? ' role="button" tabindex="0"' : ' type="button"';
+    return '<' + tag + tagAttr + ' class="dong-item' + (filled ? ' filled' : '') + (S.dongItemSel === it.id ? ' selected' : '') + '" data-dong-item="' + esc(it.id) + '">' +
       '<span class="dong-item-head"><span class="dong-item-name">' + esc(it.name) + '</span>' +
       (mech ? '<span class="dong-item-mech" data-mech="' + mech + '">' + mech + ' 기계실</span>' : '') + '</span>' +
       (v ? (elevRows ? '<span class="dong-item-val dong-elev-val">' + dongElevHtml(elevRows) + '</span>' : '<span class="dong-item-val">' + esc(v.replace(/ \/ /g, '\n').replace(/ · (?=\d+호)/g, '\n')) + '</span>') : (attach ? '' : '<span class="dong-item-empty">비어 있음 · 눌러서 열기</span>')) +
       (attach ? '<span class="dong-item-val">' + attach + '</span>' : '') +
       (it.id === 'water' ? '<span class="dong-thumbs">' + dongSubsFor(w).map((sb) => {
         const sf = dongItemPhotos(w, 'water:' + sb.id).length + dongItemPdfs(w, 'water:' + sb.id).length > 0;
+        const dg = dongSubDwgInfo(sb);
+        // v90: 전등·전열 평형 알약은 누르면 바로 도면 뷰어/목록으로 이동
+        if (dg) return '<button type="button" class="dong-thumb' + (sf ? ' filled' : '') + '" data-dong-dwg-open="1" data-dwg-type="' + esc(dg.type) + '" data-dwg-kind="' + dg.kind + '">' + esc(dwgSubShort(sb.name)) + '</button>';
         return '<span class="dong-thumb' + (sf ? ' filled' : '') + '">' + esc(dwgSubShort(sb.name)) + '</span>';
       }).join('') + '</span>' : '') +
-      '</button>';
+      '</' + tag + '>';
   }).join('');
   const sel = items.find((x) => x.id === S.dongItemSel);
   const panel = $('#dongItemPanel');
@@ -3413,6 +3505,9 @@ function renderDongItems(w){
     const canEdit = isAdminUnlocked();
     ta.readOnly = !canEdit;
     ta.placeholder = canEdit ? sel.name + ' 내용을 적어 주세요' : '관리자만 수정할 수 있어요';
+    // v90: 보기 전용이고 내용도 없으면 '관리자만 수정할 수 있어요' 빈 메모칸을 숨겨 칩·파일 목록이 바로 위로 오게 합니다.
+    const hasVal = !!dongItemValue(w, sel.id).trim();
+    ta.hidden = !canEdit && !hasVal;
     $('#dongItemEditBtn').hidden = canEdit || !isOwnerUser(); // v87: 관리자 전용 — 권민철일 때만
     $('#dongItemAttachNote').textContent = canEdit
       ? '사진·파일은 아래에서 올리면 이 항목 안에 들어갑니다.'
@@ -3427,7 +3522,7 @@ function renderDongItems(w){
       return '<button type="button" class="dong-sub' + ((sp || sn) ? ' filled' : '') + (S.dongSubSel === sb.id ? ' selected' : '') + '" data-dong-sub="' + esc(sb.id) + '">' + esc(dwgSubShort(sb.name)) + '<small>' + st + '</small></button>';
     }).join('') + ((isAdminUnlocked() && isOwnerUser()) ? '<button type="button" class="dong-sub" data-dong-sub-add="1">＋ 게시판 추가<small>관리자 · 길게 눌러 이름 변경·삭제</small></button>' : '');
   } else subsEl.hidden = true;
-  const showAttach = !!sel && (sel.id !== 'water' || !!S.dongSubSel);
+  const showAttach = !!sel && (sel.id !== 'water' || (isOwnerUser() && !!S.dongSubSel)); // v90: 세대 도면 아래 파일 목록은 권민철 관리자만
   $('#secPhotos').hidden = !showAttach;
   $('#secPdfs').hidden = !showAttach;
   if (showAttach) {
@@ -3544,26 +3639,71 @@ function addDongItemFromForm(){
   showToast('‘' + name + '’ 항목을 만들었습니다 — 모든 라인에 생겼어요', 3000);
 }
 
+/* v90: 홈 게시판 카드 아이콘 — 폴더 데이터에 icon이 있으면 쓰고, 없으면 게시판 id·이름으로 구분 */
+function boardIcon(f){
+  if (f && f.icon) return f.icon;
+  const byId = { sisul: '🛠️', dong: '🏢', youngsun: '📞', todo: '✅', winter: '❄️', docs: '🧯' };
+  if (f && byId[f.id]) return byId[f.id];
+  const nm = String((f && f.name) || '');
+  if (nm.indexOf('연락') >= 0) return '📞';
+  if (nm.indexOf('소방') >= 0) return '🧯';
+  if (nm.indexOf('동절기') >= 0) return '❄️';
+  if (nm.indexOf('시설') >= 0) return '🛠️';
+  if (nm.indexOf('해야') >= 0) return '✅';
+  if (nm.indexOf('동별') >= 0) return '🏢';
+  return folderIcon(f);
+}
+/* v90: 홈 아래 요약 — 미완료 할 일(3건) · 최근 수정된 일반 글(4건, 동별 현황·할 일 제외) */
+function renderHomeSummary(){
+  const box = $('#homeSummary'); if (!box) return;
+  const visIds = new Set(visibleFolders().map((f) => f.id));
+  const recent = (S.works || [])
+    .filter((w) => w && w.archived !== true && w.category !== DONG_CAT && w.category !== TODO_CAT && visIds.has(folderIdOf(w)))
+    .sort((a, b) => (Number(b.updatedAt) || Number(b.createdAt) || 0) - (Number(a.updatedAt) || Number(a.createdAt) || 0))
+    .slice(0, 4);
+  const todos = todoItems().filter((w) => !todoDone(w)).sort(todoSort).slice(0, 3);
+  if (!recent.length && !todos.length) { box.hidden = true; box.innerHTML = ''; return; }
+  let html = '';
+  if (todos.length) {
+    html += '<section class="home-sec" id="homeTodoSec" aria-labelledby="homeTodoTitle">' +
+      '<div class="home-sec-head"><h3 class="home-sec-title" id="homeTodoTitle">미완료 할 일</h3>' +
+      '<button type="button" class="home-sec-more" data-home-todo="1">해야할 일 열기 ›</button></div>' +
+      '<div class="home-card">' + todos.map((w) =>
+        '<button type="button" class="home-row todo" data-home-todo="1" data-id="' + esc(w.id) + '">' +
+          '<span class="home-row-title">' + esc(w.title || '할 일') + '</span>' + todoWhenHtml(w) +
+        '</button>').join('') + '</div></section>';
+  }
+  if (recent.length) {
+    html += '<section class="home-sec" id="homeRecentSec" aria-labelledby="homeRecentTitle">' +
+      '<div class="home-sec-head"><h3 class="home-sec-title" id="homeRecentTitle">최근 글</h3></div>' +
+      '<div class="home-card">' + recent.map((w) => {
+        const f = folderById(folderIdOf(w));
+        const kind = f && f.kind === 'doc' ? 'doc' : 'work';
+        return '<button type="button" class="home-row" data-home-work="' + esc(w.id) + '">' +
+          '<span class="home-row-top"><span class="home-row-cat" data-kind="' + kind + '">' + esc(f ? f.name : '글') + '</span>' +
+          '<span class="home-row-date">' + esc(fmtShort(w.updatedAt || w.createdAt)) + '</span></span>' +
+          '<span class="home-row-title">' + esc(w.title || '제목 없음') + '</span></button>';
+      }).join('') + '</div></section>';
+  }
+  box.innerHTML = html;
+  box.hidden = false;
+}
 function renderHome(){
   applyOwnerVisibility(); // v87: 게시판 관리·관리자 전용 문구는 권민철일 때만
   const vis = visibleFolders();
-  const total = S.works.filter((w) => w.archived !== true).length;
-  $('#homeSub').textContent = '게시판 ' + vis.length + '개 · 글 ' + total + '건';
   const grid = $('#folderGrid');
   if (!vis.length) {
     grid.innerHTML = '<div class="list-empty" style="grid-column:1/-1;border-top:0"><strong>보이는 게시판이 없습니다</strong><p>아래 <b>게시판 관리</b>에서 숨긴 게시판을 다시 보이게 하거나 새 게시판을 만들어 보세요.</p></div>';
+    const box0 = $('#homeSummary'); if (box0) { box0.hidden = true; box0.innerHTML = ''; }
     return;
   }
   grid.innerHTML = vis.map((f) => {
-    // v89: 각 게시판 버튼에 글 건수(동별 현황은 동 개수)를 작게 붙입니다.
-    let cnt;
-    if (f.id === DONG_CAT) cnt = '동 ' + dongBuildings().length + '개';
-    else if (f.id === TODO_CAT) cnt = '할 일 ' + countDocsInFolder(f.id) + '건';
-    else cnt = countDocsInFolder(f.id) + '건';
+    // v90: 건수 라벨 대신 게시판 구분용 작은 아이콘 + 제목
     return '<button type="button" class="folder-card" data-folder="' + esc(f.id) + '" data-kind="' + f.kind + '">' +
-      '<span class="folder-name">' + esc(f.name) + '</span>' +
-      '<span class="folder-count">' + esc(cnt) + '</span></button>';
+      '<span class="folder-ic-sm" aria-hidden="true">' + boardIcon(f) + '</span>' +
+      '<span class="folder-name">' + esc(f.name) + '</span></button>';
   }).join('');
+  renderHomeSummary();
 }
 
 function renderFolderView(q, archivedView, folder){
@@ -3931,11 +4071,6 @@ function isEditingDetail(){
   const a = document.activeElement;
   return !!(a && a.closest && a.closest('#detail') && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
 }
-function renderDetailEmpty(){
-  const live = S.works.filter((w) => w.archived !== true);
-  $('#statWorks').textContent = live.length;
-  $('#statFolders').textContent = visibleFolders().length;
-}
 function updateRevLine(){
   const w = activeWork(); if (!w) return;
   const r = Number(w.rev) || 1;
@@ -3990,7 +4125,6 @@ function renderDetailState(){
   if (!w) {
     det.hidden = true; emp.hidden = false; S.renderedFor = null;
     if (S.aiFor) { S.aiFor = null; resetDetailAi(); }
-    renderDetailEmpty();
     return;
   }
   emp.hidden = true; det.hidden = false;
@@ -4355,29 +4489,67 @@ function renderPdfs(){
   }
   $('#pdfsSummary').textContent = list.length ? list.length + '개' : '';
 }
-async function sharePdf(p){
-  if (!p || !p.url) return;
-  const name = p.name || '도면.pdf';
+/* v90: PDF 파일 공유 공통 도우미
+   · 파일 공유를 지원하는 브라우저(안드로이드 크롬 등)는 fetch한 PDF를 File로 묶어 navigator.share({ files })로 보냅니다.
+   · fetch를 기다리느라 사용자 제스처가 만료되어 NotAllowedError가 나면 URL로 내려가지 않고
+     화면 안의 '공유하기' 시트를 띄워 한 번 더 누를 때 동기적으로 파일 공유를 실행합니다.
+   · canShare({ files })를 아예 지원하지 않는 PC 등에서만 파일 다운로드로 대체합니다. */
+let pendingShare = null; // { file, name }
+function canShareFile(file){
+  try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); }
+  catch (e) { return false; }
+}
+function downloadShareFile(file){
   try {
-    const res = await fetch(p.url);
-    const blob = await res.blob();
-    const file = new File([blob], name, { type: 'application/pdf' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: name });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file); a.download = file.name || '도면.pdf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    showToast('이 브라우저는 파일 공유가 안 돼서 PDF 파일을 저장했어요', 3200);
+  } catch (e) { showToast('파일을 저장하지 못했어요 — 열기 버튼으로 열어주세요', 3200); }
+}
+function openShareSheet(file, name){
+  pendingShare = { file: file, name: name || (file && file.name) || '도면.pdf' };
+  $('#shareSheetDesc').textContent = '‘' + pendingShare.name + '’ 파일을 카톡·문자·메일로 보낼 수 있어요. 아래 공유하기를 한 번 더 눌러 주세요.';
+  $('#shareSheetBack').hidden = false;
+  document.body.classList.add('no-scroll');
+}
+function closeShareSheet(){
+  pendingShare = null;
+  const el = $('#shareSheetBack'); if (el) el.hidden = true;
+  const anyOpen = ['#circuitViewer', '#dwgSheetBack', '#lightbox'].some((s) => { const n = $(s); return n && !n.hidden; });
+  if (!anyOpen) document.body.classList.remove('no-scroll');
+}
+async function sharePreparedFile(file, name){
+  if (!canShareFile(file)) { downloadShareFile(file); return; }
+  try {
+    await navigator.share({ files: [file], title: name || file.name });
+  } catch (err) {
+    if (err && err.name === 'AbortError') return; // 사용자가 공유 취소
+    if (err && (err.name === 'NotAllowedError' || /gesture|activation|permission|권한/i.test(String(err.message || '')))) {
+      openShareSheet(file, name || file.name);
       return;
     }
-    throw new Error('file share unsupported');
-  } catch (err) {
-    if (err && err.name === 'AbortError') return;
-    try {
-      if (navigator.share) { await navigator.share({ title: name, text: name, url: p.url }); return; }
-      throw new Error('share unsupported');
-    } catch (err2) {
-      if (err2 && err2.name === 'AbortError') return;
-      try { await navigator.clipboard.writeText(p.url); showToast('도면 링크를 복사했어요 — 카톡·문자·메일에 붙여넣으세요', 3400); }
-      catch (e) { showToast('공유를 열지 못했어요 — 열기 버튼으로 열어주세요', 3400); }
-    }
+    console.warn('[share] navigator.share 실패', err);
+    downloadShareFile(file);
   }
+}
+async function sharePdf(p){
+  if (!p || !p.url) { showToast('공유할 PDF 주소가 없어요', 3000); return; }
+  const name = p.name || '도면.pdf';
+  let file = null;
+  try {
+    const res = await fetch(p.url);
+    if (!res.ok) throw new Error('PDF ' + res.status);
+    const blob = await res.blob();
+    file = new File([blob], name, { type: 'application/pdf' });
+  } catch (err) {
+    console.warn('[share] PDF를 불러오지 못했습니다', err);
+    try { await navigator.clipboard.writeText(p.url); showToast('PDF를 못 불러와 링크를 복사했어요', 3400); }
+    catch (e) { showToast('공유할 PDF를 불러오지 못했어요 — 열기 버튼으로 열어주세요', 3400); }
+    return;
+  }
+  await sharePreparedFile(file, name);
 }
 function setPdfStatus(text){
   const el = $('#pdfStatus'); if (el) el.textContent = text || '';
@@ -4568,12 +4740,14 @@ function openCircuitViewer(pdf, drawing, siblings, opts){
   img.onload = () => { msg.hidden = true; };
   img.onerror = () => { msg.hidden = false; msg.textContent = '도면 이미지를 불러오지 못했어요 — 위의 ‘PDF로 열기’를 눌러 주세요'; };
   img.src = circuitImgUrl(drawing.img);
-  const tabsEl = $('#cvTabs');
+  const tabsEl = $('#cvTabs'), tabsRow = $('#cvTabsRow'), bundleBtn = $('#cvBundle');
   if (siblings && siblings.length > 1) {
-    tabsEl.hidden = false;
+    tabsRow.hidden = false;
     tabsEl.innerHTML = siblings.map((p, i) =>
       '<button type="button" class="cv-tab' + (p === pdf ? ' on' : '') + '" data-cv-tab="' + i + '">' + esc(dwgVariantLabel(p.name)) + '</button>').join('');
-  } else { tabsEl.hidden = true; tabsEl.innerHTML = ''; }
+    bundleBtn.textContent = siblings.length + '장 묶음';
+    bundleBtn.hidden = false;
+  } else { tabsRow.hidden = true; tabsEl.innerHTML = ''; bundleBtn.hidden = true; }
   $('#circuitViewer').hidden = false;
   document.body.classList.add('no-scroll');
   if (!(opts && opts.keepHist)) cvHasHist = histLevel({ modal: 'circuit' });
@@ -4701,29 +4875,101 @@ function cvZoomAt(cx, cy, nextScale){
   cvApply();
 }
 
-async function shareCircuitImage(){
-  if (!cvState) return;
-  const title = $('#cvTitle').textContent || '전열 도면';
-  const info = $('#cvInfo').textContent || '';
-  const sel = cvState.sel || '전체';
-  const btn = $('#cvShare');
-  btn.disabled = true; btn.textContent = '만드는 중…';
+/* v90: 회로 뷰어 공유·인쇄 — 회로를 고른 상태면 도면 + 제목 띠 + 초록 형광펜을 캔버스로 그려
+   · 공유: 외부 라이브러리 없이 JPEG를 1페이지 PDF 1.4(/DCTDecode)로 감싸 파일 공유
+   · 인쇄: 같은 캔버스 이미지를 숨은 iframe으로 가로 1페이지 인쇄 */
+/* v90: JPEG 여러 장을 외부 라이브러리 없이 다중 페이지 PDF 1.4(/DCTDecode)로 감싸는 래퍼 */
+function imagesToPdfBytes(pages){ // pages: [{ jpeg: Uint8Array, w, h }]
+  const enc = new TextEncoder();
+  const chunks = []; let len = 0;
+  const pushStr = (s) => { const u = enc.encode(s); chunks.push(u); len += u.length; };
+  const pushBytes = (u) => { chunks.push(u); len += u.length; };
+  const n = pages.length;
+  const totalObjs = 2 + n * 3;
+  const offs = new Array(totalObjs + 1).fill(0);
+  pushStr('%PDF-1.4\n');
+  offs[1] = len;
+  pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  const pageNums = [];
+  for (let i = 0; i < n; i++) pageNums.push(3 + i * 3);
+  offs[2] = len;
+  pushStr('2 0 obj\n<< /Type /Pages /Kids [' + pageNums.map((k) => k + ' 0 R').join(' ') + '] /Count ' + n + ' >>\nendobj\n');
+  for (let i = 0; i < n; i++) {
+    const pg = pages[i];
+    const pageNum = 3 + i * 3, imgNum = 4 + i * 3, contentNum = 5 + i * 3;
+    const sc = Math.min(1, 595 / pg.w);
+    const pw = Math.max(1, Math.round(pg.w * sc * 100) / 100);
+    const ph = Math.max(1, Math.round(pg.h * sc * 100) / 100);
+    offs[pageNum] = len;
+    pushStr(pageNum + ' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pw + ' ' + ph + '] /Resources << /XObject << /Im0 ' + imgNum + ' 0 R >> >> /Contents ' + contentNum + ' 0 R >>\nendobj\n');
+    offs[imgNum] = len;
+    pushStr(imgNum + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + pg.w + ' /Height ' + pg.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + pg.jpeg.length + ' >>\nstream\n');
+    pushBytes(pg.jpeg);
+    pushStr('\nendstream\nendobj\n');
+    const content = 'q ' + pw + ' 0 0 ' + ph + ' 0 0 cm /Im0 Do Q\n';
+    offs[contentNum] = len;
+    pushStr(contentNum + ' 0 obj\n<< /Length ' + content.length + ' >>\nstream\n' + content + 'endstream\nendobj\n');
+  }
+  const xref = len;
+  let x = 'xref\n0 ' + (totalObjs + 1) + '\n0000000000 65535 f \n';
+  for (let i = 1; i <= totalObjs; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+  x += 'trailer\n<< /Size ' + (totalObjs + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+  pushStr(x);
+  const out = new Uint8Array(len); let p = 0;
+  chunks.forEach((c) => { out.set(c, p); p += c.length; });
+  return out;
+}
+function jpegToPdfBytes(jpeg, wPx, hPx){
+  return imagesToPdfBytes([{ jpeg: jpeg, w: wPx, h: hPx }]);
+}
+function circuitInfoText(drawing, sel){
+  if (!sel) return '';
+  const c = drawing && drawing.circuits ? drawing.circuits[sel] : null;
+  const labels = (drawing && drawing.labels && typeof drawing.labels === 'object') ? drawing.labels : {};
+  let info = sel + (labels[sel] ? ' ' + labels[sel] : '');
+  const outlets = (c && c.outlets && typeof c.outlets === 'object') ? c.outlets : null;
+  if (outlets) {
+    const kinds = (Array.isArray(outlets.kinds) ? outlets.kinds : []).map((k) => String(k == null ? '' : k).trim()).filter(Boolean);
+    if (kinds.length) info += ' · ' + kinds.join(', ');
+  }
+  return info;
+}
+/* 도면 한 장(제목 띠 + 도면 이미지 + 선택 회로 초록 형광펜)을 캔버스로 그립니다. */
+async function renderCircuitPageCanvas(pdf, drawing, sel, bandText){
+  const w = Number(drawing && drawing.w) > 0 ? Number(drawing.w) : 1000;
+  const h = Number(drawing && drawing.h) > 0 ? Number(drawing.h) : 707;
+  const url = circuitImgUrl(drawing.img);
+  let objUrl = '';
+  let img = null;
   try {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = circuitImgUrl(cvState.drawing.img); });
-    const W = 2000, H = Math.round(W * cvState.h / cvState.w), band = 92;
+    // cvImg와 같은 이미지지만 fetch(mode:'cors')로 받아 blob URL로 그려 CORS 캐시 충돌을 피합니다.
+    const res = await fetch(url, { mode: 'cors', credentials: 'omit' });
+    if (!res.ok) throw new Error('도면 이미지 ' + res.status);
+    const blob = await res.blob();
+    objUrl = URL.createObjectURL(blob);
+    img = new Image();
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = () => reject(new Error('도면 이미지 로드 실패'));
+      img.src = objUrl;
+    });
+  } catch (err) {
+    if (objUrl) URL.revokeObjectURL(objUrl);
+    throw err;
+  }
+  try {
+    const W = 2000, H = Math.round(W * h / w), band = 92;
     const canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H + band;
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H + band);
     ctx.fillStyle = '#173d2c'; ctx.fillRect(0, 0, W, band);
     ctx.fillStyle = '#ffffff'; ctx.font = 'bold 40px sans-serif'; ctx.textBaseline = 'middle';
-    ctx.fillText(title + ' · ' + info, 28, band / 2, W - 56);
+    ctx.fillText(String(bandText || ''), 28, band / 2, W - 56);
     ctx.drawImage(img, 0, band, W, H);
-    const c = cvState.sel ? cvState.drawing.circuits[cvState.sel] : null;
+    const c = sel ? (drawing.circuits && drawing.circuits[sel]) : null;
     if (c) {
-      const sx = W / cvState.w, sy = H / cvState.h;
+      const sx = W / w, sy = H / h;
       const drawPaths = (style, width) => {
         ctx.strokeStyle = style; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
         (Array.isArray(c.paths) ? c.paths : []).forEach((line) => {
@@ -4735,34 +4981,140 @@ async function shareCircuitImage(){
         });
       };
       ctx.globalCompositeOperation = 'multiply';
-      drawPaths('rgba(0,230,118,0.38)', 26);
-      ctx.fillStyle = 'rgba(0,230,118,0.38)';
+      drawPaths('rgba(0,230,118,0.40)', 26);
+      ctx.fillStyle = 'rgba(0,230,118,0.40)';
       (Array.isArray(c.pts) ? c.pts : []).forEach((pt) => {
         if (!Array.isArray(pt)) return;
         ctx.beginPath(); ctx.arc(pt[0] * sx, band + pt[1] * sy, 20, 0, Math.PI * 2); ctx.fill();
       });
     }
-    const blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', 0.88));
-    if (!blob) throw new Error('이미지 생성 실패');
-    const file = new File([blob], title + '-' + sel + '.jpg', { type: 'image/jpeg' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: title + ' ' + sel, text: info });
-    } else {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      showToast('하이라이트 이미지를 저장했어요');
-    }
-  } catch (err) {
-    if (err && err.name === 'AbortError') { /* 사용자가 공유 취소 */ }
-    else {
-      // 폴백: 회로 상태 담은 링크 복사
-      const link = location.origin + location.pathname + '#circuit=' + encodeURIComponent(title) + '|' + encodeURIComponent(sel);
-      try { await navigator.clipboard.writeText(link); showToast('이미지 공유가 안 돼서 회로 링크를 복사했어요'); }
-      catch (e) { showToast('공유에 실패했어요'); }
-    }
+    return canvas;
   } finally {
-    btn.disabled = false; btn.textContent = '공유';
+    if (objUrl) URL.revokeObjectURL(objUrl);
+  }
+}
+async function renderCircuitCanvas(){
+  if (!cvState) return null;
+  const title = $('#cvTitle').textContent || '전열 도면';
+  const info = $('#cvInfo').textContent || '';
+  const sel = cvState.sel || '';
+  const selLabel = sel || '전체';
+  const bandText = title + ' · ' + selLabel + (sel && info ? ' · ' + info : '');
+  const canvas = await renderCircuitPageCanvas(cvState.pdf, cvState.drawing, sel, bandText);
+  return { canvas: canvas, title: title, sel: sel, selLabel: selLabel };
+}
+/* v90: 같은 평형 확장 타입 전체(4장 등)를 한 PDF로 묶어 공유 — 선택 회로가 있으면 각 도면의 해당 회로에 형광펜 */
+async function shareCircuitBundle(){
+  if (!cvState) return;
+  const sibs = (cvState.siblings || []).filter((p) => circuitDrawingFor(p));
+  if (sibs.length < 2) { showToast('묶을 도면이 부족해요', 2600); return; }
+  const sel = cvState.sel || '';
+  const btn = $('#cvBundle');
+  const prev = btn.textContent;
+  btn.disabled = true; btn.textContent = '만드는 중…';
+  let built = null;
+  try {
+    const pages = [];
+    for (let i = 0; i < sibs.length; i++) {
+      const p = sibs[i];
+      const d = circuitDrawingFor(p);
+      const baseTitle = String(p.name || '전열 도면').replace(/\.pdf$/i, '').replace(/-[^-]*$/, '');
+      const variant = dwgVariantLabel(p.name);
+      const info = sel ? circuitInfoText(d, sel) : '';
+      const bandText = baseTitle + ' · ' + variant + ' · ' + (sel || '전체') + (info ? ' · ' + info : '');
+      const canvas = await renderCircuitPageCanvas(p, d, sel, bandText);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+      if (!blob) throw new Error('페이지 이미지 생성 실패');
+      pages.push({ jpeg: new Uint8Array(await blob.arrayBuffer()), w: canvas.width, h: canvas.height });
+    }
+    const pdfBytes = imagesToPdfBytes(pages);
+    const base = String((cvState.pdf && cvState.pdf.name) || '도면').replace(/\.pdf$/i, '').replace(/-[^-]*$/, '');
+    const name = base + '-' + (sel || '전체') + '-묶음' + sibs.length + '장.pdf';
+    built = { file: new File([pdfBytes], name, { type: 'application/pdf' }), name: name };
+  } catch (err) {
+    console.warn('[share] 묶음 PDF 생성 실패', err);
+    showToast('묶음 PDF를 만들지 못했어요 — 잠시 뒤 다시 눌러 주세요', 3400);
+  } finally {
+    btn.disabled = false; btn.textContent = prev;
+  }
+  if (built) await sharePreparedFile(built.file, built.name);
+}
+async function shareCircuitPdf(){
+  if (!cvState) return;
+  // 전체(회로 미선택)면 원본 PDF 파일을 그대로 공유합니다.
+  if (!cvState.sel) {
+    const p = cvState.pdf;
+    if (!p || !p.url) { showToast('이 도면은 공유할 PDF 주소가 없어요', 3000); return; }
+    sharePdf(p);
+    return;
+  }
+  const btn = $('#cvShare');
+  const prev = btn.textContent;
+  btn.disabled = true; btn.textContent = '만드는 중…';
+  let built = null;
+  try {
+    const r = await renderCircuitCanvas(); if (!r) throw new Error('캔버스 없음');
+    const blob = await new Promise((resolve) => r.canvas.toBlob(resolve, 'image/jpeg', 0.9));
+    if (!blob) throw new Error('이미지 생성 실패');
+    const jpeg = new Uint8Array(await blob.arrayBuffer());
+    const pdfBytes = jpegToPdfBytes(jpeg, r.canvas.width, r.canvas.height);
+    const name = r.title + '-' + r.selLabel + '.pdf';
+    built = { file: new File([pdfBytes], name, { type: 'application/pdf' }), name: name };
+  } catch (err) {
+    console.warn('[share] 회로 PDF 생성 실패', err);
+    showToast('회로 PDF를 만들지 못했어요 — 잠시 뒤 다시 눌러 주세요', 3400);
+  } finally {
+    btn.disabled = false; btn.textContent = prev;
+  }
+  if (built) await sharePreparedFile(built.file, built.name);
+}
+function printImageInIframe(src, title){
+  const old = document.getElementById('cvPrintFrame'); if (old) old.remove();
+  const frame = document.createElement('iframe');
+  frame.id = 'cvPrintFrame';
+  frame.setAttribute('aria-hidden', 'true');
+  frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0;pointer-events:none;';
+  const html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(title || '도면') + '</title><style>' +
+    '@page{size:landscape;margin:8mm;}' +
+    'html,body{margin:0;padding:0;height:100%;}' +
+    'body{display:flex;align-items:center;justify-content:center;}' +
+    'img{display:block;width:100%;height:100%;object-fit:contain;}' +
+    '</style></head><body><img id="cvPrintImg" alt="도면"></body></html>';
+  document.body.appendChild(frame);
+  const doc = frame.contentDocument || frame.contentWindow.document;
+  doc.open(); doc.write(html); doc.close();
+  const img = doc.getElementById('cvPrintImg');
+  let printed = false;
+  const doPrint = () => {
+    if (printed) return; printed = true;
+    try { frame.contentWindow.focus(); frame.contentWindow.print(); }
+    catch (e) { console.warn('[print]', e); showToast('인쇄 창을 열지 못했어요', 3000); }
+    setTimeout(() => { try { frame.remove(); } catch (e) {} }, 60000);
+  };
+  img.onload = () => setTimeout(doPrint, 80);
+  img.onerror = () => { showToast('인쇄용 이미지를 불러오지 못했어요', 3000); try { frame.remove(); } catch (e) {} };
+  img.src = src;
+  if (img.complete && img.naturalWidth) setTimeout(doPrint, 80);
+}
+async function printCircuit(){
+  if (!cvState) return;
+  const title = $('#cvTitle').textContent || '전열 도면';
+  if (!cvState.sel) {
+    printImageInIframe(circuitImgUrl(cvState.drawing.img), title);
+    return;
+  }
+  const btn = $('#cvPrint');
+  const prev = btn.textContent;
+  btn.disabled = true; btn.textContent = '준비 중…';
+  try {
+    const r = await renderCircuitCanvas(); if (!r) throw new Error('캔버스 없음');
+    const dataUrl = r.canvas.toDataURL('image/jpeg', 0.9);
+    printImageInIframe(dataUrl, r.title + '-' + r.selLabel);
+  } catch (err) {
+    console.warn('[print] 회로 이미지 생성 실패', err);
+    showToast('인쇄용 이미지를 만들지 못했어요 — 잠시 뒤 다시 눌러 주세요', 3400);
+  } finally {
+    btn.disabled = false; btn.textContent = prev;
   }
 }
 function wireCircuitViewer(){
@@ -4770,6 +5122,8 @@ function wireCircuitViewer(){
   $('#dwgSheetClose').addEventListener('click', closeDwgSheet);
   $('#dwgSheetBack').addEventListener('mousedown', (e) => { if (e.target === $('#dwgSheetBack')) closeDwgSheet(); });
   $('#dwgSheetList').addEventListener('click', async (e) => {
+    const sh = e.target.closest('[data-dwg-sheet-share]');
+    if (sh) { const p0 = dwgSheetPdfs[Number(sh.dataset.dwgSheetShare)]; if (p0) sharePdf(p0); return; }
     const b = e.target.closest('[data-dwg-sheet]'); if (!b) return;
     const pdf = dwgSheetPdfs[Number(b.dataset.dwgSheet)]; if (!pdf) return;
     closeDwgSheet();
@@ -4787,7 +5141,24 @@ function wireCircuitViewer(){
     if (d) openCircuitViewer(pdf, d, cvState.siblings, { keepHist: true, sel: cvState.sel });
     else if (pdf.url) window.open(pdf.url, '_blank', 'noopener');
   });
-  $('#cvShare').addEventListener('click', shareCircuitImage);
+  $('#cvShare').addEventListener('click', shareCircuitPdf);
+  $('#cvPrint').addEventListener('click', printCircuit);
+  $('#cvBundle').addEventListener('click', shareCircuitBundle);
+  // v90: 공유 준비 시트 — 이 버튼은 사용자 탭 안에서 곧바로(앞에 await 없이) navigator.share를 호출합니다.
+  $('#shareSheetGo').addEventListener('click', async () => {
+    const job = pendingShare; if (!job) return;
+    try {
+      await navigator.share({ files: [job.file], title: job.name });
+      closeShareSheet();
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      if (err && err.name === 'NotAllowedError') { showToast('공유가 막혔어요 — 다시 한 번 눌러 주세요', 3000); return; }
+      closeShareSheet();
+      downloadShareFile(job.file);
+    }
+  });
+  $('#shareSheetClose').addEventListener('click', closeShareSheet);
+  $('#shareSheetBack').addEventListener('mousedown', (e) => { if (e.target === $('#shareSheetBack')) closeShareSheet(); });
   // v89: PC 확대·축소·전체 맞춤
   $('#cvZoomIn').addEventListener('click', () => { if (!cvState) return; const st = $('#cvStage'); cvZoomAt(st.clientWidth / 2, st.clientHeight / 2, cvState.scale * 1.3); });
   $('#cvZoomOut').addEventListener('click', () => { if (!cvState) return; const st = $('#cvStage'); cvZoomAt(st.clientWidth / 2, st.clientHeight / 2, cvState.scale / 1.3); });
@@ -5941,6 +6312,13 @@ function wireEvents(){
   $('#folderGrid').addEventListener('click', (e) => {
     const card = e.target.closest('[data-folder]'); if (card) openFolder(card.dataset.folder);
   });
+  // v90: 홈 아래 요약 — 미완료 할 일은 해야할 일 화면으로, 최근 글은 바로 상세로 이동
+  $('#homeSummary').addEventListener('click', (e) => {
+    const todoBtn = e.target.closest('[data-home-todo]');
+    if (todoBtn) { openFolder(TODO_CAT); return; }
+    const workBtn = e.target.closest('[data-home-work]');
+    if (workBtn) { const id = workBtn.dataset.homeWork; if (S.works.some((w) => w.id === id)) openWork(id); }
+  });
   const dieb = $('#dongItemEditBtn');
   if (dieb) dieb.addEventListener('click', () => {
     if (!isOwnerUser()) return; // v87
@@ -6037,7 +6415,20 @@ function wireEvents(){
   $('#newWorkBtn').addEventListener('click', () => { if (S.folderId === DONG_CAT) addDongFlow(); else createWork(); });
   $('#dongItemsGrid').addEventListener('click', (e) => {
     if (S.dongLongPress) { S.dongLongPress = false; return; }
+    // v90: 세대 도면 알약(전등·전열)을 누르면 패널을 거치지 않고 바로 엽니다.
+    const dwg = e.target.closest('[data-dong-dwg-open]');
+    if (dwg) {
+      const w = activeWork(); if (!w) return;
+      openDrawing(dwg.dataset.dwgType, dwg.dataset.dwgKind, w.id);
+      return;
+    }
     const b = e.target.closest('[data-dong-item]'); if (b) selectDongItem(b.dataset.dongItem);
+  });
+  $('#dongItemsGrid').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('[data-dong-item][role="button"]');
+    if (!card || e.target !== card) return;
+    e.preventDefault(); selectDongItem(card.dataset.dongItem);
   });
   let dongPressTimer = null;
   $('#dongItemsGrid').addEventListener('pointerdown', (e) => {
@@ -6054,7 +6445,13 @@ function wireEvents(){
   $('#dongSubs').addEventListener('click', (e) => {
     if (dongSubLongPress) { dongSubLongPress = false; return; }
     if (e.target.closest('[data-dong-sub-add]')) { addDongSub(); return; }
-    const b = e.target.closest('[data-dong-sub]'); if (b) selectDongSub(b.dataset.dongSub);
+    const b = e.target.closest('[data-dong-sub]'); if (!b) return;
+    const w = activeWork(); if (!w) return;
+    const sb = dongSubsFor(w).find((x) => x.id === b.dataset.dongSub);
+    const dg = dongSubDwgInfo(sb);
+    // v90: 보기 상태(!관리자 수정)에서는 평형 칩을 누르면 바로 도면을 열고, 관리자 수정 중에는 기존처럼 칩을 골라 파일을 올립니다.
+    if (dg && !isAdminUnlocked()) { openDrawing(dg.type, dg.kind, w.id); return; }
+    selectDongSub(b.dataset.dongSub);
   });
   $('#dongSubs').addEventListener('pointerdown', (e) => {
     const b = e.target.closest('[data-dong-sub]'); if (!b) return;
@@ -6232,6 +6629,10 @@ function wireEvents(){
 
   // 키보드
   document.addEventListener('keydown', (e) => {
+    if (!$('#shareSheetBack').hidden) {
+      if (e.key === 'Escape') closeShareSheet();
+      return;
+    }
     if (!$('#circuitViewer').hidden) {
       if (e.key === 'Escape') closeCircuitViewer(false);
       return;
