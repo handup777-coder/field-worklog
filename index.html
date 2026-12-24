@@ -652,6 +652,12 @@ svg{flex:none;}
 .dong-item-mech[data-mech="B"]{background:#c9e5d1;border-color:#5f9c74;color:#174f2a;}
 .dong-item-mech[data-mech="C"]{background:#f8e5c4;border-color:#d6a05a;color:#7a430a;}
 .dong-item-val{font-size:15.5px;font-weight:700;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+/* v88: '저층 • 고층 구분' 카드 전용 — 호수 | 저층·고층 2열 정렬(grid-template-columns: auto 1fr), 줄 수 제한 해제로 1~4호가 '...' 없이 다 보이게 */
+.dong-item-val.dong-elev-val{display:block;-webkit-line-clamp:none;overflow:visible;white-space:normal;font-size:14.5px;line-height:1.42;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;}
+.dong-elev-unit{display:grid;grid-template-columns:auto 1fr;column-gap:7px;align-items:start;}
+.dong-elev-unit + .dong-elev-unit{margin-top:5px;}
+.dong-elev-no{grid-column:1;grid-row:1 / span 3;font-weight:900;color:var(--accent-strong);white-space:nowrap;}
+.dong-elev-part{grid-column:2;display:block;white-space:nowrap;}
 .dong-item-empty{font-size:14px;font-weight:600;}
 .dong-admin-row{display:flex;justify-content:flex-end;padding:0 14px 4px;}
 .dong-admin-btn{height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14.5px;font-weight:800;color:var(--ink-2);}
@@ -3201,6 +3207,31 @@ async function addDongFlow(){
   showToast(dong + ' ' + line + '을(를) 만들었습니다 — 항목을 채워 보세요', 3200);
 }
 
+/* v88: '저층 • 고층 구분' 항목 카드 — 원문 "1호 저층 1~11층 · 고층 12~17층 / 2호 ..."를
+   화면에서만 호수 | 저층·고층 2열 정렬로 나눠 보여 준다. 저장된 값·편집 textarea 는 그대로.
+   형식이 예상 밖(예: "고층 12~21층"만 있음)이면 null 을 돌려 원문 그대로 표시한다. */
+function isDongElevItem(it){
+  const nm = String((it && it.name) || '');
+  return !!it && (it.id === 'elevator' || (/저층/.test(nm) && /고층/.test(nm)));
+}
+function dongElevRows(raw){
+  const norm = String(raw || '').replace(/\s*\/\s*/g, '\n').replace(/\s*·\s*(?=\d+\s*호)/g, '\n');
+  const segs = norm.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+  if (!segs.length) return null;
+  const rows = [];
+  for (let i = 0; i < segs.length; i++) {
+    const m = /^(\d+\s*호)\s+(.+)$/.exec(segs[i]);
+    if (!m) return null;
+    const parts = m[2].split(/\s*·\s*/).map((s) => s.trim()).filter(Boolean);
+    if (!parts.length || parts.length > 3) return null;
+    rows.push({ no: m[1].replace(/\s+/g, ''), parts: parts });
+  }
+  return rows;
+}
+function dongElevHtml(rows){
+  return rows.map((r) => '<span class="dong-elev-unit"><span class="dong-elev-no">' + esc(r.no) + '</span>' +
+    r.parts.map((p) => '<span class="dong-elev-part">' + esc(p) + '</span>').join('') + '</span>').join('');
+}
 function renderDongItems(w){
   applyOwnerVisibility(); // v87: 동별 현황 항목 관리 버튼은 권민철일 때만
   const items = dongItems();
@@ -3212,10 +3243,11 @@ function renderDongItems(w){
     const attach = [pc ? '사진 ' + pc + '장' : '', pn ? 'PDF ' + pn + '개' : ''].filter(Boolean).join(' · ');
     const isAreaItem = it.id === 'area' || /면적/.test(String(it.name || ''));
     const mech = isAreaItem ? dongMechOf(w) : '';
+    const elevRows = (v && isDongElevItem(it)) ? dongElevRows(v) : null; // v88
     return '<button type="button" class="dong-item' + (filled ? ' filled' : '') + (S.dongItemSel === it.id ? ' selected' : '') + '" data-dong-item="' + esc(it.id) + '">' +
       '<span class="dong-item-head"><span class="dong-item-name">' + esc(it.name) + '</span>' +
       (mech ? '<span class="dong-item-mech" data-mech="' + mech + '">' + mech + ' 기계실</span>' : '') + '</span>' +
-      (v ? '<span class="dong-item-val">' + esc(v.replace(/ \/ /g, '\n').replace(/ · (?=\d+호)/g, '\n')) + '</span>' : (attach ? '' : '<span class="dong-item-empty">비어 있음 · 눌러서 열기</span>')) +
+      (v ? (elevRows ? '<span class="dong-item-val dong-elev-val">' + dongElevHtml(elevRows) + '</span>' : '<span class="dong-item-val">' + esc(v.replace(/ \/ /g, '\n').replace(/ · (?=\d+호)/g, '\n')) + '</span>') : (attach ? '' : '<span class="dong-item-empty">비어 있음 · 눌러서 열기</span>')) +
       (attach ? '<span class="dong-item-val">' + attach + '</span>' : '') +
       (it.id === 'water' ? '<span class="dong-thumbs">' + dongSubsFor(w).map((sb) => {
         const sf = dongItemPhotos(w, 'water:' + sb.id).length + dongItemPdfs(w, 'water:' + sb.id).length > 0;
