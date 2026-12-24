@@ -601,8 +601,6 @@ svg{flex:none;}
 .dong-head-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;}
 .dong-roof{font-size:13.5px;font-weight:700;color:var(--muted);}
 .dong-roof.ok{color:var(--accent-strong);}
-.dwg-short{margin:10px 14px 2px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);}
-.dwg-short-title{font-size:16px;font-weight:800;margin-bottom:6px;}
 .dwg-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line-soft);}
 .dwg-row:first-of-type{border-top:0;}
 .dwg-type{flex:1;min-width:0;font-size:16px;font-weight:800;white-space:nowrap;}
@@ -2674,12 +2672,6 @@ function dwgTypesFromText(text){
   }
   return types;
 }
-function dwgAllTypes(){
-  const types = [];
-  Object.values(DONG_SEED).forEach((lines) => Object.values(lines).forEach((areas) =>
-    areas.forEach((a) => { const t = a.replace(/형$/, ''); if (!types.includes(t)) types.push(t); })));
-  return types.sort((a, b) => a.localeCompare(b, 'ko', { numeric: true }));
-}
 function dwgRepWork(type){
   return dongDocs().find((w) => dwgTypesFromText(dongItemValue(w, 'area')).includes(type)) || null;
 }
@@ -2922,11 +2914,7 @@ function renderDongView(folder){
       el.innerHTML = '<div class="list-empty"><strong>동별 현황이 비어 있습니다</strong><p>위의 <b>＋ 동·라인 추가</b>를 눌러<br>예: 101동 → 1·2라인 순서로 만들어 보세요.<br>층수·고층부·소방·전기 도면 항목 양식이 자동으로 들어갑니다.</p></div>';
       return;
     }
-    const allTypes = dwgAllTypes();
-    dwgPrefetch(allTypes);
-    el.innerHTML = '<div class="dwg-short"><div class="dwg-short-title">평형별 도면 바로가기</div>' +
-      dwgRowsHtml(allTypes, null) + '</div>' +
-      '<div class="dong-admin-row"><button type="button" class="dong-admin-btn" data-act="dongItemAdmin">⚙ 항목 관리 · 관리자</button></div>' +
+    el.innerHTML = '<div class="dong-admin-row"><button type="button" class="dong-admin-btn" data-act="dongItemAdmin">⚙ 항목 관리 · 관리자</button></div>' +
       '<p class="dong-guide">동을 누르면 라인별 현황이 나옵니다.</p><div class="dong-grid">' + buildings.map((b) => {
       return '<button type="button" class="dong-card" data-dong="' + esc(b.name) + '">' +
         '<span class="dong-name">' + esc(b.name) + '</span>' +
