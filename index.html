@@ -1441,6 +1441,32 @@ const FB_VERSION = '11.1.0';
    TODO(부모): R2에 index.json을 올린 뒤 실제 주소로 교체하세요.
    이 주소를 못 불러오거나 도면이 index에 없으면 기존처럼 PDF가 새 탭으로 열립니다. */
 const CIRCUIT_INDEX_URL = new URL('circuit-index.json', location.href).href;
+/* v91: 평형별 '전체'(회로 미선택) 4장 묶음 PDF를 미리 만들어 R2에 올려 둔 주소.
+   회로를 고르지 않은 상태에서 '4장 묶음'을 누르면 캔버스 렌더링 없이 이 PDF를 바로 공유합니다.
+   키는 도면 파일명에서 .pdf와 마지막 확장 구분(-비확장 등)을 뗀 평형 이름입니다. */
+const DWG_BUNDLE_URLS = {
+  '59㎡형 전열': 'https://field-worklog-upload.handup777.workers.dev/file/1798124357166-26949fba.pdf',
+  '84㎡-A형 전열': 'https://field-worklog-upload.handup777.workers.dev/file/1798124359249-9d4e2d93.pdf',
+  '84㎡-B형 전열': 'https://field-worklog-upload.handup777.workers.dev/file/1798124362570-d9c65b75.pdf',
+  '84㎡-C형 전열': 'https://field-worklog-upload.handup777.workers.dev/file/1798124364451-7f004637.pdf',
+  '84㎡-D형 전열': 'https://field-worklog-upload.handup777.workers.dev/file/1798124367731-29066822.pdf',
+  '84㎡-E형 전열': 'https://field-worklog-upload.handup777.workers.dev/file/1798124369517-48bb8db1.pdf',
+  '84㎡-F형 전열': 'https://field-worklog-upload.handup777.workers.dev/file/1798124371724-c879b03d.pdf',
+  '119㎡형 전열': 'https://field-worklog-upload.handup777.workers.dev/file/1798124373934-e9dbfabd.pdf',
+  '128㎡-A형 전열': 'https://field-worklog-upload.handup777.workers.dev/file/1798124375858-3b78f21b.pdf',
+  '128㎡-B형 전열': 'https://field-worklog-upload.handup777.workers.dev/file/1798124378347-3fc1f496.pdf',
+  '128㎡-C형 전열': 'https://field-worklog-upload.handup777.workers.dev/file/1798124380455-26db4463.pdf',
+  '128㎡-D형 전열': 'https://field-worklog-upload.handup777.workers.dev/file/1798124351796-c2cf25e1.pdf',
+  '128㎡-E형 전열': 'https://field-worklog-upload.handup777.workers.dev/file/1798124382308-32f1de0d.pdf',
+  '152㎡형 전열': 'https://field-worklog-upload.handup777.workers.dev/file/1798124384486-9c2a8233.pdf'
+};
+function dwgBundleBase(p){
+  return String((p && p.name) || '').replace(/\.pdf$/i, '').trim().replace(/-[^-]*$/, '').trim();
+}
+function dwgBundleUrl(p){
+  const base = dwgBundleBase(p);
+  return (base && Object.prototype.hasOwnProperty.call(DWG_BUNDLE_URLS, base)) ? DWG_BUNDLE_URLS[base] : '';
+}
 const TOMBSTONE_TTL = 7 * 24 * 60 * 60 * 1000; // 지운 항목 표시는 7일 뒤 정리
 const CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const DOTS_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="19" r="1.7" fill="currentColor"/></svg>';
@@ -5012,6 +5038,17 @@ async function shareCircuitBundle(){
   const sel = cvState.sel || '';
   const btn = $('#cvBundle');
   const prev = btn.textContent;
+  // v91: 회로 미선택(전체)이면 미리 만들어 둔 평형 4장 묶음 PDF를 바로 공유합니다(캔버스 렌더링 없음).
+  if (!sel) {
+    const preUrl = dwgBundleUrl(cvState.pdf);
+    if (preUrl) {
+      const name = dwgBundleBase(cvState.pdf) + '-전체-묶음' + sibs.length + '장.pdf';
+      btn.disabled = true; btn.textContent = '불러오는 중…';
+      try { await sharePdf({ name: name, url: preUrl }); }
+      finally { btn.disabled = false; btn.textContent = prev; }
+      return;
+    }
+  }
   btn.disabled = true; btn.textContent = '만드는 중…';
   let built = null;
   try {
