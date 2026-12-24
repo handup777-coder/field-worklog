@@ -751,6 +751,133 @@ svg{flex:none;}
 }
 .pdf-btn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pdf-btn{display:flex;align-items:center;justify-content:center;min-height:84px;padding:10px 4px;border:1.5px solid var(--line,#d8d2c4);border-radius:12px;background:var(--card,#fff);color:inherit;font-weight:900;font-size:clamp(24px,8.5vw,34px);white-space:nowrap;text-decoration:none;text-align:center}.pdf-btn:active{background:#e7f0e9}
 .pdf-btn-wrap{display:flex;flex-direction:column;gap:4px}.pdf-btn-wrap .pdf-btn{flex:1}.pdf-btn-actions{display:flex;gap:4px}.pdf-btn-actions button{flex:1;min-height:34px;border:1.5px solid var(--line,#d8d2c4);border-radius:10px;background:var(--card,#fff);color:inherit;font-weight:800;font-size:14px}.pdf-highlight{outline:4px solid #e53935!important;outline-offset:2px}
+
+/* ── v89: 미학 · 편의성 전면 개선 ─────────────────────────── */
+/* 홈 게시판 6개: 가운데 정렬 + 균형 있는 글자 크기 + 작은 글 건수 */
+.folder-card{align-items:center;justify-content:center;text-align:center;padding:16px 12px 14px;gap:5px;min-height:96px;}
+.folder-name{font-size:clamp(22px,7vw,29px);line-height:1.25;}
+.folder-card .folder-count{margin-left:0;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0;line-height:1.3;}
+@media (min-width:1120px){.folder-name{font-size:30px;}}
+
+/* 세대 도면 카드 안 4개 버튼: '도면' 중복 제거 + 한 줄 알약 */
+.dong-thumbs{gap:5px;}
+.dong-thumb{display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:5px 4px;border-radius:999px;font-size:12px;letter-spacing:-0.02em;line-height:1.25;}
+.dong-thumb.filled{background:var(--accent-tint);}
+/* 세대 도면 패널의 평형 선택: 큰 2×2 타일 대신 compact 칩 */
+#dongSubs{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px;}
+#dongSubs .dong-sub{flex:0 1 auto;min-height:0;padding:7px 11px;border-radius:999px;flex-direction:row;align-items:center;gap:5px;font-size:13.5px;line-height:1.2;}
+#dongSubs .dong-sub small{font-size:11.5px;font-weight:700;opacity:.85;}
+#dongSubs .dong-sub[data-dong-sub-add]{border-style:dashed;font-size:12.5px;}
+
+/* 사진 카드: 설명 한 줄 + 삭제 버튼은 사진 우상단 배지, 순서 이동 버튼은 사진 우하단 */
+.photo{position:relative;}
+.photo-media{position:relative;}
+.photo-cap{padding:7px 8px 8px;}
+.photo-row{gap:0;}
+.photo-caption{font-size:15px;min-height:26px;padding:4px 2px 3px;line-height:1.35;}
+.photo-del-badge{position:absolute;top:6px;right:6px;z-index:2;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:rgba(20,26,22,.62);color:#fff;box-shadow:0 1px 5px rgba(0,0,0,.28);backdrop-filter:blur(4px);}
+.photo-del-badge svg{width:15px;height:15px;}
+.photo-del-badge:hover{background:rgba(156,51,42,.94);}
+.photo-move{position:absolute;right:6px;bottom:6px;z-index:2;display:flex;gap:4px;}
+.photo-mv{display:grid;place-items:center;width:30px;height:30px;padding:0 0 2px;border:0;border-radius:50%;background:rgba(20,26,22,.62);color:#fff;font-size:19px;font-weight:800;line-height:1;box-shadow:0 1px 5px rgba(0,0,0,.28);backdrop-filter:blur(4px);}
+.photo-mv:hover{background:rgba(29,74,57,.92);}
+.photo-mv:disabled{opacity:.32;pointer-events:none;}
+
+/* 전열 회로 뷰어 상단 탭: compact + 부제 확대 + 세로 중앙 */
+.cv-btns{gap:6px;padding:5px 10px 8px;justify-content:flex-start;}
+.cv-btn{flex:0 0 auto;min-width:58px;min-height:48px;padding:4px 12px 5px;gap:1px;font-size:15.5px;line-height:1.1;letter-spacing:-0.01em;justify-content:center;}
+.cv-btn small{font-size:12px;font-weight:800;line-height:1.15;color:#d6e7d8;letter-spacing:-0.01em;}
+.cv-btn[data-cv=""]{min-width:66px;}
+@media (min-width:900px){.cv-btns{justify-content:center;flex-wrap:wrap;overflow:visible;}}
+
+/* 옥상 상태 문구 색 */
+.dong-roof .roof-bad{color:#a8443a;font-weight:800;}
+.dong-roof .roof-ok{color:#1e7a4a;font-weight:800;}
+
+/* PC 넓은 화면 과대 폭 버튼 정리 (모바일은 그대로 꽉 찬 터치 영역) */
+@media (min-width:900px){
+  .list-meta .btn-new,.todo-wrap .todo-add-btn{max-width:440px;}
+  .ai-row .btn-ai{flex:0 1 440px;max-width:440px;}
+  .pdf-empty{max-width:560px;min-height:112px;}
+  .list-foot .manage{max-width:480px;}
+  .contact-view{max-width:780px;}
+}
+
+/* 달력 · 백업·관리 화살표 크기와 대비 */
+.todo-nav{width:44px;height:44px;font-size:30px;font-weight:800;color:var(--accent-strong);}
+.td-pick-nav{width:44px;height:42px;font-size:30px;font-weight:800;color:var(--accent-strong);}
+.manage summary::after{content:'▾';font-size:22px;line-height:1;font-weight:800;color:var(--accent);}
+
+/* 할 일 추가·수정 팝업 하단 버튼 1:2 비율 */
+.todo-form-actions{gap:10px;}
+.todo-form-actions .btn-line{flex:1 1 0;min-width:0;height:54px;padding:0 10px;font-size:16px;}
+.todo-form-actions .btn-primary{flex:2 1 0;min-width:0;height:54px;font-size:18px;}
+
+/* 업체 연락처: 원터치 전화 목록(검색·카테고리 칩) + 수정 토글 */
+.note-mode-btn{align-self:center;margin-left:auto;height:38px;padding:0 13px;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-tint);color:var(--accent-strong);font-size:13.5px;font-weight:800;letter-spacing:0;white-space:nowrap;}
+.note-mode-btn:hover{background:#cfdfd6;}
+.contact-view{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+.contact-intro{font-size:14.5px;line-height:1.55;color:var(--muted);word-break:keep-all;}
+.contact-search{display:flex;align-items:center;gap:8px;height:50px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:#fff;}
+.contact-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,74,57,.10);}
+.contact-search svg{width:19px;height:19px;color:var(--muted);flex:none;}
+.contact-search input{flex:1;min-width:0;height:44px;border:0;background:transparent;font-size:16px;outline:none;}
+.contact-search input::placeholder{color:var(--muted-2);}
+.contact-cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 0 2px;}
+.contact-cats::-webkit-scrollbar{display:none;}
+.contact-chip{flex:none;display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;font-weight:800;color:var(--ink-2);white-space:nowrap;}
+.contact-chip.is-on{border-color:var(--accent);background:var(--accent);color:#fff;}
+.contact-chip.is-on .contact-cat-n{color:#dbe8df;}
+.contact-chip .contact-cat-n{font-size:12px;font-weight:800;opacity:.85;}
+.contact-groups{display:flex;flex-direction:column;gap:14px;}
+.contact-cat{display:flex;align-items:baseline;gap:6px;margin:0 2px 6px;font-size:15.5px;font-weight:900;color:var(--accent-strong);letter-spacing:-0.01em;}
+.contact-cat-n{font-size:12.5px;font-weight:800;color:var(--muted);}
+.contact-rows{display:flex;flex-direction:column;gap:6px;}
+.tel-row{min-height:48px;padding:9px 12px;border-radius:10px;background:var(--surface);font-size:15.5px;}
+.tel-row:hover{border-color:var(--accent-line);background:#fff;}
+.tel-label{min-width:0;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;}
+.tel-num{display:inline-flex;align-items:center;gap:4px;font-size:15.5px;}
+.tel-row.is-fax{border-style:dashed;}
+.tel-row.is-fax .tel-num{color:var(--ink-2);}
+.contact-empty{padding:18px 8px;text-align:center;font-size:14.5px;font-weight:700;color:var(--muted);}
+
+/* 오른쪽 상세 고정 바: 불투명 배경 + z-index + 여유 패딩 (스크롤 시 글자 위쪽 잘림 방지) */
+.detail-top{background:var(--bg);z-index:25;box-shadow:0 2px 4px rgba(20,30,25,.06);}
+.detail-pane{scroll-padding-top:64px;}
+
+/* 할 일 목록 수정·삭제 버튼 간격·터치 영역 */
+.todo-side{gap:6px;padding-top:2px;}
+.todo-side .mini{height:46px;min-width:50px;padding:0 10px;font-size:14.5px;border-radius:10px;}
+
+/* 라이트박스: 하단 썸네일 이동 바 + PC 화살표 크기·위치 */
+.lb-strip{display:flex;gap:6px;overflow-x:auto;padding:6px 12px 2px;scrollbar-width:none;}
+.lb-strip::-webkit-scrollbar{display:none;}
+.lb-strip:empty{display:none;}
+.lb-thumb{flex:none;width:46px;height:46px;padding:0;border:2px solid transparent;border-radius:8px;background:#1a1e1b;overflow:hidden;opacity:.55;}
+.lb-thumb img{width:100%;height:100%;object-fit:cover;}
+.lb-thumb.on{border-color:#fff;opacity:1;}
+.lb-nav{width:52px;height:52px;font-size:26px;background:rgba(255,255,255,.16);}
+.lb-nav:hover{background:rgba(255,255,255,.28);}
+@media (min-width:900px){
+  .lb-nav{width:60px;height:60px;font-size:30px;}
+  #lbPrev{left:26px;}
+  #lbNext{right:26px;}
+  .lb-bottom{padding-left:28px;padding-right:28px;}
+  .lb-strip{padding-left:28px;padding-right:28px;}
+  .lb-thumb{width:56px;height:56px;}
+}
+
+/* 전열 회로 뷰어 PC 확대·축소·전체 맞춤 */
+.cv-bottom{display:none;align-items:center;justify-content:flex-end;gap:12px;padding:8px 14px calc(10px + env(safe-area-inset-bottom));}
+.cv-zoom{display:none;align-items:center;gap:6px;}
+.cv-zoom-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 12px;border:1.5px solid rgba(255,255,255,.4);border-radius:10px;background:#1e2620;color:#fff;font-size:20px;font-weight:900;line-height:1;}
+.cv-zoom-btn:hover{background:#2a362d;border-color:rgba(255,255,255,.7);}
+.cv-zoom-fit{font-size:14px;min-width:58px;font-weight:800;}
+@media (min-width:900px){
+  .cv-bottom{display:flex;}
+  .cv-zoom{display:flex;}
+}
+@media (max-width:899px){.cv-bottom{display:none;}}
 </style>
 </head>
 <body>
@@ -815,9 +942,6 @@ svg{flex:none;}
         <div class="list-meta" id="folderMeta">
           <div class="list-meta-top">
             <span class="list-count" id="listCount" role="status" aria-live="polite"></span>
-            <span class="autosave-inline" id="autosaveInline" title="적은 내용은 저절로 저장됩니다 · 저장 버튼을 누르지 않아도 됩니다">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>자동 저장됨
-            </span>
           </div>
           <button type="button" class="btn-primary btn-new" id="newWorkBtn">＋ 새 글 올리기</button>
         </div>
@@ -921,9 +1045,9 @@ svg{flex:none;}
           </section>
 
           <section class="sec sec-card" id="secNote" aria-labelledby="hNote">
-            <h2 class="card-label" id="hNote">내용</h2>
+            <h2 class="card-label" id="hNote">내용 <button type="button" class="note-mode-btn" id="noteModeBtn" hidden></button></h2>
             <textarea id="dNote" class="auto note-input" maxlength="5000" placeholder="여기에 내용을 편하게 적어 주세요&#10;(유튜브 링크를 붙여넣으면 아래에 영상이 바로 뜹니다)" aria-label="내용"></textarea>
-            <div class="tel-links" id="telLinks" hidden></div>
+            <div class="contact-view" id="telLinks" hidden></div>
             <div class="yt-embed" id="ytEmbed" hidden aria-label="유튜브 영상"></div>
             <div class="ai-row">
               <button type="button" class="btn-ai" id="aiAskBtn">🤖 AI 의견 받기</button>
@@ -1142,6 +1266,7 @@ svg{flex:none;}
     <img id="lbImg" alt="">
     <button type="button" class="lb-nav" id="lbNext" aria-label="다음 사진">›</button>
   </div>
+  <div class="lb-strip" id="lbStrip" aria-label="사진 바로 이동"></div>
   <div class="lb-bottom">
     <p class="lb-caption" id="lbCaption"></p>
     <p class="lb-meta" id="lbMeta"></p>
@@ -1172,7 +1297,12 @@ svg{flex:none;}
     <div class="cv-msg" id="cvMsg" hidden></div>
   </div>
   <div class="cv-bottom">
-    <span class="cv-hint">핀치 확대 · 끌어서 이동 · 두 번 톡 = 확대/원위치</span>
+    <span class="cv-hint">휠로 확대·축소 · 끌어서 이동 · 두 번 톡 = 확대/원위치</span>
+    <div class="cv-zoom" role="group" aria-label="도면 확대·축소">
+      <button type="button" class="cv-zoom-btn" id="cvZoomOut" aria-label="축소" title="축소">−</button>
+      <button type="button" class="cv-zoom-btn cv-zoom-fit" id="cvZoomFit" aria-label="전체 맞춤" title="전체 맞춤">전체</button>
+      <button type="button" class="cv-zoom-btn" id="cvZoomIn" aria-label="확대" title="확대">＋</button>
+    </div>
   </div>
 </div>
 
@@ -1304,7 +1434,14 @@ function visibleTools(w){ return (w.tools || []).filter((t) => t && !t._deleted)
 function findStep(w, id){ return (w.steps || []).find((s) => s && s.id === id && !s._deleted) || null; }
 function findTool(w, id){ return (w.tools || []).find((t) => t && t.id === id && !t._deleted) || null; }
 function sortWorks(list){ return list.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)); }
-function sortPhotos(list){ return list.slice().sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)); }
+/* v89: 사진 순서(order)가 있으면 그 값을, 없으면 만든 시각을 기준으로 정렬합니다. */
+function photoOrd(p){
+  if (!p) return 0;
+  const o = p.order;
+  if (o !== undefined && o !== null && o !== '' && isFinite(Number(o))) return Number(o);
+  return Number(p.createdAt) || 0;
+}
+function sortPhotos(list){ return list.slice().sort((a, b) => photoOrd(a) - photoOrd(b) || (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0)); }
 function sortPdfs(list){ return list.slice().sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)); }
 
 /* ──────────────────────────────────────────────────────────
@@ -1978,11 +2115,11 @@ const S = {
   folderId: null, dongSel: null, dongItemSel: null, dongLongPress: false, dongItems: null, dongItemsDoc: null, dongItemsUpdatedAt: 0, dongItemsSaving: false, adminPending: null, dongSubs: null, dongSubsDoc: null, dongSubsUpdatedAt: 0, dongSubsSaving: false, dongSubSel: null, myNewIds: {},
   todoMonth: null, todoSelDate: '', todoFilter: 'all', todoEditingId: null, todoBusy: {}, todoPick: null,
   q: '', showArchived: false,
-  renderedFor: null, pendingRemote: false,
+  renderedFor: null, pendingRemote: false, noteEditMode: false, telQuery: '', telCat: '',
   localRev: 0, lastSavedAt: 0, saveTimer: null, listTimer: null, savingPromise: null,
   dirty: new Set(), dirtyVer: {},
   _unsubPhotos: null, _unsubPdfs: null,
-  newTags: { work: '작업 전', doc: '안내문' }, lbIndex: -1, lbToken: 0, fullCache: {}, lbOpenBlob: null,
+  newTags: { work: '작업 전', doc: '안내문' }, lbIndex: -1, lbToken: 0, fullCache: {}, lbOpenBlob: null, lbStripSig: '',
   ytTimer: null, ytSignature: null,
   aiFor: null, aiToken: 0, aiFeedback: '', aiLoading: false,
   todoAiToken: 0, todoAiFeedback: '', todoAiLoading: false,
@@ -2758,6 +2895,16 @@ async function dwgDrawings(type, kind, workId){
 function dwgVariantLabel(name){
   return String(name || '도면').replace(/\.pdf$/i, '').replace(/^.*?전[등열]-/, '');
 }
+/* v89: 카드·패널 제목이 이미 '세대 도면'이므로 버튼 라벨 끝의 중복 '도면'을 뺍니다. */
+function dwgSubShort(name){
+  const s = String(name || '').replace(/\s*도면\s*$/, '').trim();
+  return s || String(name || '');
+}
+/* v89: 옥상 연결 문구에 상태 색 — '불가'는 부드러운 빨강, '가능'은 초록 */
+function dongRoofTextHtml(spec){
+  return esc(spec).replace(/(이동\s*)?불가/g, (m) => '<span class="roof-bad">' + m + '</span>')
+                  .replace(/(이동\s*)?가능/g, (m) => '<span class="roof-ok">' + m + '</span>');
+}
 let dwgSheetPdfs = [];
 function showDwgSheet(title, pdfs){
   dwgSheetPdfs = pdfs;
@@ -3023,9 +3170,9 @@ function dongRoofIconSvg(spec, floorMap){
     for (let rr = 0; rr < 2; rr++) for (let cc = 0; cc < 3; cc++) {
       svg += '<rect x="' + (wx + cc * (ws + wg)) + '" y="' + (wy + rr * (ws + 1.7)) + '" width="' + ws + '" height="' + ws + '" rx="0.6" fill="' + stroke + '" opacity=".5"/>';
     }
-    // 라인 번호 — 아래 흰 번호판에 또렷하게
+    // 라인 번호 — 아래 흰 번호판에 또렷하게 (v89: 번호판 세로 중앙 정렬 보정)
     svg += '<rect x="' + (x + 2.0) + '" y="24.4" width="' + (w - 4.0) + '" height="6.8" rx="1.7" fill="#ffffff" stroke="' + stroke + '" stroke-width="0.7"/>' +
-      '<text x="' + cx + '" y="29.4" text-anchor="middle" font-size="' + (long ? 7.4 : 8.6) + '" font-weight="800" fill="#1a1f1c" font-family="inherit">' + esc(t) + '</text>';
+      '<text x="' + cx + '" y="27.8" text-anchor="middle" dominant-baseline="central" font-size="' + (long ? 7.2 : 8.4) + '" font-weight="800" fill="#1a1f1c" font-family="inherit">' + esc(t) + '</text>';
   });
   const tEsc = esc(spec);
   return '<span class="roof-ic" role="img" aria-label="' + tEsc + '" title="' + tEsc + '">' +
@@ -3136,7 +3283,7 @@ function renderDongView(folder){
   });
   el.innerHTML = '<div class="dong-head"><button type="button" class="dong-back" data-act="dongBack">‹ 동 목록</button>' +
     '<span class="dong-head-name">' + esc(sel.name) + '</span>' +
-    (roofTxt ? '<span class="dong-roof-group"><span class="dong-roof' + (roofTxt.indexOf('가능') >= 0 && roofTxt.indexOf('불가') < 0 ? ' ok' : '') + '">' + esc(roofTxt) + '</span>' + dongRoofIconSvg(roofTxt, roofFloors) + '</span>' : '') +
+    (roofTxt ? '<span class="dong-roof-group"><span class="dong-roof' + (roofTxt.indexOf('가능') >= 0 && roofTxt.indexOf('불가') < 0 ? ' ok' : '') + '">' + dongRoofTextHtml(roofTxt) + '</span>' + dongRoofIconSvg(roofTxt, roofFloors) + '</span>' : '') +
     '</div>' +
     '<div class="line-cards">' + sel.lines.map((x) => {
       const w = x.doc;
@@ -3251,7 +3398,7 @@ function renderDongItems(w){
       (attach ? '<span class="dong-item-val">' + attach + '</span>' : '') +
       (it.id === 'water' ? '<span class="dong-thumbs">' + dongSubsFor(w).map((sb) => {
         const sf = dongItemPhotos(w, 'water:' + sb.id).length + dongItemPdfs(w, 'water:' + sb.id).length > 0;
-        return '<span class="dong-thumb' + (sf ? ' filled' : '') + '">' + esc(sb.name) + '</span>';
+        return '<span class="dong-thumb' + (sf ? ' filled' : '') + '">' + esc(dwgSubShort(sb.name)) + '</span>';
       }).join('') + '</span>' : '') +
       '</button>';
   }).join('');
@@ -3277,7 +3424,7 @@ function renderDongItems(w){
     subsEl.innerHTML = dongSubsFor(w).map((sb) => {
       const sp = dongItemPhotos(w, 'water:' + sb.id).length, sn = dongItemPdfs(w, 'water:' + sb.id).length;
       const st = [sp ? '사진 ' + sp + '장' : '', sn ? 'PDF ' + sn + '개' : ''].filter(Boolean).join(' · ') || '비어 있음';
-      return '<button type="button" class="dong-sub' + ((sp || sn) ? ' filled' : '') + (S.dongSubSel === sb.id ? ' selected' : '') + '" data-dong-sub="' + esc(sb.id) + '">' + esc(sb.name) + '<small>' + st + '</small></button>';
+      return '<button type="button" class="dong-sub' + ((sp || sn) ? ' filled' : '') + (S.dongSubSel === sb.id ? ' selected' : '') + '" data-dong-sub="' + esc(sb.id) + '">' + esc(dwgSubShort(sb.name)) + '<small>' + st + '</small></button>';
     }).join('') + ((isAdminUnlocked() && isOwnerUser()) ? '<button type="button" class="dong-sub" data-dong-sub-add="1">＋ 게시판 추가<small>관리자 · 길게 눌러 이름 변경·삭제</small></button>' : '');
   } else subsEl.hidden = true;
   const showAttach = !!sel && (sel.id !== 'water' || !!S.dongSubSel);
@@ -3408,8 +3555,14 @@ function renderHome(){
     return;
   }
   grid.innerHTML = vis.map((f) => {
+    // v89: 각 게시판 버튼에 글 건수(동별 현황은 동 개수)를 작게 붙입니다.
+    let cnt;
+    if (f.id === DONG_CAT) cnt = '동 ' + dongBuildings().length + '개';
+    else if (f.id === TODO_CAT) cnt = '할 일 ' + countDocsInFolder(f.id) + '건';
+    else cnt = countDocsInFolder(f.id) + '건';
     return '<button type="button" class="folder-card" data-folder="' + esc(f.id) + '" data-kind="' + f.kind + '">' +
-      '<span class="folder-name">' + esc(f.name) + '</span></button>';
+      '<span class="folder-name">' + esc(f.name) + '</span>' +
+      '<span class="folder-count">' + esc(cnt) + '</span></button>';
   }).join('');
 }
 
@@ -3471,12 +3624,14 @@ function renderList(){
 function openFolder(id){
   const f = folderById(id); if (!f) return;
   histLevel();
+  if (S.activeId) closeActive(); // v89: 게시판을 옮기면 이전 게시판의 글을 오른쪽 상세 패널에 남기지 않음
   S.folderId = f.id; S.dongSel = null; S.q = ''; const si = $('#searchInput'); if (si) si.value = '';
   if (S.showArchived) { S.showArchived = false; $('#showArchived').checked = false; }
   renderList();
   window.scrollTo(0, 0);
 }
 function goHome(){
+  if (S.activeId) closeActive(); // v89: 홈으로 가면 오른쪽 상세 패널을 비웁니다
   S.folderId = null; S.dongSel = null; S.q = ''; const si = $('#searchInput'); if (si) si.value = '';
   if (S.showArchived) { S.showArchived = false; $('#showArchived').checked = false; }
   renderList();
@@ -3756,7 +3911,7 @@ function updateUsage(){
   const kb = total / 1024;
   const sizeTxt = kb >= 1024 ? (kb / 1024).toFixed(2) + ' MB' : (kb < 1 ? '0 KB' : Math.round(kb) + ' KB');
   const el = $('#usageLine');
-  if (el) el.textContent = '현재 저장량: 글 ' + works.length + '건 · 게시판 ' + (S.folders || []).length + '개 · 사진 ' + photoCount + '장 · 대략 ' + sizeTxt + ' / Firestore 1GB + Cloudflare R2(무료 10GB) 저장 (추정)';
+  if (el) el.textContent = '현재 저장량: 글 ' + works.length + '건 (동 라인·삭제 포함) · 게시판 ' + (S.folders || []).length + '개 · 사진 ' + photoCount + '장 · 대략 ' + sizeTxt + ' / Firestore 1GB + Cloudflare R2(무료 10GB) 저장 (추정)';
 }
 
 /* ──────────────────────────────────────────────────────────
@@ -3876,14 +4031,14 @@ function renderDetailState(){
   const canEdit = canEditWork(w);
   ['#dTitle', '#dLocation', '#dNote'].forEach((sel) => { const el = $(sel); if (el) el.readOnly = !canEdit; });
   const df = $('#dFolder'); if (df) df.disabled = !canEdit;
-  $('#archiveBtn').hidden = arch || !canEdit;
+  $('#archiveBtn').hidden = arch || !canEdit || (isDong && !isOwnerUser()); // v89: 동별 현황 라인 문서 삭제는 권민철님만
   $('#adminEditBtn').hidden = canEdit || !isOwnerUser(); // v87: 관리자 수정 버튼도 권민철일 때만
   $('#restoreBtn').hidden = !arch;
   $('#archiveDesc').textContent = arch
     ? '지금은 목록에 보이지 않는 삭제 상태입니다. ‘복구하기’를 누르면 목록에 다시 나타나고 팀원도 볼 수 있어요.'
     : '이 글을 삭제합니다. 기록은 그대로 남고 실수로 지웠다면 ‘백업·관리 → 삭제한 글 보기’에서 다시 살릴 수 있어요.';
   updateRevLine();
-  renderPhotos(); renderPdfs(); updateDetailCounters(); renderTelLinks(w);
+  renderPhotos(); renderPdfs(); updateDetailCounters(); renderNoteView(w);
   autosize($('#dNote'));
   S.ytSignature = null;
   renderYoutubeEmbeds();
@@ -3894,16 +4049,26 @@ function renderDetailState(){
   document.title = (w.title || '설비노트') + ' · 강서 힐스테이트 설비노트';
 }
 
-function renderTelLinks(w){
-  const el = $('#telLinks'); if (!el) return;
-  const rows = [];
-  String((w && w.note) || '').split('\n').forEach((line) => {
-    const re = /(0\d{1,2}-\d{3,4}-\d{4}|1[0-9]{3}-\d{4}|\d{4}-\d{4})/g;
+/* v89: 업체 연락처 — 전화번호가 있는 글은 파싱한 원터치 전화 버튼 목록을 기본으로 보여 주고,
+   '✎ 수정'을 눌렀을 때만 원본 텍스트 입력칸을 엽니다. 팩스 줄은 📠 아이콘. */
+function parseTelNote(note){
+  const lines = String(note == null ? '' : note).replace(/\r\n?/g, '\n').split('\n');
+  const clean = (t) => t.replace(/\s*\|\s*/g, ' · ').replace(/^[|·,/:;\s]+/, '').replace(/[|·,/:;\s]+$/, '').trim();
+  const intro = [], groups = [];
+  let cur = null, started = false;
+  lines.forEach((line) => {
+    const raw = line.trim();
+    const catM = /^\[(.+?)\]$/.exec(raw);
+    if (catM) {
+      cur = { name: catM[1].trim().slice(0, 30) || '연락처', rows: [] };
+      groups.push(cur); started = true; return;
+    }
+    const numRe = /(0\d{1,2}-\d{3,4}-\d{4}|1[0-9]{3}-\d{4}|\d{4}-\d{4})/g;
     const ms = []; let m;
-    while ((m = re.exec(line)) !== null) ms.push({ num: m[0], at: m.index });
-    if (!ms.length) return;
-    // v67: 번호 앞 구간을 각 번호의 라벨로 분리 (한 줄 여러 번호 라벨 섞임 방지)
-    const clean = (t) => t.replace(/\s*\|\s*/g, ' · ').replace(/^[|·,/:\s]+/, '').replace(/[|·,/:\s]+$/, '').trim();
+    while ((m = numRe.exec(line)) !== null) ms.push({ num: m[0], at: m.index });
+    if (!ms.length) { if (!started && raw) intro.push(raw); return; }
+    if (!cur) { cur = { name: '연락처', rows: [] }; groups.push(cur); started = true; }
+    // 번호 앞 구간을 각 번호의 라벨로 분리 (한 줄 여러 번호 라벨 섞임 방지)
     let labels = ms.map((x, i) => clean(line.slice(i ? ms[i - 1].at + ms[i - 1].num.length : 0, x.at)));
     if (ms.length > 1 && labels[0]) {
       const parts = labels[0].split(/\s*[/·]\s*/).filter(Boolean);
@@ -3912,11 +4077,88 @@ function renderTelLinks(w){
     let lastLabel = '';
     ms.forEach((x, i) => {
       if (labels[i]) lastLabel = labels[i];
-      rows.push('<a class="tel-row" href="tel:' + x.num.replace(/-/g, '') + '"><span>' + esc(labels[i] || lastLabel || '전화') + '</span><span class="tel-num">📞 ' + esc(x.num) + '</span></a>');
+      const label = labels[i] || lastLabel || '전화';
+      const fax = /팩스/.test(line) || /팩스/.test(label);
+      cur.rows.push({ label: label, num: x.num, fax: fax });
     });
   });
-  el.innerHTML = rows.join('');
-  el.hidden = !rows.length;
+  const out = groups.filter((g) => g.rows.length);
+  return { intro: intro, groups: out, count: out.reduce((n, g) => n + g.rows.length, 0) };
+}
+function renderNoteView(w){
+  const parsed = parseTelNote(w && w.note);
+  const has = parsed.count > 0;
+  const btn = $('#noteModeBtn'), ta = $('#dNote'), tel = $('#telLinks');
+  if (!has) {
+    S.noteEditMode = false;
+    if (ta) ta.hidden = false;
+    if (tel) { tel.hidden = true; tel.innerHTML = ''; }
+    if (btn) btn.hidden = true;
+    return;
+  }
+  const editing = !!S.noteEditMode;
+  if (ta) ta.hidden = !editing;
+  if (btn) {
+    btn.hidden = false;
+    btn.textContent = editing ? '목록으로 보기' : (canEditWork(w) ? '✎ 수정' : '원문 보기');
+  }
+  if (tel) {
+    tel.hidden = editing;
+    if (!editing) { renderContactHtml(tel, parsed); applyContactFilter(); }
+  }
+}
+function renderContactHtml(el, parsed){
+  const cat = S.telCat || '';
+  let html = '';
+  if (parsed.intro.length) html += '<p class="contact-intro">' + parsed.intro.map(esc).join('<br>') + '</p>';
+  html += '<div class="contact-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+    '<input id="contactSearch" type="search" value="' + esc(S.telQuery || '') + '" placeholder="업체·품목·번호 검색 (예: 비데, 1588)" aria-label="연락처 검색" autocomplete="off" enterkeyhint="search"></div>';
+  html += '<div class="contact-cats" role="tablist" aria-label="분류">' +
+    '<button type="button" class="contact-chip' + (!cat ? ' is-on' : '') + '" role="tab" aria-selected="' + (!cat ? 'true' : 'false') + '" data-contact-cat="">전체 <span class="contact-cat-n">' + parsed.count + '</span></button>' +
+    parsed.groups.map((g) => '<button type="button" class="contact-chip' + (cat === g.name ? ' is-on' : '') + '" role="tab" aria-selected="' + (cat === g.name ? 'true' : 'false') + '" data-contact-cat="' + esc(g.name) + '">' + esc(g.name) + ' <span class="contact-cat-n">' + g.rows.length + '</span></button>').join('') +
+    '</div>';
+  html += '<div class="contact-groups">' + parsed.groups.map((g) => {
+    return '<section class="contact-group" data-cat="' + esc(g.name) + '">' +
+      '<h3 class="contact-cat">[' + esc(g.name) + '] <span class="contact-cat-n">' + g.rows.length + '</span></h3>' +
+      '<div class="contact-rows">' + g.rows.map((r) => {
+        const hay = (g.name + ' ' + r.label + ' ' + r.num).toLowerCase();
+        return '<a class="tel-row' + (r.fax ? ' is-fax' : '') + '" data-hay="' + esc(hay) + '" href="tel:' + esc(r.num.replace(/[^0-9+]/g, '')) + '">' +
+          '<span class="tel-label">' + esc(r.label || '전화') + '</span>' +
+          '<span class="tel-num">' + (r.fax ? '📠' : '📞') + ' ' + esc(r.num) + '</span></a>';
+      }).join('') + '</div></section>';
+  }).join('') + '</div>';
+  html += '<p class="contact-empty" hidden>검색 결과가 없습니다</p>';
+  el.innerHTML = html;
+}
+function applyContactFilter(){
+  const box = $('#telLinks'); if (!box) return;
+  const q = String(S.telQuery || '').trim().toLowerCase().replace(/[-\s]/g, '');
+  const cat = S.telCat || '';
+  let shownTotal = 0;
+  Array.prototype.forEach.call(box.querySelectorAll('.contact-group'), (g) => {
+    let shown = 0;
+    Array.prototype.forEach.call(g.querySelectorAll('.tel-row'), (r) => {
+      const okCat = !cat || g.dataset.cat === cat;
+      const hay = String(r.dataset.hay || '').toLowerCase().replace(/[-\s]/g, '');
+      const ok = okCat && (!q || hay.indexOf(q) >= 0);
+      r.hidden = !ok;
+      if (ok) shown++;
+    });
+    g.hidden = shown === 0;
+    const n = g.querySelector('.contact-cat-n'); if (n) n.textContent = shown;
+    shownTotal += shown;
+  });
+  const empty = box.querySelector('.contact-empty'); if (empty) empty.hidden = shownTotal > 0;
+}
+function toggleNoteMode(){
+  const w = activeWork(); if (!w) return;
+  S.noteEditMode = !S.noteEditMode;
+  if (!S.noteEditMode) { S.telQuery = ''; S.telCat = ''; }
+  renderNoteView(w);
+  if (S.noteEditMode) {
+    const ta = $('#dNote');
+    if (ta) { autosize(ta); try { ta.focus(); } catch (e) {} }
+  }
 }
 function autosize(ta){
   if (!ta) return;
@@ -3939,17 +4181,37 @@ function renderPhotos(){
   if (hq) hq.hidden = dongLocked;
   const photos = isDongDoc(w) ? dongItemPhotos(w, dongSelKey()) : (S.photos[w.id] || []);
   const grid = $('#photoGrid');
+  // v89: 도면 항목(세대 도면의 전등/전열 도면 등)에 사진이 없으면 빈 '사진이 없어요' 줄을 숨깁니다.
+  if (isDongDoc(w) && !photos.length) {
+    const selLabel = (S.dongItemSel === 'water' && S.dongSubSel)
+      ? ((dongSubsFor(w).find((x) => x.id === S.dongSubSel) || {}).name || '')
+      : ((dongItems().find((x) => x.id === S.dongItemSel) || {}).name || '');
+    if (/도면/.test(selLabel)) {
+      grid.innerHTML = '';
+      $('#secPhotos').hidden = true;
+      $('#photosSummary').textContent = '';
+      return;
+    }
+  }
   if (!photos.length) {
     grid.innerHTML = (canEditWork(w) && !dongLocked) ? '<button type="button" class="photo-empty" data-act="addPhoto">' + CAM_SVG +
       '<strong>사진 올리기</strong><span>촬영하거나 앨범에서 고르기</span></button>' : '<p class="quiet-line">사진이 없어요.</p>';
   } else {
+    const canEdit = canEditWork(w);
+    const canMove = canEdit && photos.length > 1;
     grid.innerHTML = photos.map((p, i) => (
       '<figure class="photo" data-id="' + esc(p.id) + '" data-i="' + i + '">' +
-        '<button type="button" class="photo-thumb" data-act="openPhoto" aria-label="' + esc(p.caption || '사진') + ' 크게 보기"><img src="' + (p.thumb || p.data || '') + '" alt="' + esc(p.caption || '사진') + '" loading="lazy"></button>' +
+        '<div class="photo-media">' +
+          '<button type="button" class="photo-thumb" data-act="openPhoto" aria-label="' + esc(p.caption || '사진') + ' 크게 보기"><img src="' + (p.thumb || p.data || '') + '" alt="' + esc(p.caption || '사진') + '" loading="lazy"></button>' +
+          (canMove ? '<div class="photo-move">' +
+            '<button type="button" class="photo-mv" data-act="photoMove" data-dir="-1" aria-label="사진 순서 앞으로"' + (i === 0 ? ' disabled' : '') + '>‹</button>' +
+            '<button type="button" class="photo-mv" data-act="photoMove" data-dir="1" aria-label="사진 순서 뒤로"' + (i === photos.length - 1 ? ' disabled' : '') + '>›</button>' +
+          '</div>' : '') +
+          (canEdit ? '<button type="button" class="photo-del-badge" data-act="photoDel" aria-label="사진 빼기">' + X_SVG + '</button>' : '') +
+        '</div>' +
         '<figcaption class="photo-cap">' +
           '<div class="photo-row">' +
-            '<textarea class="auto photo-caption" rows="1" data-f="caption" placeholder="설명 한 줄 (선택)" aria-label="사진 설명" maxlength="200"' + (canEditWork(w) ? '' : ' readonly') + '>' + esc(p.caption || '') + '</textarea>' +
-            (canEditWork(w) ? '<button type="button" class="icon-btn" data-act="photoDel" aria-label="사진 빼기">' + X_SVG + '</button>' : '') +
+            '<textarea class="auto photo-caption" rows="1" data-f="caption" placeholder="설명 (선택)" aria-label="사진 설명" maxlength="200"' + (canEdit ? '' : ' readonly') + '>' + esc(p.caption || '') + '</textarea>' +
           '</div>' +
         '</figcaption>' +
       '</figure>'
@@ -4045,11 +4307,11 @@ function onPdfs(workId, rawList){
       }
       S.autoPdf = null;
       const dAuto = circuitIndexData ? circuitDrawingFor(pick) : null;
-      if (dAuto) openCircuitViewer(pick, dAuto); // v66: 전열 도면은 회로 뷰어로
+      if (dAuto) openCircuitViewer(pick, dAuto, circuitSiblingsFor(pick, list)); // v66: 전열 도면은 회로 뷰어로
       else if (/전열/.test(pick.name || '')) {
         preloadCircuitIndex().then((data) => {
           const d2 = data ? circuitDrawingFor(pick) : null;
-          if (d2) openCircuitViewer(pick, d2); else openPdfTab(pick);
+          if (d2) openCircuitViewer(pick, d2, circuitSiblingsFor(pick, list)); else openPdfTab(pick);
         });
       } else openPdfTab(pick);
     }
@@ -4168,7 +4430,7 @@ async function onPdfsClick(e){
     if (p0 && p0.url) {
       if (circuitIndexData) {
         const d0 = circuitDrawingFor(p0);
-        if (d0) { e.preventDefault(); openCircuitViewer(p0, d0); }
+        if (d0) { e.preventDefault(); openCircuitViewer(p0, d0, circuitSiblingsFor(p0, currentPdfs(w0))); }
         return; // index에 없는 도면은 앵커 기본 동작(PDF 새 탭) 그대로
       }
       const likelyCircuit = /전열/.test(p0.name || '') || (isDongDoc(w0) && /-h$/.test(dongSelKey() || ''));
@@ -4180,7 +4442,7 @@ async function onPdfsClick(e){
           new Promise((resolve) => setTimeout(() => resolve(null), 2500))
         ]);
         const d1 = data ? circuitDrawingFor(p0) : null;
-        if (d1) openCircuitViewer(p0, d1);
+        if (d1) openCircuitViewer(p0, d1, circuitSiblingsFor(p0, currentPdfs(w0)));
         else window.open(p0.url, '_blank', 'noopener');
         return;
       }
@@ -4262,6 +4524,15 @@ function circuitDrawingFor(p){
   if (!d || typeof d !== 'object' || !d.img || !d.circuits || typeof d.circuits !== 'object') return null;
   if (!Object.keys(d.circuits).length) return null;
   return d;
+}
+/* v89: 같은 평형 폴더 안의 다른 확장 도면(4장)을 뷰어 안 탭으로 바로 전환 */
+function circuitSiblingsFor(pdf, list){
+  if (!pdf) return [];
+  const baseOf = (p) => String((p && p.name) || '').replace(/\.pdf$/i, '').replace(/-[^-]*$/, '').trim();
+  const base = baseOf(pdf);
+  if (!base) return [];
+  const out = (list || []).filter((p) => p && circuitDrawingFor(p) && baseOf(p) === base);
+  return out.length > 1 ? out : [];
 }
 function circuitImgUrl(img){
   const s = String(img || '');
@@ -4517,6 +4788,10 @@ function wireCircuitViewer(){
     else if (pdf.url) window.open(pdf.url, '_blank', 'noopener');
   });
   $('#cvShare').addEventListener('click', shareCircuitImage);
+  // v89: PC 확대·축소·전체 맞춤
+  $('#cvZoomIn').addEventListener('click', () => { if (!cvState) return; const st = $('#cvStage'); cvZoomAt(st.clientWidth / 2, st.clientHeight / 2, cvState.scale * 1.3); });
+  $('#cvZoomOut').addEventListener('click', () => { if (!cvState) return; const st = $('#cvStage'); cvZoomAt(st.clientWidth / 2, st.clientHeight / 2, cvState.scale / 1.3); });
+  $('#cvZoomFit').addEventListener('click', () => { if (cvState) cvFit(true); });
   $('#cvBtns').addEventListener('click', (e) => {
     const b = e.target.closest('[data-cv]');
     if (b) selectCircuit(b.dataset.cv || '');
@@ -4709,6 +4984,9 @@ function openWork(id, opts){
   if (S.activeId !== id) {
     S.dongItemSel = null;
     S.dongSubSel = null;
+    S.noteEditMode = false; S.telQuery = ''; S.telCat = ''; // v89: 다른 글을 열면 연락처 검색·수정 상태 초기화
+    S.lbStripSig = '';
+    const dp = $('#detailPane'); if (dp) dp.scrollTop = 0; // v89: 오른쪽 상세 패널 맨 위부터
     if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; }
     flushActiveSave();
     S.dirty = new Set();
@@ -4734,6 +5012,7 @@ function closeActive(){
   if (S._unsubPhotos) { try { S._unsubPhotos(); } catch (e) {} S._unsubPhotos = null; }
   if (S._unsubPdfs) { try { S._unsubPdfs(); } catch (e) {} S._unsubPdfs = null; }
   S.activeId = null; S.renderedFor = null; S.pendingRemote = false; S.dongItemSel = null; S.dongSubSel = null;
+  S.noteEditMode = false; S.telQuery = ''; S.telCat = '';
   S.view = 'list'; syncView();
   histReplace(null);
   renderDetailState();
@@ -4749,6 +5028,7 @@ function goBackFromDetail(){
   if (S._unsubPhotos) { try { S._unsubPhotos(); } catch (e) {} S._unsubPhotos = null; }
   if (S._unsubPdfs) { try { S._unsubPdfs(); } catch (e) {} S._unsubPdfs = null; }
   S.activeId = null; S.renderedFor = null; S.pendingRemote = false; S.dongItemSel = null; S.dongSubSel = null;
+  S.noteEditMode = false; S.telQuery = ''; S.telCat = '';
   S.view = 'list'; syncView();
   histReplace(null);
   renderList();
@@ -4765,6 +5045,7 @@ function goUpLevel(){
     if (S._unsubPhotos) { try { S._unsubPhotos(); } catch (e) {} S._unsubPhotos = null; }
     if (S._unsubPdfs) { try { S._unsubPdfs(); } catch (e) {} S._unsubPdfs = null; }
     S.activeId = null; S.renderedFor = null; S.pendingRemote = false; S.dongItemSel = null; S.dongSubSel = null;
+    S.noteEditMode = false; S.telQuery = ''; S.telCat = '';
     S.view = 'list'; syncView(); renderList();
     document.title = '강서 힐스테이트 설비노트';
     window.scrollTo(0, 0);
@@ -5031,6 +5312,40 @@ async function updatePhotoField(photoId, field, value){
     await S.store.updatePhotoFields(workId, photoId, Object.assign({}, { [field]: value }), S.userName);
   } catch (err) { console.error(err); showToast('사진 정보를 저장하지 못했습니다'); }
 }
+/* v89: 사진 카드의 ‹/› 버튼 — 이웃 사진과 order 값을 맞바꿔 순서를 저장합니다. */
+async function movePhoto(photoId, dir){
+  const w = activeWork(); if (!w || !dir) return;
+  if (!canEditWork(w)) { showToast('수정은 관리자·작성자만 할 수 있어요', 2800); return; }
+  const all = S.photos[w.id] || [];
+  const photos = (isDongDoc(w) ? dongItemPhotos(w, dongSelKey()) : all).slice();
+  const i = photos.findIndex((x) => x.id === photoId);
+  const j = i + dir;
+  if (i < 0 || j < 0 || j >= photos.length) return;
+  const a = photos[i], b = photos[j];
+  const ao = photoOrd(a), bo = photoOrd(b);
+  let updates;
+  if (ao === bo) {
+    // 만든 시각이 같은 ms라 순서값이 겹치면 이 목록 전체에 0..n-1 순서를 매깁니다(드묾).
+    updates = photos.map((p, idx) => {
+      const ord = idx === i ? j : (idx === j ? i : idx);
+      p.order = ord;
+      return { id: p.id, fields: { order: ord } };
+    });
+  } else {
+    a.order = bo; b.order = ao;
+    updates = [{ id: a.id, fields: { order: bo } }, { id: b.id, fields: { order: ao } }];
+  }
+  // 화면 먼저 반영
+  S.photos[w.id] = sortPhotos(all);
+  renderPhotos(); updateDetailCounters();
+  try {
+    await Promise.all(updates.map((u) => S.store.updatePhotoFields(w.id, u.id, u.fields, S.userName)));
+    showToast(dir < 0 ? '사진을 앞으로 옮겼습니다' : '사진을 뒤로 옮겼습니다', 1400);
+  } catch (err) {
+    console.error('[photo] 순서 저장 실패', err);
+    showToast('사진 순서를 저장하지 못했습니다 — 연결을 확인하세요', 3200);
+  }
+}
 async function onPhotosClick(e){
   const add = e.target.closest('[data-act="addPhoto"]');
   if (add) { $('#galleryInput').click(); return; }
@@ -5041,6 +5356,12 @@ async function onPhotosClick(e){
     const photos = (w0 && isDongDoc(w0)) ? dongItemPhotos(w0, dongSelKey()) : (S.photos[S.activeId] || []);
     const i = photos.findIndex((p) => p.id === fig.dataset.id);
     if (i >= 0) openLightbox(i);
+    return;
+  }
+  const mv = e.target.closest('[data-act="photoMove"]');
+  if (mv) {
+    const fig = mv.closest('.photo');
+    if (fig) movePhoto(fig.dataset.id, Number(mv.dataset.dir) || 0);
     return;
   }
   const del = e.target.closest('[data-act="photoDel"]');
@@ -5070,6 +5391,7 @@ function openLightbox(i){
   $('#lightbox').hidden = false;
   document.body.classList.add('no-scroll');
   S._lbHasHist = histLevel({ modal: 'lightbox' });
+  buildLbStrip(photos);
   updateLightbox();
   $('#lbClose').focus();
 }
@@ -5078,7 +5400,8 @@ function closeLightbox(fromPop){
   $('#lightbox').hidden = true;
   document.body.classList.remove('no-scroll');
   setLbOpen(null);
-  S.lbIndex = -1; S.lbToken++;
+  S.lbIndex = -1; S.lbToken++; S.lbStripSig = '';
+  const strip = $('#lbStrip'); if (strip) strip.innerHTML = '';
   const hadHist = S._lbHasHist;
   S._lbHasHist = false;
   if (!fromPop && hadHist && history.state && history.state.modal === 'lightbox' && curHistIdx > 0) {
@@ -5092,6 +5415,30 @@ function stepLightbox(d){
   const n = S.lbIndex + d;
   if (n < 0 || n >= photos.length) return;
   S.lbIndex = n; updateLightbox();
+}
+/* v89: 라이트박스 하단 썸네일 이동 바 — 20장 같은 글도 바로 넘길 수 있게 */
+function buildLbStrip(photos){
+  const el = $('#lbStrip'); if (!el) return;
+  const sig = photos.map((p) => p.id).join(',');
+  if (S.lbStripSig === sig) return;
+  S.lbStripSig = sig;
+  if (photos.length < 2) { el.innerHTML = ''; return; }
+  el.innerHTML = photos.map((p, i) =>
+    '<button type="button" class="lb-thumb" data-lb-i="' + i + '" aria-label="' + (i + 1) + '번째 사진 보기' + (p.caption ? ' — ' + esc(p.caption) : '') + '">' +
+      '<img src="' + (p.thumb || p.data || '') + '" alt="" loading="lazy"></button>').join('');
+  syncLbStrip();
+}
+function syncLbStrip(){
+  const el = $('#lbStrip'); if (!el) return;
+  Array.prototype.forEach.call(el.children, (b) => {
+    const on = Number(b.dataset.lbI) === S.lbIndex;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-current', on ? 'true' : 'false');
+    if (on) {
+      const left = b.offsetLeft - (el.clientWidth - b.offsetWidth) / 2;
+      try { el.scrollTo({ left: Math.max(0, left), behavior: 'smooth' }); } catch (e) { el.scrollLeft = Math.max(0, left); }
+    }
+  });
 }
 function lbMetaText(p, loading){
   return (p.w || '?') + '×' + (p.h || '?') + ' · ' + fmtBytes(p.bytes) + (p.r2 ? ' · 원본(R2)' : (p.hq ? ' · 고화질' : '')) + (loading ? ' · 불러오는 중…' : '') + ' · ' + (p.createdBy || '') + ' · ' + fmtShort(p.createdAt);
@@ -5120,6 +5467,7 @@ function updateLightbox(){
   $('#lbCaption').textContent = p.caption || '설명 없음';
   $('#lbPrev').disabled = S.lbIndex === 0;
   $('#lbNext').disabled = S.lbIndex === photos.length - 1;
+  syncLbStrip();
   // R2 고화질 원본이 있으면 우선 표시 (실패하면 썸네일로 되돌림)
   if (p.fullUrl) {
     const lbImg = $('#lbImg');
@@ -5624,10 +5972,7 @@ function wireEvents(){
     if (cvState && cvState.scale > 1.05) return; // v57: 회로 뷰어 확대 중에는 가장자리 끌기가 이동 우선
     if (dx > 70 && dy < 70) goUpLevel();
   }, { passive: true });
-  $('#folderBackBtn').addEventListener('click', () => {
-    if (S.folderId === DONG_CAT && S.dongSel) { S.dongSel = null; renderList(); window.scrollTo(0, 0); return; }
-    goHome();
-  });
+  $('#folderBackBtn').addEventListener('click', () => { goHome(); }); // v89: 라벨 그대로 '전체 게시판'→홈(동 상세는 '‹ 동 목록'이 담당)
   $('#folderManageBtn').addEventListener('click', () => requestFolderAdmin(false));
   $('#adminCancel').addEventListener('click', closeAdminModal);
   $('#adminOk').addEventListener('click', submitAdminPin);
@@ -5672,8 +6017,8 @@ function wireEvents(){
     const clear = e.target.closest('[data-act="clearFilter"]');
     if (clear) { S.q = ''; $('#searchInput').value = ''; renderList(); return; }
     const dongCard = e.target.closest('[data-dong]');
-    if (dongCard) { histLevel(); S.dongSel = dongCard.dataset.dong; renderList(); $('#workList').scrollTop = 0; window.scrollTo(0, 0); return; }
-    if (e.target.closest('[data-act="dongBack"]')) { S.dongSel = null; renderList(); $('#workList').scrollTop = 0; window.scrollTo(0, 0); return; }
+    if (dongCard) { histLevel(); if (S.activeId) closeActive(); S.dongSel = dongCard.dataset.dong; renderList(); $('#workList').scrollTop = 0; window.scrollTo(0, 0); return; }
+    if (e.target.closest('[data-act="dongBack"]')) { if (S.activeId) closeActive(); S.dongSel = null; renderList(); $('#workList').scrollTop = 0; window.scrollTo(0, 0); return; }
     if (e.target.closest('[data-act="dongItemAdmin"]')) { requestDongItemAdmin(); return; }
     const seedBtn = e.target.closest('[data-seed-line]');
     if (seedBtn) { openSeedLine(seedBtn.dataset.seedDong, seedBtn.dataset.seedLine); return; }
@@ -5811,6 +6156,20 @@ function wireEvents(){
     w.note = e.target.value; autosize(e.target); touch(w); markDirty('note'); scheduleSave();
     scheduleYoutubeRender();
   });
+  // v89: 업체 연락처 — 기본은 전화 버튼 목록, '✎ 수정'을 눌렀을 때만 원본 텍스트 입력칸
+  $('#noteModeBtn').addEventListener('click', toggleNoteMode);
+  $('#telLinks').addEventListener('input', (e) => {
+    if (e.target && e.target.id === 'contactSearch') { S.telQuery = e.target.value || ''; applyContactFilter(); }
+  });
+  $('#telLinks').addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-contact-cat]'); if (!chip) return;
+    S.telCat = chip.dataset.contactCat || '';
+    Array.prototype.forEach.call($('#telLinks').querySelectorAll('.contact-chip'), (c) => {
+      const on = (c.dataset.contactCat || '') === S.telCat;
+      c.classList.toggle('is-on', on); c.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    applyContactFilter();
+  });
   $('#detail').addEventListener('focusout', () => {
     setTimeout(() => {
       if (S.pendingRemote && !isEditingDetail()) {
@@ -5860,6 +6219,11 @@ function wireEvents(){
   }, { passive: true });
   $('#lbPrev').addEventListener('click', () => stepLightbox(-1));
   $('#lbNext').addEventListener('click', () => stepLightbox(1));
+  $('#lbStrip').addEventListener('click', (e) => { // v89: 하단 썸네일 바로 이동
+    const b = e.target.closest('[data-lb-i]'); if (!b) return;
+    const n = Number(b.dataset.lbI);
+    if (Number.isFinite(n)) { S.lbIndex = n; updateLightbox(); }
+  });
 
   // 모달
   $('#modalCancel').addEventListener('click', () => closeModal(false));
