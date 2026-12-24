@@ -2892,7 +2892,9 @@ function dongTemplateNote(areaText){
   ].join('\n');
 }
 const DONG_ROOF = {"101동": "옥상 12↔34 이동 불가", "102동": "옥상 12↔34 이동 불가", "104동": "옥상 12↔34 이동 불가", "105동": "옥상 12↔34 이동 불가", "107동": "옥상 12↔34 이동 불가", "109동": "옥상 12↔34 이동 가능", "110동": "옥상 12↔34 이동 불가", "111동": "옥상 12↔34 이동 불가", "115동": "옥상 12↔34·34↔56 이동 불가", "116동": "옥상 12↔34 이동 불가", "120동": "옥상 12↔34 이동 불가", "121동": "옥상 12↔34 이동 가능", "123동": "옥상 12↔34 이동 불가", "124동": "옥상 12↔34 이동 불가", "125동": "옥상 12↔34 이동 불가", "129동": "옥상 12↔34·34↔56 이동 가능", "131동": "옥상 123↔45 이동 가능", "132동": "옥상 12↔34 불가 · 34↔56 가능", "133동": "옥상 12↔345 이동 불가", "135동": "옥상 12↔34 불가 · 34↔56 가능", "136동": "옥상 12↔34·34↔56 이동 불가", "137동": "옥상 12↔34 이동 가능"};
-/* v83: 옥상 연결 문구를 구간별로 읽어 미니 SVG 아이콘 생성 — 이동 가능=초록 ↔, 불가=빨간 × */
+/* v85: 옥상 연결 문구를 구간별로 읽어 아파트 미니 SVG 아이콘 생성
+   · 라인 거리 건물 실루엣(옥상 난간·옥탑·창문·번호판)으로 그리고,
+   · 이동 가능 = 같은 높이 + 초록 실선 옥상 다리(↔), 불가 = 높이차(실제 최고층 차이, 같으면 고정 단짝) + 빨간 점선·× */
 function parseDongRoof(spec){
   const s = String(spec || '');
   const hits = [];
@@ -2912,45 +2914,90 @@ function parseDongRoof(spec){
   }
   return out;
 }
-function dongRoofIconSvg(spec){
+function dongRoofIconSvg(spec, floorMap){
   const links = parseDongRoof(spec);
   if (!links.length) return '';
   const labels = [], idx = {};
   links.forEach((l) => {
     [l.a, l.b].forEach((t) => { if (!(t in idx)) { idx[t] = labels.length; labels.push(t); } });
   });
-  const H = 24, BH = 18, BY = 3, GAP = 19;
-  const bw = (t) => Math.round(t.length * 5.6 + 8);
+  /* '가능'으로 이어진 건물은 같은 높이로 그린다 — 그래야 옥상 다리가 수평으로 이어진다 */
+  const parent = labels.map((_, i) => i);
+  const find = (i) => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+  const join = (i, j) => { const a = find(i), b = find(j); if (a !== b) parent[b] = a; };
+  links.forEach((l) => { if (l.ok) join(idx[l.a], idx[l.b]); });
+  /* 실재 최고층 — floorMap[라인숫자]에 그 라인의 저층 • 고층 구분 최고층이 있으면 사용 */
+  const floorOf = (t) => (floorMap && typeof floorMap[t] === 'number' && isFinite(floorMap[t])) ? floorMap[t] : null;
+  const compFloor = {};
+  labels.forEach((t, i) => {
+    const r = find(i), f = floorOf(t);
+    if (f !== null && (compFloor[r] === undefined || f > compFloor[r])) compFloor[r] = f;
+  });
+  const roots = [];
+  labels.forEach((_, i) => { const r = find(i); if (roots.indexOf(r) < 0) roots.push(r); });
+  /* 왼쪽부터 건물 묶음 높이(offset: 클수록 높음) 배정 — '불가' 경계는 실제 층수 차이만큼,
+     층수가 같거나 모르면 고정 단짝(3.8px)으로 높이를 어긋내 한눈에 막힘이 보이게 */
+  const compOff = {};
+  let prevRoot = null;
+  roots.forEach((r, k) => {
+    if (k === 0) { compOff[r] = 0; prevRoot = r; return; }
+    const pf = compFloor[prevRoot], cf = compFloor[r];
+    let diff = (pf !== undefined && cf !== undefined) ? (cf - pf) : 0;
+    let step;
+    if (diff !== 0) step = Math.min(7, Math.max(3.8, Math.abs(diff) * 2.2));
+    else { step = 3.8; diff = (k % 2 === 1) ? 1 : -1; }
+    compOff[r] = compOff[prevRoot] + (diff > 0 ? step : -step);
+    prevRoot = r;
+  });
+  const offs = labels.map((_, i) => compOff[find(i)]);
+  const minO = Math.min.apply(null, offs), maxO = Math.max.apply(null, offs);
+  const range = maxO - minO, k2 = range > 6.2 ? 6.2 / range : 1;
+  const offOf = (i) => (offs[i] - minO) * k2;
+  const H = 34, GAP = 20, PAD = 1.6;
+  const bw = (t) => (String(t).length >= 3 ? 27 : 22);
   const xs = [];
-  let cur = 1;
+  let cur = PAD;
   labels.forEach((t, i) => { if (i) cur += GAP; xs.push(cur); cur += bw(t); });
-  const W = cur + 1;
+  const W = cur + PAD;
   const okNode = {}, badNode = {};
   links.forEach((l) => { if (l.ok) { okNode[l.a] = 1; okNode[l.b] = 1; } else { badNode[l.a] = 1; badNode[l.b] = 1; } });
+  const roofMidOf = (i) => 11.9 - offOf(i);
   let svg = '';
   links.forEach((l) => {
     let ia = idx[l.a], ib = idx[l.b];
     if (ia > ib) { const t = ia; ia = ib; ib = t; }
-    const x1 = xs[ia] + bw(labels[ia]), x2 = xs[ib];
-    const mid = (x1 + x2) / 2;
-    if (x2 - x1 < 12) return;
+    const x1 = xs[ia] + bw(labels[ia]), x2 = xs[ib], mid = (x1 + x2) / 2;
+    const y1 = roofMidOf(ia), y2 = roofMidOf(ib), ym = (y1 + y2) / 2;
     if (l.ok) {
-      svg += '<line x1="' + (x1 + 4) + '" y1="12" x2="' + (x2 - 4) + '" y2="12" stroke="#1e7a4a" stroke-width="2" stroke-linecap="round"/>' +
-        '<path d="M' + x1 + ' 12 L' + (x1 + 5.2) + ' 8.4 L' + (x1 + 5.2) + ' 15.6 Z" fill="#1e7a4a"/>' +
-        '<path d="M' + x2 + ' 12 L' + (x2 - 5.2) + ' 8.4 L' + (x2 - 5.2) + ' 15.6 Z" fill="#1e7a4a"/>';
+      svg += '<line x1="' + (x1 - 0.4) + '" y1="' + y1 + '" x2="' + (x2 + 0.4) + '" y2="' + y2 + '" stroke="#1e7a4a" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<circle cx="' + mid + '" cy="' + ym + '" r="5.1" fill="#e3f1e9" stroke="#1e7a4a" stroke-width="1.1"/>' +
+        '<text x="' + mid + '" y="' + ym + '" text-anchor="middle" dominant-baseline="central" font-size="7.6" font-weight="900" fill="#17603a" font-family="inherit">↔</text>';
     } else {
-      svg += '<line x1="' + x1 + '" y1="12" x2="' + x2 + '" y2="12" stroke="#b0463a" stroke-width="1.6" stroke-dasharray="2.2 2.6" stroke-linecap="round"/>' +
-        '<circle cx="' + mid + '" cy="12" r="5.6" fill="#f1efe9"/>' +
-        '<path d="M' + (mid - 3.1) + ' 8.9 L' + (mid + 3.1) + ' 15.1 M' + (mid + 3.1) + ' 8.9 L' + (mid - 3.1) + ' 15.1" stroke="#b23b2e" stroke-width="2.1" stroke-linecap="round"/>';
+      svg += '<line x1="' + (x1 - 0.4) + '" y1="' + y1 + '" x2="' + (x2 + 0.4) + '" y2="' + y2 + '" stroke="#b0463a" stroke-width="1.6" stroke-dasharray="2.2 2.5" stroke-linecap="round"/>' +
+        '<circle cx="' + mid + '" cy="' + ym + '" r="5.1" fill="#f1efe9" stroke="#d9a79f" stroke-width="0.9"/>' +
+        '<path d="M' + (mid - 2.7) + ' ' + (ym - 2.7) + ' L' + (mid + 2.7) + ' ' + (ym + 2.7) + ' M' + (mid + 2.7) + ' ' + (ym - 2.7) + ' L' + (mid - 2.7) + ' ' + (ym + 2.7) + '" stroke="#b23b2e" stroke-width="2" stroke-linecap="round"/>';
     }
   });
   labels.forEach((t, i) => {
-    const w = bw(t), x = xs[i];
+    const w = bw(t), x = xs[i], cx = x + w / 2, o = offOf(i);
     const both = okNode[t] && badNode[t];
     const fill = both ? '#ffffff' : (okNode[t] ? '#edf6f1' : '#fbf1ee');
     const stroke = both ? '#9aa49d' : (okNode[t] ? '#4f9a77' : '#c68d84');
-    svg += '<rect x="' + x + '" y="' + BY + '" width="' + w + '" height="' + BH + '" rx="4.5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2"/>' +
-      '<text x="' + (x + w / 2) + '" y="12.2" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="800" fill="#1a1f1c" font-family="inherit">' + t + '</text>';
+    const long = String(t).length >= 3, pw = long ? 11 : 9;
+    // 몸체 — 높은 건물은 위로 길어진다(아래는 바닥 33에 맞춤)
+    svg += '<rect x="' + x + '" y="' + (13 - o) + '" width="' + w + '" height="' + (20 + o) + '" rx="2.2" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.3"/>' +
+      // 옥상 난간
+      '<rect x="' + (x - 0.9) + '" y="' + (10.6 - o) + '" width="' + (w + 1.8) + '" height="2.6" rx="1" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2"/>' +
+      // 옥탑
+      '<rect x="' + (cx - pw / 2) + '" y="' + (6.8 - o) + '" width="' + pw + '" height="3.8" rx="1" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2"/>';
+    // 창문 2줄 × 3칸
+    const ws = 2.9, wg = 2.2, ww = 3 * ws + 2 * wg, wx = x + (w - ww) / 2, wy = 14.9 - o;
+    for (let rr = 0; rr < 2; rr++) for (let cc = 0; cc < 3; cc++) {
+      svg += '<rect x="' + (wx + cc * (ws + wg)) + '" y="' + (wy + rr * (ws + 1.7)) + '" width="' + ws + '" height="' + ws + '" rx="0.6" fill="' + stroke + '" opacity=".5"/>';
+    }
+    // 라인 번호 — 아래 흰 번호판에 또렷하게
+    svg += '<rect x="' + (x + 2.0) + '" y="24.4" width="' + (w - 4.0) + '" height="6.8" rx="1.7" fill="#ffffff" stroke="' + stroke + '" stroke-width="0.7"/>' +
+      '<text x="' + cx + '" y="29.4" text-anchor="middle" font-size="' + (long ? 7.4 : 8.6) + '" font-weight="800" fill="#1a1f1c" font-family="inherit">' + esc(t) + '</text>';
   });
   const tEsc = esc(spec);
   return '<span class="roof-ic" role="img" aria-label="' + tEsc + '" title="' + tEsc + '">' +
@@ -3010,14 +3057,14 @@ function dongFloorRange(text){
     nums.push(parseInt(m[1], 10));
     if (m[2]) nums.push(parseInt(m[2], 10));
   }
-  if (!nums.length) return { short: '', raw: '' };
+  if (!nums.length) return { short: '', raw: '', lo: null, hi: null };
   const lo = Math.min.apply(null, nums), hi = Math.max.apply(null, nums);
-  return { short: (lo === hi ? String(hi) : lo + '~' + hi) + '층', raw: s.trim() };
+  return { short: (lo === hi ? String(hi) : lo + '~' + hi) + '층', raw: s.trim(), lo: lo, hi: hi };
 }
 function dongLineFloor(w){
-  if (!w) return { short: '', raw: '' };
+  if (!w) return { short: '', raw: '', lo: null, hi: null };
   const id = dongFloorItemId();
-  if (!id) return { short: '', raw: '' };
+  if (!id) return { short: '', raw: '', lo: null, hi: null };
   return dongFloorRange(dongItemValue(w, id));
 }
 function renderDongView(folder){
@@ -3051,9 +3098,16 @@ function renderDongView(folder){
   $('#listCount').textContent = sel.name + ' · 라인 ' + sel.lines.length + '개';
   const scTop = el.scrollTop; // v82: 다시 그려도 스크롤 위치 유지
   const roofTxt = DONG_ROOF[sel.name] || '';
+  /* v85: 옥상 아이콘 높이차에 쓸 라인별 최고층을 이 동의 라인 문서에서 모은다 (예: {'12': 20, '34': 21}) */
+  const roofFloors = {};
+  if (roofTxt) sel.lines.forEach((x) => {
+    if (!x.doc) return;
+    const fl = dongLineFloor(x.doc);
+    if (fl.hi !== null) roofFloors[String(x.name || '').replace(/[^0-9]/g, '')] = fl.hi;
+  });
   el.innerHTML = '<div class="dong-head"><button type="button" class="dong-back" data-act="dongBack">‹ 동 목록</button>' +
     '<span class="dong-head-name">' + esc(sel.name) + '</span>' +
-    (roofTxt ? '<span class="dong-roof-group"><span class="dong-roof' + (roofTxt.indexOf('가능') >= 0 && roofTxt.indexOf('불가') < 0 ? ' ok' : '') + '">' + esc(roofTxt) + '</span>' + dongRoofIconSvg(roofTxt) + '</span>' : '') +
+    (roofTxt ? '<span class="dong-roof-group"><span class="dong-roof' + (roofTxt.indexOf('가능') >= 0 && roofTxt.indexOf('불가') < 0 ? ' ok' : '') + '">' + esc(roofTxt) + '</span>' + dongRoofIconSvg(roofTxt, roofFloors) + '</span>' : '') +
     '</div>' +
     '<div class="line-cards">' + sel.lines.map((x) => {
       const w = x.doc;
