@@ -602,6 +602,10 @@ svg{flex:none;}
 .dong-head-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;}
 .dong-roof{font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.35;}
 .dong-roof.ok{color:var(--accent-strong);}
+/* v83: 옥상 텍스트 오른쪽 라인 연결 미니 아이콘 — 라인 블록 + 초록 ↔(연결) / 빨간 ×(막힘) */
+.dong-roof-group{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;}
+.roof-ic{flex:none;display:inline-flex;align-items:center;line-height:0;}
+.roof-ic svg{display:block;width:auto;}
 /* v82: 라인 카드 = 통째로 누르는 버튼 — [전등][전열] 도면 버튼 줄 제거, 카드 어디를 눌러도 라인 상세가 열림 */
 .line-cards{display:flex;flex-direction:column;gap:10px;padding:12px 14px 18px;}
 .work-row.line-card{display:block;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 1px 2px rgba(20,30,25,.04);text-align:left;}
@@ -2885,6 +2889,70 @@ function dongTemplateNote(areaText){
   ].join('\n');
 }
 const DONG_ROOF = {"101동": "옥상 12↔34 이동 불가", "102동": "옥상 12↔34 이동 불가", "104동": "옥상 12↔34 이동 불가", "105동": "옥상 12↔34 이동 불가", "107동": "옥상 12↔34 이동 불가", "109동": "옥상 12↔34 이동 가능", "110동": "옥상 12↔34 이동 불가", "111동": "옥상 12↔34 이동 불가", "115동": "옥상 12↔34·34↔56 이동 불가", "116동": "옥상 12↔34 이동 불가", "120동": "옥상 12↔34 이동 불가", "121동": "옥상 12↔34 이동 가능", "123동": "옥상 12↔34 이동 불가", "124동": "옥상 12↔34 이동 불가", "125동": "옥상 12↔34 이동 불가", "129동": "옥상 12↔34·34↔56 이동 가능", "131동": "옥상 123↔45 이동 가능", "132동": "옥상 12↔34 불가 · 34↔56 가능", "133동": "옥상 12↔345 이동 불가", "135동": "옥상 12↔34 불가 · 34↔56 가능", "136동": "옥상 12↔34·34↔56 이동 불가", "137동": "옥상 12↔34 이동 가능"};
+/* v83: 옥상 연결 문구를 구간별로 읽어 미니 SVG 아이콘 생성 — 이동 가능=초록 ↔, 불가=빨간 × */
+function parseDongRoof(spec){
+  const s = String(spec || '');
+  const hits = [];
+  const re = /(\d+)\s*↔\s*(\d+)/g;
+  let m;
+  while ((m = re.exec(s))) hits.push({ a: m[1], b: m[2], start: m.index, end: re.lastIndex });
+  // 구간 뒤에 붙은 문구로 상태 판정 — '12↔34 불가 · 34↔56 가능'은 구간마다, '12↔34·34↔56 이동 불가'는 뒤 문구를 같이 씀
+  const out = hits.map((h, i) => {
+    const tail = s.slice(h.end, i + 1 < hits.length ? hits[i + 1].start : s.length);
+    return { a: h.a, b: h.b, ok: tail.indexOf('가능') >= 0 ? true : (tail.indexOf('불가') >= 0 ? false : null) };
+  });
+  for (let i = out.length - 1; i >= 0; i--) {
+    if (out[i].ok === null && i + 1 < out.length && out[i + 1].ok !== null) out[i].ok = out[i + 1].ok;
+  }
+  for (let i = 0; i < out.length; i++) {
+    if (out[i].ok === null) out[i].ok = i > 0 ? out[i - 1].ok : false;
+  }
+  return out;
+}
+function dongRoofIconSvg(spec){
+  const links = parseDongRoof(spec);
+  if (!links.length) return '';
+  const labels = [], idx = {};
+  links.forEach((l) => {
+    [l.a, l.b].forEach((t) => { if (!(t in idx)) { idx[t] = labels.length; labels.push(t); } });
+  });
+  const H = 24, BH = 18, BY = 3, GAP = 19;
+  const bw = (t) => Math.round(t.length * 5.6 + 8);
+  const xs = [];
+  let cur = 1;
+  labels.forEach((t, i) => { if (i) cur += GAP; xs.push(cur); cur += bw(t); });
+  const W = cur + 1;
+  const okNode = {}, badNode = {};
+  links.forEach((l) => { if (l.ok) { okNode[l.a] = 1; okNode[l.b] = 1; } else { badNode[l.a] = 1; badNode[l.b] = 1; } });
+  let svg = '';
+  links.forEach((l) => {
+    let ia = idx[l.a], ib = idx[l.b];
+    if (ia > ib) { const t = ia; ia = ib; ib = t; }
+    const x1 = xs[ia] + bw(labels[ia]), x2 = xs[ib];
+    const mid = (x1 + x2) / 2;
+    if (x2 - x1 < 12) return;
+    if (l.ok) {
+      svg += '<line x1="' + (x1 + 4) + '" y1="12" x2="' + (x2 - 4) + '" y2="12" stroke="#1e7a4a" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M' + x1 + ' 12 L' + (x1 + 5.2) + ' 8.4 L' + (x1 + 5.2) + ' 15.6 Z" fill="#1e7a4a"/>' +
+        '<path d="M' + x2 + ' 12 L' + (x2 - 5.2) + ' 8.4 L' + (x2 - 5.2) + ' 15.6 Z" fill="#1e7a4a"/>';
+    } else {
+      svg += '<line x1="' + x1 + '" y1="12" x2="' + x2 + '" y2="12" stroke="#b0463a" stroke-width="1.6" stroke-dasharray="2.2 2.6" stroke-linecap="round"/>' +
+        '<circle cx="' + mid + '" cy="12" r="5.6" fill="#f1efe9"/>' +
+        '<path d="M' + (mid - 3.1) + ' 8.9 L' + (mid + 3.1) + ' 15.1 M' + (mid + 3.1) + ' 8.9 L' + (mid - 3.1) + ' 15.1" stroke="#b23b2e" stroke-width="2.1" stroke-linecap="round"/>';
+    }
+  });
+  labels.forEach((t, i) => {
+    const w = bw(t), x = xs[i];
+    const both = okNode[t] && badNode[t];
+    const fill = both ? '#ffffff' : (okNode[t] ? '#edf6f1' : '#fbf1ee');
+    const stroke = both ? '#9aa49d' : (okNode[t] ? '#4f9a77' : '#c68d84');
+    svg += '<rect x="' + x + '" y="' + BY + '" width="' + w + '" height="' + BH + '" rx="4.5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2"/>' +
+      '<text x="' + (x + w / 2) + '" y="12.2" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="800" fill="#1a1f1c" font-family="inherit">' + t + '</text>';
+  });
+  const tEsc = esc(spec);
+  return '<span class="roof-ic" role="img" aria-label="' + tEsc + '" title="' + tEsc + '">' +
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true" focusable="false">' + svg + '</svg></span>';
+}
 /* v81: 라인 카드 정보 — 호수와 평형을 한 번만 깔끔하게 정리 */
 function dongAreaUnits(line, areas, docAreaText){
   let units = [];
@@ -2950,9 +3018,10 @@ function renderDongView(folder){
   newBtn.textContent = '＋ ' + sel.name + ' 라인 추가';
   $('#listCount').textContent = sel.name + ' · 라인 ' + sel.lines.length + '개';
   const scTop = el.scrollTop; // v82: 다시 그려도 스크롤 위치 유지
+  const roofTxt = DONG_ROOF[sel.name] || '';
   el.innerHTML = '<div class="dong-head"><button type="button" class="dong-back" data-act="dongBack">‹ 동 목록</button>' +
     '<span class="dong-head-name">' + esc(sel.name) + '</span>' +
-    (DONG_ROOF[sel.name] ? '<span class="dong-roof' + (DONG_ROOF[sel.name].indexOf('가능') >= 0 && DONG_ROOF[sel.name].indexOf('불가') < 0 ? ' ok' : '') + '">' + esc(DONG_ROOF[sel.name]) + '</span>' : '') +
+    (roofTxt ? '<span class="dong-roof-group"><span class="dong-roof' + (roofTxt.indexOf('가능') >= 0 && roofTxt.indexOf('불가') < 0 ? ' ok' : '') + '">' + esc(roofTxt) + '</span>' + dongRoofIconSvg(roofTxt) + '</span>' : '') +
     '</div>' +
     '<div class="line-cards">' + sel.lines.map((x) => {
       const w = x.doc;
