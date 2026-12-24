@@ -4999,7 +4999,8 @@ async function renderCircuitCanvas(){
   const info = $('#cvInfo').textContent || '';
   const sel = cvState.sel || '';
   const selLabel = sel || '전체';
-  const bandText = title + ' · ' + selLabel + (sel && info ? ' · ' + info : '');
+  // info는 이미 선택 회로명(R1 주방 …)으로 시작하므로 제목 띠에서 회로명을 두 번 적지 않습니다.
+  const bandText = (sel && info) ? (title + ' · ' + info) : (title + ' · ' + selLabel);
   const canvas = await renderCircuitPageCanvas(cvState.pdf, cvState.drawing, sel, bandText);
   return { canvas: canvas, title: title, sel: sel, selLabel: selLabel };
 }
@@ -5021,7 +5022,7 @@ async function shareCircuitBundle(){
       const baseTitle = String(p.name || '전열 도면').replace(/\.pdf$/i, '').replace(/-[^-]*$/, '');
       const variant = dwgVariantLabel(p.name);
       const info = sel ? circuitInfoText(d, sel) : '';
-      const bandText = baseTitle + ' · ' + variant + ' · ' + (sel || '전체') + (info ? ' · ' + info : '');
+      const bandText = baseTitle + ' · ' + variant + ' · ' + ((sel && info) ? info : (sel || '전체'));
       const canvas = await renderCircuitPageCanvas(p, d, sel, bandText);
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9));
       if (!blob) throw new Error('페이지 이미지 생성 실패');
