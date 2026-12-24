@@ -601,6 +601,26 @@ svg{flex:none;}
 .dong-head-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;}
 .dong-roof{font-size:13.5px;font-weight:700;color:var(--muted);}
 .dong-roof.ok{color:var(--accent-strong);}
+.dwg-short{margin:10px 14px 2px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);}
+.dwg-short-title{font-size:16px;font-weight:800;margin-bottom:6px;}
+.dwg-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line-soft);}
+.dwg-row:first-of-type{border-top:0;}
+.dwg-type{flex:1;min-width:0;font-size:16px;font-weight:800;white-space:nowrap;}
+.dwg-btn{flex:none;min-width:76px;height:44px;padding:0 14px;border:1.5px solid var(--accent-line);border-radius:10px;background:var(--accent-tint);color:var(--accent-strong);font-size:16px;font-weight:900;}
+.dwg-btn:active{transform:scale(.97);}
+.dwg-btn.is-none{opacity:.35;border-color:var(--line);background:var(--surface-2);color:var(--muted);}
+.line-card{border-top:1px solid var(--line-soft);}
+.line-card .work-row{border-top:0;padding-bottom:4px;}
+.line-dwg{padding:2px 14px 12px;}
+.line-dwg .dwg-row{border-top:0;padding:4px 0;}
+.dwg-sheet-back{position:fixed;inset:0;z-index:125;background:rgba(10,14,11,.5);display:flex;align-items:flex-end;justify-content:center;}
+.dwg-sheet{width:100%;max-width:560px;max-height:80dvh;overflow:auto;background:var(--surface);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));}
+.dwg-sheet h3{font-size:18px;font-weight:900;margin-bottom:10px;}
+.dwg-sheet-btn{display:block;width:100%;min-height:54px;margin-top:8px;padding:10px 14px;border:1.5px solid var(--accent-line);border-radius:12px;background:var(--accent-tint);color:var(--accent-strong);font-size:17px;font-weight:900;text-align:left;}
+.dwg-sheet-close{width:100%;height:50px;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:transparent;font-size:16px;font-weight:800;color:var(--ink);}
+.cv-tabs{display:flex;gap:5px;padding:2px 8px 0;overflow-x:auto;scrollbar-width:none;}
+.cv-tab{flex:1 0 auto;min-height:38px;padding:4px 10px;border:1.5px solid rgba(255,255,255,.3);border-radius:9px;background:transparent;color:#fff;font-size:14px;font-weight:800;white-space:nowrap;}
+.cv-tab.on{background:#eef0ea;color:#14201a;border-color:#eef0ea;}
 .dong-guide{padding:8px 16px 2px;font-size:14.5px;line-height:1.55;color:var(--muted);word-break:keep-all;}
 
 /* ── v18: 동별 현황 항목 카드 ── */
@@ -1110,6 +1130,7 @@ svg{flex:none;}
     <button type="button" class="cv-close" id="cvShare">공유</button>
     <button type="button" class="cv-close" id="cvClose">닫기</button>
   </div>
+  <div class="cv-tabs" id="cvTabs" hidden></div>
   <div class="cv-btns" id="cvBtns"></div>
   <div class="cv-info-bar"><span class="cv-info" id="cvInfo"></span></div>
   <div class="cv-stage" id="cvStage">
@@ -1127,6 +1148,11 @@ svg{flex:none;}
     <span class="cv-hint">핀치 확대 · 끌어서 이동 · 두 번 톡 = 확대/원위치</span>
   </div>
 </div>
+
+<div class="dwg-sheet-back" id="dwgSheetBack" hidden><div class="dwg-sheet" role="dialog" aria-modal="true" aria-label="도면 목록">
+  <h3 id="dwgSheetTitle"></h3><div id="dwgSheetList"></div>
+  <button type="button" class="dwg-sheet-close" id="dwgSheetClose">닫기</button>
+</div></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
@@ -2637,6 +2663,109 @@ function dongSubsFor(w){
   return derived.concat(dongSubs());
 }
 function dongSelKey(){ return S.dongItemSel + ((S.dongItemSel === 'water' && S.dongSubSel) ? ':' + S.dongSubSel : ''); }
+/* v79: 도면 바로 열기 — 평형별 [전등][전열] 버튼 */
+const dwgPdfCache = {}, dwgKnown = {}, dwgFetching = {};
+function dwgTypeBase(t){ return String(t || '').replace('㎡', '').replace('-', ''); }
+function dwgTypesFromText(text){
+  const types = [], re = /(\d+)㎡(?:-([A-Z]))?/g; let m;
+  while ((m = re.exec(String(text || '')))) {
+    const t = m[1] + '㎡' + (m[2] ? '-' + m[2] : '');
+    if (!types.includes(t)) types.push(t);
+  }
+  return types;
+}
+function dwgAllTypes(){
+  const types = [];
+  Object.values(DONG_SEED).forEach((lines) => Object.values(lines).forEach((areas) =>
+    areas.forEach((a) => { const t = a.replace(/형$/, ''); if (!types.includes(t)) types.push(t); })));
+  return types.sort((a, b) => a.localeCompare(b, 'ko', { numeric: true }));
+}
+function dwgRepWork(type){
+  return dongDocs().find((w) => dwgTypesFromText(dongItemValue(w, 'area')).includes(type)) || null;
+}
+function dwgFetchPdfs(w){
+  if (!w) return Promise.resolve([]);
+  if (Array.isArray(S.pdfs[w.id])) return Promise.resolve(currentPdfs(w));
+  if (dwgPdfCache[w.id]) return dwgPdfCache[w.id];
+  dwgPdfCache[w.id] = new Promise((resolve) => {
+    let done = false;
+    const finish = (list) => { if (!done) { done = true; resolve(list); } };
+    let unsub = null;
+    try {
+      unsub = S.store.subscribePdfs(w.id, (list) => {
+        if (list === null) { finish(sortPdfs((w.pdfs || []).filter((p) => p && !p.deleted))); }
+        else finish(sortPdfs((list || []).filter((p) => p && !p.deleted)));
+        if (unsub) { try { unsub(); } catch (e) {} }
+      });
+    } catch (e) { finish([]); }
+    setTimeout(() => { if (unsub) { try { unsub(); } catch (e) {} } finish([]); }, 8000);
+  });
+  return dwgPdfCache[w.id];
+}
+async function dwgDrawings(type, kind, workId){
+  let w = workId ? S.works.find((x) => x.id === workId) : null;
+  if (!w || !dwgTypesFromText(dongItemValue(w, 'area')).includes(type)) w = dwgRepWork(type);
+  if (!w) return [];
+  const list = await dwgFetchPdfs(w);
+  const itemId = 'water:' + dwgTypeBase(type) + '-' + kind;
+  const kindName = kind === 'h' ? '전열' : '전등';
+  const out = list.filter((p) => p && (p.itemId === itemId ||
+    (!p.itemId && String(p.name || '').indexOf(type) >= 0 && String(p.name || '').indexOf(kindName) >= 0)));
+  out.sort((a, b) => {
+    const av = /비확장/.test(a.name || '') ? 0 : 1, bv = /비확장/.test(b.name || '') ? 0 : 1;
+    return av - bv || String(a.name || '').localeCompare(String(b.name || ''), 'ko', { numeric: true });
+  });
+  dwgKnown[type + '|' + kind] = out.length > 0;
+  return out;
+}
+function dwgPrefetch(types){
+  types.forEach((type) => ['l', 'h'].forEach((kind) => {
+    const key = type + '|' + kind;
+    if (key in dwgKnown || dwgFetching[key]) return;
+    dwgFetching[key] = true;
+    dwgDrawings(type, kind).then(() => {
+      delete dwgFetching[key];
+      if ((key in dwgKnown) && S.folderId === DONG_CAT && !S.q.trim()) renderList();
+    }).catch(() => { delete dwgFetching[key]; });
+  }));
+}
+function dwgVariantLabel(name){
+  return String(name || '도면').replace(/\.pdf$/i, '').replace(/^.*?전[등열]-/, '');
+}
+let dwgSheetPdfs = [];
+function showDwgSheet(title, pdfs){
+  dwgSheetPdfs = pdfs;
+  $('#dwgSheetTitle').textContent = title;
+  $('#dwgSheetList').innerHTML = pdfs.map((p, i) =>
+    '<button type="button" class="dwg-sheet-btn" data-dwg-sheet="' + i + '">' + esc(dwgVariantLabel(p.name)) + '</button>').join('');
+  $('#dwgSheetBack').hidden = false;
+  document.body.classList.add('no-scroll');
+}
+function closeDwgSheet(){
+  $('#dwgSheetBack').hidden = true;
+  if ($('#circuitViewer').hidden) document.body.classList.remove('no-scroll');
+}
+async function openDrawing(type, kind, workId){
+  const kindName = kind === 'h' ? '전열' : '전등';
+  const pdfs = await dwgDrawings(type, kind, workId);
+  if (!pdfs.length) { renderList(); showToast(type + ' ' + kindName + ' 도면이 아직 없어요', 3000); return; }
+  if (kind === 'h') {
+    await preloadCircuitIndex();
+    const pick = pdfs.find((p) => circuitDrawingFor(p)) || pdfs[0];
+    const d = circuitDrawingFor(pick);
+    if (d) { openCircuitViewer(pick, d, pdfs); return; }
+  }
+  showDwgSheet(type + ' ' + kindName + ' 도면', pdfs);
+}
+function dwgRowsHtml(types, workId){
+  return types.map((t) => '<div class="dwg-row"><span class="dwg-type">' + esc(t) + '</span>' +
+    ['l', 'h'].map((kind) => {
+      const none = dwgKnown[t + '|' + kind] === false;
+      return '<button type="button" class="dwg-btn' + (none ? ' is-none' : '') + '" data-dwg-type="' + esc(t) +
+        '" data-dwg-kind="' + kind + '"' + (workId ? ' data-dwg-work="' + esc(workId) + '"' : '') + '>' +
+        (kind === 'h' ? '전열' : '전등') + (none ? ' 없음' : '') + '</button>';
+    }).join('') + '</div>').join('');
+}
 function applyDongSubsFromDoc(docData){
   if (!docData || typeof docData.note !== 'string') return;
   try {
@@ -2793,7 +2922,11 @@ function renderDongView(folder){
       el.innerHTML = '<div class="list-empty"><strong>동별 현황이 비어 있습니다</strong><p>위의 <b>＋ 동·라인 추가</b>를 눌러<br>예: 101동 → 1·2라인 순서로 만들어 보세요.<br>층수·고층부·소방·전기 도면 항목 양식이 자동으로 들어갑니다.</p></div>';
       return;
     }
-    el.innerHTML = '<div class="dong-admin-row"><button type="button" class="dong-admin-btn" data-act="dongItemAdmin">⚙ 항목 관리 · 관리자</button></div>' +
+    const allTypes = dwgAllTypes();
+    dwgPrefetch(allTypes);
+    el.innerHTML = '<div class="dwg-short"><div class="dwg-short-title">평형별 도면 바로가기</div>' +
+      dwgRowsHtml(allTypes, null) + '</div>' +
+      '<div class="dong-admin-row"><button type="button" class="dong-admin-btn" data-act="dongItemAdmin">⚙ 항목 관리 · 관리자</button></div>' +
       '<p class="dong-guide">동을 누르면 라인별 현황이 나옵니다.</p><div class="dong-grid">' + buildings.map((b) => {
       return '<button type="button" class="dong-card" data-dong="' + esc(b.name) + '">' +
         '<span class="dong-name">' + esc(b.name) + '</span>' +
@@ -2810,19 +2943,22 @@ function renderDongView(folder){
     sel.lines.map((x) => {
       const w = x.doc;
       const area = dongAreaText(x.name, x.areas);
+      const types = dwgTypesFromText(area || (w ? dongItemValue(w, 'area') : ''));
+      dwgPrefetch(types);
+      const dwg = types.length ? '<div class="line-dwg">' + dwgRowsHtml(types, w ? w.id : null) + '</div>' : '';
       if (!w) {
-        return '<button type="button" class="work-row" data-seed-dong="' + esc(sel.name) + '" data-seed-line="' + esc(x.name) + '">' +
+        return '<div class="line-card"><button type="button" class="work-row" data-seed-dong="' + esc(sel.name) + '" data-seed-line="' + esc(x.name) + '">' +
           '<div class="row-title">' + esc(x.name) + '</div>' +
           (area ? '<div class="row-note">면적: ' + esc(area) + '</div>' : '') +
-          '<div class="row-rev">아직 안 채움 — 눌러서 시작하기</div></button>';
+          '<div class="row-rev">아직 안 채움 — 눌러서 시작하기</div></button>' + dwg + '</div>';
       }
       const pc = Number(w.photoCount) || 0, pn = pdfCountOf(w);
       const stats = [pc ? '사진 ' + pc + '장' : '', pn ? 'PDF ' + pn + '개' : ''].filter(Boolean).join(' · ');
-      return '<button type="button" class="work-row' + (w.id === S.activeId ? ' is-active' : '') + '" data-work="' + esc(w.id) + '">' +
+      return '<div class="line-card"><button type="button" class="work-row' + (w.id === S.activeId ? ' is-active' : '') + '" data-work="' + esc(w.id) + '">' +
         '<div class="row-title">' + esc(x.name) + '</div>' +
         (area ? '<div class="row-note">면적: ' + esc(area) + '</div>' : '') +
         (stats ? '<div class="row-stats">' + stats + '</div>' : '') +
-        '</button>';
+        '</button>' + dwg + '</div>';
     }).join('');
 }
 async function createDongLine(dong, line){
@@ -3890,10 +4026,10 @@ function circuitRank(name){
 }
 let cvState = null; // {pdf, drawing, sel, scale, tx, ty, baseW, baseH, fit}
 let cvHasHist = false;
-function openCircuitViewer(pdf, drawing){
+function openCircuitViewer(pdf, drawing, siblings, opts){
   const w = Number(drawing.w) > 0 ? Number(drawing.w) : 1000;
   const h = Number(drawing.h) > 0 ? Number(drawing.h) : 707;
-  cvState = { pdf: pdf, drawing: drawing, w: w, h: h, sel: '', scale: 1, tx: 0, ty: 0, baseW: 0, baseH: 0, fit: 1 };
+  cvState = { pdf: pdf, drawing: drawing, siblings: siblings || [], w: w, h: h, sel: '', scale: 1, tx: 0, ty: 0, baseW: 0, baseH: 0, fit: 1 };
   $('#cvTitle').textContent = String(pdf.name || '전열 도면').replace(/\.pdf$/i, '');
   $('#cvPdf').href = pdf.url || '#';
   const labels = (drawing.labels && typeof drawing.labels === 'object') ? drawing.labels : {};
@@ -3910,10 +4046,16 @@ function openCircuitViewer(pdf, drawing){
   img.onload = () => { msg.hidden = true; };
   img.onerror = () => { msg.hidden = false; msg.textContent = '도면 이미지를 불러오지 못했어요 — 위의 ‘PDF로 열기’를 눌러 주세요'; };
   img.src = circuitImgUrl(drawing.img);
+  const tabsEl = $('#cvTabs');
+  if (siblings && siblings.length > 1) {
+    tabsEl.hidden = false;
+    tabsEl.innerHTML = siblings.map((p, i) =>
+      '<button type="button" class="cv-tab' + (p === pdf ? ' on' : '') + '" data-cv-tab="' + i + '">' + esc(dwgVariantLabel(p.name)) + '</button>').join('');
+  } else { tabsEl.hidden = true; tabsEl.innerHTML = ''; }
   $('#circuitViewer').hidden = false;
   document.body.classList.add('no-scroll');
-  cvHasHist = histLevel({ modal: 'circuit' });
-  selectCircuit('');
+  if (!(opts && opts.keepHist)) cvHasHist = histLevel({ modal: 'circuit' });
+  selectCircuit((opts && opts.sel && drawing.circuits[opts.sel]) ? opts.sel : '');
   cvFit(true);
   requestAnimationFrame(() => cvFit(true)); // 버튼 줄 높이가 잡힌 뒤 한 번 더 맞춤
   $('#cvClose').focus();
@@ -4103,6 +4245,26 @@ async function shareCircuitImage(){
 }
 function wireCircuitViewer(){
   $('#cvClose').addEventListener('click', () => closeCircuitViewer(false));
+  $('#dwgSheetClose').addEventListener('click', closeDwgSheet);
+  $('#dwgSheetBack').addEventListener('mousedown', (e) => { if (e.target === $('#dwgSheetBack')) closeDwgSheet(); });
+  $('#dwgSheetList').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-dwg-sheet]'); if (!b) return;
+    const pdf = dwgSheetPdfs[Number(b.dataset.dwgSheet)]; if (!pdf) return;
+    closeDwgSheet();
+    if (/전열/.test(pdf.name || '')) {
+      await preloadCircuitIndex();
+      const d = circuitDrawingFor(pdf);
+      if (d) { openCircuitViewer(pdf, d, dwgSheetPdfs); return; }
+    }
+    if (pdf.url) window.open(pdf.url, '_blank', 'noopener');
+  });
+  $('#cvTabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-cv-tab]'); if (!b || !cvState) return;
+    const pdf = (cvState.siblings || [])[Number(b.dataset.cvTab)]; if (!pdf) return;
+    const d = circuitDrawingFor(pdf);
+    if (d) openCircuitViewer(pdf, d, cvState.siblings, { keepHist: true, sel: cvState.sel });
+    else if (pdf.url) window.open(pdf.url, '_blank', 'noopener');
+  });
   $('#cvShare').addEventListener('click', shareCircuitImage);
   $('#cvBtns').addEventListener('click', (e) => {
     const b = e.target.closest('[data-cv]');
@@ -5251,6 +5413,8 @@ function wireEvents(){
   // 목록
   $('#searchInput').addEventListener('input', (e) => { S.q = e.target.value; renderList(); });
   $('#workList').addEventListener('click', (e) => {
+    const dwgBtn = e.target.closest('[data-dwg-type]');
+    if (dwgBtn) { openDrawing(dwgBtn.dataset.dwgType, dwgBtn.dataset.dwgKind, dwgBtn.dataset.dwgWork || null); return; }
     const rst = e.target.closest('[data-restore]');
     if (rst) { restoreWork(rst.dataset.restore); return; }
     const clear = e.target.closest('[data-act="clearFilter"]');
