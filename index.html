@@ -938,6 +938,56 @@ svg{flex:none;}
 .share-sheet-go{width:100%;height:54px;font-size:18px;border-radius:12px;box-shadow:0 6px 16px rgba(29,74,57,.22);margin-top:6px;}
 .share-sheet-close{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;background:transparent;font-size:16px;font-weight:800;color:var(--ink);}
 @media (min-width:600px){.share-sheet-back{align-items:center;padding:20px;}.share-sheet{border-radius:16px;}}
+
+/* ── v92: 흐름도 글 — 존별 색 카드 · 흐름도 기호 설명표 그림 ─────────── */
+.zone-rows{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;}
+.zone-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border:1.5px solid;border-radius:14px;}
+.zone-row[data-zone="A"]{background:#eef5fc;border-color:#8aaed3;}
+.zone-row[data-zone="B"]{background:#edf7f0;border-color:#5f9c74;}
+.zone-row[data-zone="C"]{background:#fdf4e5;border-color:#d6a05a;}
+.zone-badge{flex:none;display:inline-flex;align-items:baseline;gap:4px;padding:3px 10px 4px;border-radius:999px;border:1.5px solid;font-size:15px;font-weight:900;line-height:1.3;letter-spacing:-0.01em;white-space:nowrap;}
+.zone-badge[data-zone="A"]{background:#dbe8f6;border-color:#8aaed3;color:#1b4a7c;}
+.zone-badge[data-zone="B"]{background:#c9e5d1;border-color:#5f9c74;color:#174f2a;}
+.zone-badge[data-zone="C"]{background:#f8e5c4;border-color:#d6a05a;color:#7a430a;}
+.zone-badge small{font-size:12.5px;font-weight:800;opacity:.9;}
+.zone-list{flex:1 1 190px;min-width:0;font-size:16px;line-height:1.55;font-weight:700;letter-spacing:-0.01em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+
+.flow-legend{margin:12px 0 2px;padding:10px 10px 8px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);}
+.flow-legend-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:2px 4px 8px;}
+.flow-legend-title{font-size:15px;font-weight:900;letter-spacing:-0.01em;color:var(--accent-strong);}
+.flow-legend-sub{font-size:12.5px;font-weight:600;color:var(--muted);word-break:keep-all;}
+.flow-legend-link{display:block;max-width:640px;margin:0 auto;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff;}
+.flow-legend-img{display:block;width:100%;height:auto;}
+.flow-legend-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 4px 2px;}
+.flow-legend-cap{flex:1 1 180px;font-size:13px;line-height:1.45;font-weight:600;color:var(--muted);word-break:keep-all;}
+.flow-legend-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--accent-line);background:var(--accent-tint);color:var(--accent-strong);font-size:14.5px;font-weight:800;text-decoration:none;white-space:nowrap;}
+.flow-legend-btn:hover{background:#cfdfd6;}
+.flow-legend.is-noimg .flow-legend-link{display:none;}
+
+/* 존별 색 PDF 행 (파일 첨부의 A존·B존·C존.pdf) */
+.pdf-row[data-zone]{border-left-width:5px;border-left-style:solid;}
+.pdf-row[data-zone="A"]{border-left-color:#8aaed3;}
+.pdf-row[data-zone="B"]{border-left-color:#5f9c74;}
+.pdf-row[data-zone="C"]{border-left-color:#d6a05a;}
+.pdf-row[data-zone="A"] .pdf-badge{background:#dbe8f6;color:#1b4a7c;}
+.pdf-row[data-zone="B"] .pdf-badge{background:#c9e5d1;color:#174f2a;}
+.pdf-row[data-zone="C"] .pdf-badge{background:#f8e5c4;color:#7a430a;}
+.pdf-btn-wrap[data-zone="A"] .pdf-btn{border-color:#8aaed3;background:#eef5fc;}
+.pdf-btn-wrap[data-zone="B"] .pdf-btn{border-color:#5f9c74;background:#edf7f0;}
+.pdf-btn-wrap[data-zone="C"] .pdf-btn{border-color:#d6a05a;background:#fdf4e5;}
+
+/* v92: 흐름도 글의 원문 내용 칸은 '내용 수정'을 눌렀을 때만 열리고, 빈 공간 없이 줄 수에 맞춤 */
+.note-input.is-compact{min-height:0;padding:12px 14px;font-size:16px;line-height:1.6;}
+
+/* v92: 파일 첨부 큰 버튼 격자 — 칸 너비를 똑같이 나누고(minmax(0,1fr)), 긴 이름은 한 줄 전체 폭으로
+   내려 옆 칸을 짜부라뜨리지 않게 합니다. 공유·빼기 버튼은 절대 세로로 꺾이지 않습니다. */
+.pdf-btn-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+.pdf-btn-wrap{min-width:0;}
+.pdf-btn-wrap .pdf-btn{width:100%;min-width:0;min-height:76px;padding:8px 6px;font-size:clamp(22px,7.5vw,34px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pdf-btn-wrap.is-wide{grid-column:1 / -1;}
+.pdf-btn-wrap.is-wide .pdf-btn{min-height:60px;padding:8px 10px;font-size:clamp(19px,5.8vw,28px);white-space:normal;word-break:keep-all;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;}
+.pdf-btn-actions{gap:6px;min-width:0;}
+.pdf-btn-actions button{flex:1 1 0;min-width:0;min-height:40px;padding:0 4px;font-size:clamp(13px,3.6vw,14.5px);white-space:nowrap;word-break:keep-all;}
 </style>
 </head>
 <body>
@@ -1102,9 +1152,23 @@ svg{flex:none;}
 
           <section class="sec sec-card" id="secNote" aria-labelledby="hNote">
             <h2 class="card-label" id="hNote">내용 <button type="button" class="note-mode-btn" id="noteModeBtn" hidden></button></h2>
+            <div class="zone-rows" id="zoneRows" hidden aria-label="기계실 존별 동 목록"></div>
             <textarea id="dNote" class="auto note-input" maxlength="5000" placeholder="여기에 내용을 편하게 적어 주세요&#10;(유튜브 링크를 붙여넣으면 아래에 영상이 바로 뜹니다)" aria-label="내용"></textarea>
             <div class="contact-view" id="telLinks" hidden></div>
             <div class="yt-embed" id="ytEmbed" hidden aria-label="유튜브 영상"></div>
+            <div class="flow-legend" id="flowLegend" hidden aria-label="흐름도 기호 설명표">
+              <div class="flow-legend-head">
+                <span class="flow-legend-title">📌 흐름도 기호 설명표</span>
+                <span class="flow-legend-sub">도면에 나오는 선·글자·기호를 그림으로 바로 보기</span>
+              </div>
+              <a class="flow-legend-link" id="flowLegendLink" href="#" target="_blank" rel="noopener" aria-label="흐름도 기호 설명표 PDF로 크게 보기">
+                <img class="flow-legend-img" id="flowLegendImg" src="./flow-legend.jpg" alt="강서 힐스테이트 흐름도 기호 설명표 — 선 색깔·글자 약어·도면 기호·장비 그림 풀이" width="1400" height="1980" loading="lazy" decoding="async">
+              </a>
+              <div class="flow-legend-foot">
+                <span class="flow-legend-cap">그림을 누르면 PDF로 크게 볼 수 있어요 (확대·저장·인쇄)</span>
+                <a class="flow-legend-btn" id="flowLegendPdf" href="#" target="_blank" rel="noopener">PDF로 크게 보기</a>
+              </div>
+            </div>
             <div class="ai-row">
               <button type="button" class="btn-ai" id="aiAskBtn">🤖 AI 의견 받기</button>
               <span class="ai-privacy">주민 연락처·호수는 빼고 물어보세요</span>
@@ -4246,10 +4310,54 @@ function parseTelNote(note){
   const out = groups.filter((g) => g.rows.length);
   return { intro: intro, groups: out, count: out.reduce((n, g) => n + g.rows.length, 0) };
 }
+/* v92: 흐름도 글의 '내용'이 A존·B존·C존 목록 줄만으로 되어 있으면 기계실 배지와 같은
+   파랑(A)·초록(B)·주황(C) 색 카드로 보여 줍니다. 다른 줄이 하나라도 섞이면 null → 평소 내용 칸 그대로. */
+function parseZoneNote(note){
+  const lines = String(note == null ? '' : note).replace(/\r\n?/g, '\n').split('\n').map((s) => s.trim()).filter(Boolean);
+  if (!lines.length) return null;
+  const zones = [], seen = {};
+  for (let i = 0; i < lines.length; i++) {
+    const m = /^([ABC])\s*존\s*(?:\(\s*(\d+)\s*개\s*동\s*\))?\s*[:：]\s*(.+)$/.exec(lines[i]);
+    if (!m || seen[m[1]]) return null;
+    seen[m[1]] = true;
+    const list = m[3].replace(/\s+/g, ' ').trim();
+    const count = m[2] || String(list.split(',').filter((s) => s.trim()).length);
+    if (!list || count === '0') return null;
+    zones.push({ zone: m[1], count: count, list: list });
+  }
+  return zones.length >= 2 ? zones : null;
+}
+function renderZoneRows(w){
+  const box = $('#zoneRows'); if (!box) return null;
+  const zones = parseZoneNote(w && w.note);
+  if (!zones) { box.hidden = true; box.innerHTML = ''; return null; }
+  box.innerHTML = zones.map((z) =>
+    '<div class="zone-row" data-zone="' + z.zone + '">' +
+      '<span class="zone-badge" data-zone="' + z.zone + '">' + z.zone + '존<small>' + esc(z.count) + '개 동</small></span>' +
+      '<span class="zone-list">' + esc(z.list) + '</span>' +
+    '</div>'
+  ).join('');
+  box.hidden = false;
+  return zones;
+}
 function renderNoteView(w){
   const parsed = parseTelNote(w && w.note);
   const has = parsed.count > 0;
   const btn = $('#noteModeBtn'), ta = $('#dNote'), tel = $('#telLinks');
+  const zones = renderZoneRows(w);
+  if (zones) {
+    // v92: 색 카드가 보일 때는 원문 내용 칸을 접어 두고, '✎ 내용 수정'을 누르면 그때만 엽니다.
+    const editing = !!S.noteEditMode;
+    const zbox = $('#zoneRows');
+    if (zbox) zbox.hidden = editing;
+    if (ta) ta.hidden = !editing;
+    if (tel) { tel.hidden = true; tel.innerHTML = ''; }
+    if (btn) {
+      btn.hidden = !canEditWork(w); // 보는 사람에게는 원문 버튼 없이 색 카드만
+      btn.textContent = editing ? '완료' : '✎ 내용 수정';
+    }
+    return;
+  }
   if (!has) {
     S.noteEditMode = false;
     if (ta) ta.hidden = false;
@@ -4480,6 +4588,33 @@ function onPdfs(workId, rawList){
   renderList();
   updateUsage();
 }
+/* v92: 흐름도 기호 설명표 — 글에 '흐름도_기호설명표' PDF가 붙어 있으면 '내용' 칸 아래에
+   그림 설명표(flow-legend.jpg)를 바로 보여 주고, 그림이나 버튼을 누르면 그 PDF를 새 탭으로 엽니다. */
+const FLOW_LEGEND_KEY = '흐름도_기호설명표';
+function flowLegendPdfOf(w){
+  if (!w || isDongDoc(w)) return null;
+  const list = currentPdfs(w);
+  for (let i = 0; i < list.length; i++) {
+    const p = list[i];
+    if (p && p.url && String(p.name || '').indexOf(FLOW_LEGEND_KEY) >= 0) return p;
+  }
+  return null;
+}
+function renderFlowLegend(w){
+  const box = $('#flowLegend'); if (!box) return;
+  const pdf = flowLegendPdfOf(w);
+  box.hidden = !pdf;
+  const ta = $('#dNote');
+  if (ta) {
+    ta.classList.toggle('is-compact', !!pdf);
+    if (pdf && !ta.hidden) autosize(ta);
+  }
+  if (!pdf) return;
+  const link = $('#flowLegendLink'); if (link) link.href = pdf.url;
+  const btn = $('#flowLegendPdf'); if (btn) btn.href = pdf.url;
+  const img = $('#flowLegendImg');
+  if (img && img.complete && img.naturalWidth > 0) box.classList.remove('is-noimg');
+}
 function renderPdfs(){
   const w = activeWork(); if (!w) return;
   const list = isDongDoc(w) ? dongItemPdfs(w, dongSelKey()) : currentPdfs(w);
@@ -4488,8 +4623,10 @@ function renderPdfs(){
   const addBox = '<button type="button" class="pdf-empty" data-act="addPdf">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 13h7M8.5 16.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
     '<strong>파일 올리기</strong><span>현재 PDF 파일 지원 · 최대 25MB</span></button>';
-  const rows = list.map((p) => (
-    '<div class="pdf-row" data-id="' + esc(p.id) + '">' +
+  const zoneOf = (p) => { const zm = /^([ABC])\s*존/.exec(String(p.name || '')); return zm ? zm[1] : ''; }; // v92: A존·B존·C존.pdf 색 맞춤
+  const rows = list.map((p) => {
+    const z = zoneOf(p);
+    return '<div class="pdf-row" data-id="' + esc(p.id) + '"' + (z ? ' data-zone="' + z + '"' : '') + '>' +
       '<span class="pdf-badge" aria-hidden="true">PDF</span>' +
       '<div class="pdf-info">' +
         '<div class="pdf-name">' + esc(p.name || '도면.pdf') + '</div>' +
@@ -4498,12 +4635,14 @@ function renderPdfs(){
       (p.url ? '<a class="pdf-open" data-pdf-open data-id="' + esc(p.id) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener">열기</a>' : '') +
       (p.url ? '<button type="button" class="pdf-share" data-act="pdfShare">공유</button>' : '') +
       (canEditWork(w) ? '<button type="button" class="pdf-del" data-act="pdfDel" aria-label="' + esc(p.name || '도면') + ' 빼기">빼기</button>' : '') +
-    '</div>'
-  )).join('');
+    '</div>';
+  }).join('');
   if (!isDongDoc(w) && (list.length > 6 || (isDrawingBoard(w) && list.length >= 2))) { // v92: 도면 글은 2개부터 큰 버튼(공유·빼기 포함)
     const btns = list.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko', { numeric: true })).map((p) => {
       const label = String(p.name || '도면').replace(/\.pdf$/i, '');
-      return '<div class="pdf-btn-wrap" data-id="' + esc(p.id) + '">' +
+      const z = zoneOf(p);
+      const wide = label.length > 3 ? ' is-wide' : ''; // v92: 긴 이름은 한 줄 전체 폭(옆 칸을 짜부라뜨리지 않게)
+      return '<div class="pdf-btn-wrap' + wide + '" data-id="' + esc(p.id) + '"' + (z ? ' data-zone="' + z + '"' : '') + '>' +
         '<a class="pdf-btn" data-pdf-open data-id="' + esc(p.id) + '" href="' + esc(p.url || '#') + '" target="_blank" rel="noopener">' + esc(label) + '</a>' +
         '<div class="pdf-btn-actions">' +
           (p.url ? '<button type="button" data-act="pdfShare" data-id="' + esc(p.id) + '">공유</button>' : '') +
@@ -4515,6 +4654,7 @@ function renderPdfs(){
     el.innerHTML = rows + ((canEditWork(w) && !isDongDoc(w)) ? addBox : '');
   }
   $('#pdfsSummary').textContent = list.length ? list.length + '개' : '';
+  renderFlowLegend(w);
 }
 /* v90: PDF 파일 공유 공통 도우미
    · 파일 공유를 지원하는 브라우저(안드로이드 크롬 등)는 fetch한 PDF를 File로 묶어 navigator.share({ files })로 보냅니다.
@@ -6060,6 +6200,7 @@ function addAiDetailToNote(){
   if (!S.aiFeedback) return;
   const ta = $('#dNote'); if (!ta) return;
   const whole = appendAiBlock(ta, S.aiFeedback, 5000);
+  { const w = activeWork(); if (w) renderNoteView(w); } // v92: 색 카드 글이 아니게 되면 내용 칸을 다시 보여 줌
   showToast(whole ? 'AI 의견을 내용에 추가했습니다 ✅' : '내용에 추가했어요 (5000자까지 보여요)', 2600);
 }
 function closeDetailAi(){
@@ -6560,6 +6701,7 @@ function wireEvents(){
   $('#backBtn').addEventListener('click', goBackFromDetail);
   $('#shareBtn').addEventListener('click', shareCopy);
   $('#aiAskBtn').addEventListener('click', askDetailAi);
+  (function () { const img = $('#flowLegendImg'); if (img) img.addEventListener('error', () => { const b = $('#flowLegend'); if (b) b.classList.add('is-noimg'); }); })(); // v92: 그림 못 불러오면 PDF 버튼만
   $('#aiCopyBtn').addEventListener('click', copyAiDetail);
   $('#aiAddBtn').addEventListener('click', addAiDetailToNote);
   $('#aiCloseBtn').addEventListener('click', closeDetailAi);
