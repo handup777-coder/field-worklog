@@ -904,8 +904,8 @@ svg{flex:none;}
 .todo-side .mini.danger:hover,.todo-side .mini.danger:focus-visible{color:var(--danger);background:var(--danger-tint);}
 
 /* 세대 도면 카드 알약 = 바로 열기 버튼 */
-.dong-thumb[data-dong-dwg-open]{cursor:pointer;font-family:inherit;}
-.dong-thumb[data-dong-dwg-open]:hover{border-color:var(--accent);}
+.dong-thumb[data-dong-dwg-open],.dong-thumb[data-nanbang-open]{cursor:pointer;font-family:inherit;}
+.dong-thumb[data-dong-dwg-open]:hover,.dong-thumb[data-nanbang-open]:hover{border-color:var(--accent);}
 .dong-item[role="button"]{cursor:pointer;}
 
 /* 도면 목록 시트: 도면 옆 공유 버튼 */
@@ -3073,6 +3073,32 @@ function dwgSubShort(name){
   const s = String(name || '').replace(/\s*도면\s*$/, '').trim();
   return s || String(name || '');
 }
+/* v99: 동별 난방배관 — 동→PDF 목록(nanbang-dong.json)을 읽어 세대 도면 카드에 [난방배관] 알약을 붙입니다.
+   PDF는 도면 게시판 글과 같은 R2 파일을 그대로 가리키며, 누르면 그 동 시트 목록(열기·공유)이 뜹니다. */
+let nanbangDong = null, nanbangDongLoading = false;
+function nanbangFor(w){
+  const dong = dongNameOf(w);
+  return (nanbangDong && Array.isArray(nanbangDong[dong])) ? nanbangDong[dong] : null;
+}
+function ensureNanbangDong(){
+  if (nanbangDong || nanbangDongLoading) return;
+  nanbangDongLoading = true;
+  fetch('nanbang-dong.json', { cache: 'no-cache' })
+    .then((r) => r.ok ? r.json() : null)
+    .then((j) => {
+      nanbangDongLoading = false;
+      if (!j || typeof j !== 'object') return;
+      nanbangDong = j;
+      const w = activeWork();
+      if (w && isDongDoc(w)) renderDongItems(w);
+    })
+    .catch(() => { nanbangDongLoading = false; });
+}
+function openNanbang(w){
+  const list = nanbangFor(w);
+  if (!list || !list.length) { showToast(dongNameOf(w) + ' 난방배관 도면이 아직 없어요', 3000); return; }
+  showDwgSheet(dongNameOf(w) + ' 난방배관', list.map((x) => ({ name: x.label + '.pdf', url: x.url })));
+}
 /* v90: 평형 도면 알약(전등 -l · 전열 -h)이면 바로 열 수 있게 평형·종류를 읽어 냅니다. */
 function dongSubDwgInfo(sb){
   const m = /-([lh])$/.exec(String((sb && sb.id) || ''));
@@ -3596,7 +3622,7 @@ function renderDongItems(w){
         // v90: 전등·전열 평형 알약은 누르면 바로 도면 뷰어/목록으로 이동
         if (dg) return '<button type="button" class="dong-thumb' + (sf ? ' filled' : '') + '" data-dong-dwg-open="1" data-dwg-type="' + esc(dg.type) + '" data-dwg-kind="' + dg.kind + '">' + esc(dwgSubShort(sb.name)) + '</button>';
         return '<span class="dong-thumb' + (sf ? ' filled' : '') + '">' + esc(dwgSubShort(sb.name)) + '</span>';
-      }).join('') + '</span>' : '') +
+      }).join('') + (nanbangFor(w) ? '<button type="button" class="dong-thumb filled" data-nanbang-open="1">난방배관</button>' : (ensureNanbangDong(), '')) + '</span>' : '') +
       '</' + tag + '>';
   }).join('');
   const sel = items.find((x) => x.id === S.dongItemSel);
@@ -6620,6 +6646,12 @@ function wireEvents(){
   $('#dongItemsGrid').addEventListener('click', (e) => {
     if (S.dongLongPress) { S.dongLongPress = false; return; }
     // v90: 세대 도면 알약(전등·전열)을 누르면 패널을 거치지 않고 바로 엽니다.
+    const nb = e.target.closest('[data-nanbang-open]');
+    if (nb) {
+      const w = activeWork(); if (!w) return;
+      openNanbang(w);
+      return;
+    }
     const dwg = e.target.closest('[data-dong-dwg-open]');
     if (dwg) {
       const w = activeWork(); if (!w) return;

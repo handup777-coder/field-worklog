@@ -79,7 +79,9 @@
 //      '검은 점: 드레인밸브.'), 그림(flow-legend.jpg)을 새로 교체.
 // v98: M-007_범례 확정본 반영 — ▷◁ 나비넥타이 모양을 '게이트밸브(M-007 범례 확정)', 급탕 '저·고+점'을
 //      배관 구분 표기(•=급수 / ••=급탕 / •••=환탕, M-007 범례)로 정정. 그림(flow-legend.jpg)을 새로 교체.
-const CACHE_NAME = 'field-worklog-v98';
+// v99: 동별 현황 세대 도면 카드에 [난방배관] 알약 — 동→난방배관 PDF 목록(nanbang-dong.json,
+//      네트워크 우선)을 읽어 그 동 평면도·계통도 목록(열기·공유)을 띄운다. PDF는 도면 게시판과 같은 R2 파일.
+const CACHE_NAME = 'field-worklog-v99';
 const ASSETS = [
   './',
   './index.html',
@@ -87,7 +89,8 @@ const ASSETS = [
   './firebase-config.js',
   './hillstate-192.png',
   './hillstate-512.png',
-  './flow-legend.jpg'
+  './flow-legend.jpg',
+  './nanbang-dong.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -126,7 +129,8 @@ self.addEventListener('fetch', (event) => {
     url.pathname === scopePath ||
     url.pathname === scopePath + 'index.html';
   const isConfig = url.pathname === scopePath + 'firebase-config.js';
-  const isCircuitIndex = url.pathname === scopePath + 'circuit-index.json'; // v66: 회로 수정 즉시 반영
+  const isCircuitIndex = url.pathname === scopePath + 'circuit-index.json' ||
+    url.pathname === scopePath + 'nanbang-dong.json'; // v66: 회로 수정 즉시 반영 · v99: 난방 목록도 네트워크 우선
 
   if (isHTML || isConfig || isCircuitIndex) {
     // 네트워크 우선: 최신 HTML·설정을 받아 캐시에 넣고, 오프라인이면 캐시 사용
