@@ -941,7 +941,11 @@ svg{flex:none;}
 
 /* ── v92: 흐름도 글 — 존별 색 카드 · 흐름도 기호 설명표 그림 ─────────── */
 .zone-rows{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;}
-.zone-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border:1.5px solid;border-radius:14px;}
+.zone-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border:1.5px solid;border-radius:14px;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent;}
+a.zone-row{cursor:pointer;}
+a.zone-row:hover{filter:brightness(.985);}
+a.zone-row:active{transform:scale(.99);}
+a.zone-row:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
 .zone-row[data-zone="A"]{background:#eef5fc;border-color:#8aaed3;}
 .zone-row[data-zone="B"]{background:#edf7f0;border-color:#5f9c74;}
 .zone-row[data-zone="C"]{background:#fdf4e5;border-color:#d6a05a;}
@@ -951,6 +955,16 @@ svg{flex:none;}
 .zone-badge[data-zone="C"]{background:#f8e5c4;border-color:#d6a05a;color:#7a430a;}
 .zone-badge small{font-size:12.5px;font-weight:800;opacity:.9;}
 .zone-list{flex:1 1 190px;min-width:0;font-size:16px;line-height:1.55;font-weight:700;letter-spacing:-0.01em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+.zone-go{flex:none;margin-left:auto;display:inline-flex;align-items:center;padding:4px 9px 5px 11px;border-radius:999px;border:1.5px solid;background:rgba(255,255,255,.7);font-size:12.5px;font-weight:900;line-height:1.2;white-space:nowrap;}
+.zone-row[data-zone="A"] .zone-go{border-color:#8aaed3;color:#1b4a7c;}
+.zone-row[data-zone="B"] .zone-go{border-color:#5f9c74;color:#174f2a;}
+.zone-row[data-zone="C"] .zone-go{border-color:#d6a05a;color:#7a430a;}
+/* 좁은 화면: 뱃지 + '도면 보기 ›' 를 윗줄에, 동 목록은 아래줄 전체 폭으로 */
+@media (max-width:699px){
+  .zone-row .zone-badge{order:1;}
+  .zone-row .zone-go{order:2;}
+  .zone-row .zone-list{order:3;flex:1 1 100%;}
+}
 
 .flow-legend{margin:12px 0 2px;padding:10px 10px 8px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);}
 .flow-legend-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:2px 4px 8px;}
@@ -4327,16 +4341,25 @@ function parseZoneNote(note){
   }
   return zones.length >= 2 ? zones : null;
 }
+function pdfZoneOf(p){ const zm = /^([ABC])\s*존/.exec(String(p && p.name || '')); return zm ? zm[1] : ''; } // v93: A존·B존·C존.pdf → 존 글자
 function renderZoneRows(w){
   const box = $('#zoneRows'); if (!box) return null;
   const zones = parseZoneNote(w && w.note);
   if (!zones) { box.hidden = true; box.innerHTML = ''; return null; }
-  box.innerHTML = zones.map((z) =>
-    '<div class="zone-row" data-zone="' + z.zone + '">' +
+  // v93: 존 카드를 누르면 파일 첨부의 같은 존 PDF(A존.pdf·B존.pdf·C존.pdf)를 새 탭으로 엽니다.
+  const pdfs = (w && !isDongDoc(w)) ? currentPdfs(w) : [];
+  const byZone = {};
+  pdfs.forEach((p) => { const z = pdfZoneOf(p); if (z && p && p.url && !byZone[z]) byZone[z] = p; });
+  box.innerHTML = zones.map((z) => {
+    const p = byZone[z.zone];
+    const inner =
       '<span class="zone-badge" data-zone="' + z.zone + '">' + z.zone + '존<small>' + esc(z.count) + '개 동</small></span>' +
       '<span class="zone-list">' + esc(z.list) + '</span>' +
-    '</div>'
-  ).join('');
+      (p ? '<span class="zone-go" aria-hidden="true">도면 보기 ›</span>' : '');
+    return p
+      ? '<a class="zone-row" data-zone="' + z.zone + '" data-pdf-open data-id="' + esc(p.id) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="' + z.zone + '존 도면 PDF 열기 (' + esc(z.count) + '개 동)">' + inner + '</a>'
+      : '<div class="zone-row" data-zone="' + z.zone + '">' + inner + '</div>';
+  }).join('');
   box.hidden = false;
   return zones;
 }
@@ -4623,7 +4646,7 @@ function renderPdfs(){
   const addBox = '<button type="button" class="pdf-empty" data-act="addPdf">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 13h7M8.5 16.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
     '<strong>파일 올리기</strong><span>현재 PDF 파일 지원 · 최대 25MB</span></button>';
-  const zoneOf = (p) => { const zm = /^([ABC])\s*존/.exec(String(p.name || '')); return zm ? zm[1] : ''; }; // v92: A존·B존·C존.pdf 색 맞춤
+  const zoneOf = pdfZoneOf; // v92: A존·B존·C존.pdf 색 맞춤
   const rows = list.map((p) => {
     const z = zoneOf(p);
     return '<div class="pdf-row" data-id="' + esc(p.id) + '"' + (z ? ' data-zone="' + z + '"' : '') + '>' +
@@ -4655,6 +4678,7 @@ function renderPdfs(){
   }
   $('#pdfsSummary').textContent = list.length ? list.length + '개' : '';
   renderFlowLegend(w);
+  if (w.id === S.renderedFor) renderNoteView(w); // v93: 존 카드 링크(href)가 PDF 목록을 따라갑니다
 }
 /* v90: PDF 파일 공유 공통 도우미
    · 파일 공유를 지원하는 브라우저(안드로이드 크롬 등)는 fetch한 PDF를 File로 묶어 navigator.share({ files })로 보냅니다.
