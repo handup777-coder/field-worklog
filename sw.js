@@ -65,14 +65,19 @@
 //      세대 도면 아래 파일 첨부 목록은 권민철(관리자)만, 도면 목록 시트에 도면별 공유 버튼.
 // v91: 전열 회로 뷰어 4장 묶음 — 회로 미선택('전체')이면 평형별 기본 4장 묶음 PDF 14개를
 //      미리 만들어 R2에 올려 둔 파일을 캔버스 렌더링 없이 바로 공유/다운로드.
-const CACHE_NAME = 'field-worklog-v92';
+// v92: 도면 게시판 글 — 내용이 A존·B존·C존 목록 줄이면 파랑(A)·초록(B)·주황(C) 색 카드로 보여 주고
+//      원문 내용 칸은 '✎ 내용 수정'을 눌렀을 때만 엶. '흐름도_기호설명표' PDF가 붙은 글은 내용 아래에
+//      흐름도 기호 설명표 그림(flow-legend.jpg, 캐시에 미리 받음)을 바로 띄우고 누르면 그 PDF를 새 탭으로 엶.
+//      파일 첨부 큰 버튼 격자는 칸 너비 고정(minmax(0,1fr)) + 긴 이름 한 줄 전체 폭 + 공유·빼기 줄바꿈 금지.
+const CACHE_NAME = 'field-worklog-v93';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './firebase-config.js',
   './hillstate-192.png',
-  './hillstate-512.png'
+  './hillstate-512.png',
+  './flow-legend.jpg'
 ];
 
 self.addEventListener('install', (event) => {
