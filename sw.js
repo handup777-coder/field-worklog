@@ -69,7 +69,9 @@
 //      원문 내용 칸은 '✎ 내용 수정'을 눌렀을 때만 엶. '흐름도_기호설명표' PDF가 붙은 글은 내용 아래에
 //      흐름도 기호 설명표 그림(flow-legend.jpg, 캐시에 미리 받음)을 바로 띄우고 누르면 그 PDF를 새 탭으로 엶.
 //      파일 첨부 큰 버튼 격자는 칸 너비 고정(minmax(0,1fr)) + 긴 이름 한 줄 전체 폭 + 공유·빼기 줄바꿈 금지.
-const CACHE_NAME = 'field-worklog-v93';
+// v93: 흐름도 기호 설명표 그림(flow-legend.jpg)을 CAD 원본 검증본으로 교체(배관 끊김 점 표시·3겹 동심원 264개·
+//      추정 표기 정정) — 캐시에 새 그림을 다시 받기 위해 캐시 이름을 올림.
+const CACHE_NAME = 'field-worklog-v94';
 const ASSETS = [
   './',
   './index.html',
