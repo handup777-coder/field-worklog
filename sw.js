@@ -81,7 +81,7 @@
 //      배관 구분 표기(•=급수 / ••=급탕 / •••=환탕, M-007 범례)로 정정. 그림(flow-legend.jpg)을 새로 교체.
 // v99: 동별 현황 세대 도면 카드에 [난방배관] 알약 — 동→난방배관 PDF 목록(nanbang-dong.json,
 //      네트워크 우선)을 읽어 그 동 평면도·계통도 목록(열기·공유)을 띄운다. PDF는 도면 게시판과 같은 R2 파일.
-const CACHE_NAME = 'field-worklog-v100';
+const CACHE_NAME = 'field-worklog-v101';
 const ASSETS = [
   './',
   './index.html',
