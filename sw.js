@@ -65,7 +65,7 @@
 //      세대 도면 아래 파일 첨부 목록은 권민철(관리자)만, 도면 목록 시트에 도면별 공유 버튼.
 // v91: 전열 회로 뷰어 4장 묶음 — 회로 미선택('전체')이면 평형별 기본 4장 묶음 PDF 14개를
 //      미리 만들어 R2에 올려 둔 파일을 캔버스 렌더링 없이 바로 공유/다운로드.
-const CACHE_NAME = 'field-worklog-v91';
+const CACHE_NAME = 'field-worklog-v92';
 const ASSETS = [
   './',
   './index.html',

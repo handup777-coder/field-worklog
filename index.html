@@ -1580,6 +1580,7 @@ function folderIdOf(w){
   return folderById('sisul') ? 'sisul' : (visibleFolders()[0] ? visibleFolders()[0].id : 'sisul');
 }
 function folderOfDoc(w){ return folderById(folderIdOf(w)); }
+function isDrawingBoard(w){ const f = folderOfDoc(w); return !!(f && f.name === '도면'); } // v92: 도면 게시판은 큰 존 버튼 + 사진 영역 숨김
 function kindOfDoc(w){
   const f = folderOfDoc(w);
   if (f) return f.kind === 'doc' ? 'doc' : 'work';
@@ -4173,7 +4174,7 @@ function renderDetailState(){
   }
   const pdfOnly = !isDong && pdfCountOf(w) > 6;
   $('#secNote').hidden = isDong || pdfOnly;
-  $('#secPhotos').hidden = pdfOnly;
+  $('#secPhotos').hidden = pdfOnly || isDrawingBoard(w); // v92: 도면 글은 사진 추가 불필요
   const hdr = document.querySelector('.detail-head'); if (hdr) hdr.hidden = false; // v66: 제목·뒤로 버튼 유지
   if (isDong) renderDongItems(w);
   renderFolderSelect(fid);
@@ -4499,7 +4500,7 @@ function renderPdfs(){
       (canEditWork(w) ? '<button type="button" class="pdf-del" data-act="pdfDel" aria-label="' + esc(p.name || '도면') + ' 빼기">빼기</button>' : '') +
     '</div>'
   )).join('');
-  if (list.length > 6 && !isDongDoc(w)) {
+  if (!isDongDoc(w) && (list.length > 6 || (isDrawingBoard(w) && list.length >= 2))) { // v92: 도면 글은 2개부터 큰 버튼(공유·빼기 포함)
     const btns = list.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko', { numeric: true })).map((p) => {
       const label = String(p.name || '도면').replace(/\.pdf$/i, '');
       return '<div class="pdf-btn-wrap" data-id="' + esc(p.id) + '">' +
