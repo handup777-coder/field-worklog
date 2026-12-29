@@ -998,6 +998,7 @@ a.zone-row:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
 .pdf-btn-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
 .pdf-btn-wrap{min-width:0;}
 .pdf-btn-wrap .pdf-btn{width:100%;min-width:0;min-height:76px;padding:8px 6px;font-size:clamp(22px,7.5vw,34px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pdf-btn-wrap.is-flow .pdf-btn{font-size:clamp(17px,5vw,25px);padding:8px 2px;} /* v100: '난방 A존' 버튼이 3열 칸에 들어가게 */
 .pdf-btn-wrap.is-wide{grid-column:1 / -1;}
 .pdf-btn-wrap.is-wide .pdf-btn{min-height:60px;padding:8px 10px;font-size:clamp(19px,5.8vw,28px);white-space:normal;word-break:keep-all;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;}
 .pdf-btn-actions{gap:6px;min-width:0;}
@@ -4367,7 +4368,7 @@ function parseZoneNote(note){
   }
   return zones.length >= 2 ? zones : null;
 }
-function pdfZoneOf(p){ const zm = /^([ABC])\s*존/.exec(String(p && p.name || '')); return zm ? zm[1] : ''; } // v93: A존·B존·C존.pdf → 존 글자
+function pdfZoneOf(p){ const zm = /(?:^|\s)([ABC])\s*존/.exec(String(p && p.name || '')); return zm ? zm[1] : ''; } // v93: A존·B존·C존.pdf → 존 글자 (v100: '난방 A존.pdf'도 인식)
 function renderZoneRows(w){
   const box = $('#zoneRows'); if (!box) return null;
   const zones = parseZoneNote(w && w.note);
@@ -4687,10 +4688,12 @@ function renderPdfs(){
     '</div>';
   }).join('');
   if (!isDongDoc(w) && (list.length > 6 || (isDrawingBoard(w) && list.length >= 2))) { // v92: 도면 글은 2개부터 큰 버튼(공유·빼기 포함)
-    const btns = list.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko', { numeric: true })).map((p) => {
+    const flowRank = (p) => { const n = String(p.name || ''); if (/^난방\s*[ABC]존/.test(n)) return 0; if (/^급수\s*[ABC]존/.test(n)) return 1; if (/^급탕\s*[ABC]존/.test(n)) return 2; if (n.indexOf(FLOW_LEGEND_KEY) >= 0) return 3; return 4; }; // v100: 합친 흐름도 글은 난방→급수→급탕→설명표 순
+    const btns = list.slice().sort((a, b) => (flowRank(a) - flowRank(b)) || String(a.name || '').localeCompare(String(b.name || ''), 'ko', { numeric: true })).map((p) => {
       const label = String(p.name || '도면').replace(/\.pdf$/i, '');
       const z = zoneOf(p);
-      const wide = label.length > 3 ? ' is-wide' : ''; // v92: 긴 이름은 한 줄 전체 폭(옆 칸을 짜부라뜨리지 않게)
+      const isFlow = /^(난방|급수|급탕)\s*[ABC]존$/.test(label); // v100: 흐름도 버튼은 3열 격자에 한 줄씩(난방/급수/급탕 행)
+      const wide = isFlow ? ' is-flow' : (label.length > 3 ? ' is-wide' : ''); // v92: 긴 이름은 한 줄 전체 폭(옆 칸을 짜부라뜨리지 않게)
       return '<div class="pdf-btn-wrap' + wide + '" data-id="' + esc(p.id) + '"' + (z ? ' data-zone="' + z + '"' : '') + '>' +
         '<a class="pdf-btn" data-pdf-open data-id="' + esc(p.id) + '" href="' + esc(p.url || '#') + '" target="_blank" rel="noopener">' + esc(label) + '</a>' +
         '<div class="pdf-btn-actions">' +
