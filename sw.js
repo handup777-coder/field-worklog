@@ -84,7 +84,10 @@
 // v102: 동별 현황 세대 도면 카드·패널에 [위생배관] 버튼 — 동→위생배관 PDF 목록(wisaeng-dong.json,
 //      네트워크 우선)을 읽어 그 동 급수·급탕/오·배수/위생 평면도 목록(열기·공유)을 띄운다.
 //      패널 난방배관 버튼 클릭 핸들러가 없던 것도 함께 고침.
-const CACHE_NAME = 'field-worklog-v104';
+// v105: 공용부 배관 도면 시트 — 도면 글 2개(지하주차장 급수·급탕 / 오·배수)의 지하1·2·3층/원본 버튼이
+//      인덱스 PDF 대신 앱 안 시트(층 탭 + 전체 강조 + 구역 카드 + 원본 목록)를 연다. 데이터 gong-index.json
+//      (인덱스 PDF 8개 행·링크 그대로), 뒤로가기로 시트만 닫힘.
+const CACHE_NAME = 'field-worklog-v105';
 const ASSETS = [
   './',
   './index.html',
@@ -94,7 +97,8 @@ const ASSETS = [
   './hillstate-512.png',
   './flow-legend.jpg',
   './nanbang-dong.json',
-  './wisaeng-dong.json'
+  './wisaeng-dong.json',
+  './gong-index.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -134,7 +138,8 @@ self.addEventListener('fetch', (event) => {
     url.pathname === scopePath + 'index.html';
   const isConfig = url.pathname === scopePath + 'firebase-config.js';
   const isCircuitIndex = url.pathname === scopePath + 'circuit-index.json' ||
-    url.pathname === scopePath + 'nanbang-dong.json'; // v66: 회로 수정 즉시 반영 · v99: 난방 목록도 네트워크 우선
+    url.pathname === scopePath + 'nanbang-dong.json' ||
+    url.pathname === scopePath + 'gong-index.json'; // v66: 회로 수정 즉시 반영 · v99: 난방 목록 · v105: 공용부 도면 시트 데이터도 네트워크 우선
 
   if (isHTML || isConfig || isCircuitIndex) {
     // 네트워크 우선: 최신 HTML·설정을 받아 캐시에 넣고, 오프라인이면 캐시 사용

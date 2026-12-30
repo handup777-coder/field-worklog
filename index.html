@@ -1003,6 +1003,52 @@ a.zone-row:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
 .pdf-btn-wrap.is-wide .pdf-btn{min-height:60px;padding:8px 10px;font-size:clamp(19px,5.8vw,28px);white-space:normal;word-break:keep-all;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;}
 .pdf-btn-actions{gap:6px;min-width:0;}
 .pdf-btn-actions button{flex:1 1 0;min-width:0;min-height:40px;padding:0 4px;font-size:clamp(13px,3.6vw,14.5px);white-space:nowrap;word-break:keep-all;}
+
+/* ── v105: 공용부 배관 도면 시트 — 층 탭(지하1·2·3층/원본) · 전체 강조 · 구역 카드 · 원본 목록 ── */
+.gong-sheet-back{position:fixed;inset:0;z-index:135;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,14,11,.52);}
+.gong-sheet{display:flex;flex-direction:column;width:100%;max-width:520px;max-height:88dvh;border:1px solid var(--line);border-radius:20px 20px 0 0;background:var(--surface);box-shadow:0 -14px 44px rgba(10,14,12,.28);overflow:hidden;}
+.gong-sheet-head{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px 12px 8px 16px;background:var(--surface);}
+.gong-sheet-titles{min-width:0;padding-top:1px;}
+.gong-sheet-kicker{display:flex;align-items:center;gap:5px;margin-bottom:3px;font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1.3;color:var(--accent);}
+.gong-sheet-kicker::before{content:"";width:14px;height:3px;border-radius:2px;background:var(--accent);}
+.gong-sheet-head h3{font-size:18px;font-weight:900;letter-spacing:-0.02em;line-height:1.28;color:var(--ink);word-break:keep-all;}
+.gong-sheet-close{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink-2);font-size:24px;font-weight:700;line-height:1;}
+.gong-sheet-close:active{background:var(--surface-2);}
+.gong-tabs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:2px 14px 10px;background:var(--surface);border-bottom:1px solid var(--line-soft);}
+.gong-tab{min-height:46px;padding:2px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink-2);font-size:15.5px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;}
+.gong-tab:active{background:var(--surface-2);}
+.gong-tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent);color:#fff;box-shadow:0 3px 10px rgba(29,74,57,.22);}
+.gong-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;}
+.gong-all{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:74px;padding:10px 14px 10px 12px;border:0;border-radius:16px;background:var(--accent);color:#fff;text-align:left;box-shadow:0 6px 16px rgba(29,74,57,.24);}
+.gong-all:active{background:var(--accent-strong);transform:scale(.995);}
+.gong-all-left{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;}
+.gong-all-badge{display:inline-flex;align-items:center;padding:2px 10px 3px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.18);color:#fff;font-size:13px;font-weight:900;line-height:1.25;}
+.gong-all-text{font-size:16.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.25;color:#fff;word-break:keep-all;}
+.gong-all-size{flex:none;font-size:15.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.gong-zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start;}
+.gong-col{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.gong-col-label{display:flex;align-items:center;gap:5px;padding:2px 2px 0;font-size:13px;font-weight:900;letter-spacing:.03em;color:var(--accent-strong);}
+.gong-col-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-line);}
+.gong-zone{display:flex;flex-direction:column;justify-content:center;gap:3px;width:100%;min-height:76px;padding:9px 11px 10px;border:1.5px solid var(--accent-line);border-radius:14px;background:#fff;color:var(--ink);text-align:left;}
+.gong-zone:active{background:var(--accent-tint);}
+.gong-zone-dir{display:block;font-size:19px;font-weight:900;letter-spacing:-0.02em;line-height:1.2;color:var(--accent-strong);white-space:nowrap;}
+.gong-zone-bot{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;}
+.gong-zone-dong{min-width:0;font-size:13.5px;font-weight:800;line-height:1.25;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gong-zone-size{flex:none;margin-left:auto;font-size:13px;font-weight:800;line-height:1.25;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.gong-orig-group{display:flex;flex-direction:column;gap:6px;}
+.gong-orig-group + .gong-orig-group{margin-top:2px;}
+.gong-orig-head{display:flex;align-items:baseline;gap:6px;padding:2px 2px 0;font-size:15.5px;font-weight:900;letter-spacing:-0.01em;color:var(--accent-strong);}
+.gong-orig-head small{font-size:12.5px;font-weight:800;color:var(--muted);}
+.gong-orig-list{display:flex;flex-direction:column;gap:6px;}
+.gong-orig-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:54px;padding:8px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-align:left;}
+.gong-orig-row.is-all{border-color:var(--accent-line);background:var(--accent-tint);}
+.gong-orig-row:active{background:var(--surface-2);}
+.gong-orig-name{display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap;}
+.gong-orig-dir{font-size:17px;font-weight:900;letter-spacing:-0.01em;color:var(--ink);white-space:nowrap;}
+.gong-orig-dong{font-size:14px;font-weight:800;color:var(--muted);white-space:nowrap;}
+.gong-all-chip{display:inline-flex;align-items:center;padding:2px 10px 3px;border-radius:999px;background:var(--accent);color:#fff;font-size:14px;font-weight:900;line-height:1.3;}
+.gong-orig-size{flex:none;font-size:14px;font-weight:800;color:var(--accent-strong);font-variant-numeric:tabular-nums;white-space:nowrap;}
+@media (min-width:600px){.gong-sheet-back{align-items:center;padding:20px;}.gong-sheet{border-radius:18px;}}
 </style>
 </head>
 <body>
@@ -1457,6 +1503,21 @@ a.zone-row:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
   <button type="button" class="btn-primary share-sheet-go" id="shareSheetGo">공유하기</button>
   <button type="button" class="share-sheet-close" id="shareSheetClose">닫기</button>
 </div></div>
+
+<!-- v105: 공용부 배관 도면 시트 — 층 탭(지하1·2·3층/원본) 안에서 구역별 PDF를 바로 엽니다 -->
+<div class="gong-sheet-back" id="gongSheetBack" hidden>
+  <div class="gong-sheet" role="dialog" aria-modal="true" aria-labelledby="gongSheetTitle">
+    <div class="gong-sheet-head">
+      <div class="gong-sheet-titles">
+        <span class="gong-sheet-kicker">공용부 배관 도면</span>
+        <h3 id="gongSheetTitle"></h3>
+      </div>
+      <button type="button" class="gong-sheet-close" id="gongSheetClose" aria-label="닫기">×</button>
+    </div>
+    <div class="gong-tabs" id="gongTabs" role="tablist" aria-label="층 선택"></div>
+    <div class="gong-sheet-body" id="gongSheetBody" role="tabpanel"></div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
@@ -3125,6 +3186,144 @@ function openWisaeng(w){
   const list = wisaengFor(w);
   if (!list || !list.length) { showToast(dongNameOf(w) + ' 위생배관 도면이 아직 없어요', 3000); return; }
   showDwgSheet(dongNameOf(w) + ' 위생배관', list.map((x) => ({ name: x.label + '.pdf', url: x.url })));
+}
+/* v105: 공용부 배관 도면 시트 — 도면 게시판 글 2개(지하주차장 급수·급탕 / 오·배수)의
+   '지하1층·지하2층·지하3층·원본 다운로드' 버튼을 누르면 인덱스 PDF 대신 앱 안 시트를 엽니다.
+   데이터 gong-index.json은 기존 인덱스 PDF 8개의 행(라벨·용량)과 링크 68개를 그대로 옮긴 것이라
+   Firestore·R2는 읽기만 하고 바꾸지 않습니다. */
+const GONG_WORK_IDS = ['w_gong_geup_742745', 'w_gong_obae_742745'];
+let gongIndexData = null, gongIndexPromise = null, gongIndexFailed = false;
+let gongState = null; // { workId, tab: 'b1' | 'b2' | 'b3' | 'orig' }
+let gongHasHist = false;
+function gongCfgOf(workId){ return (gongIndexData && gongIndexData.works && gongIndexData.works[workId]) || null; }
+function gongCfgFor(w){ return w ? gongCfgOf(w.id) : null; }
+function isGongSheetWork(w){ return !!w && (GONG_WORK_IDS.indexOf(w.id) >= 0 || !!gongCfgFor(w)); }
+function ensureGongIndex(){
+  if (gongIndexData) return Promise.resolve(gongIndexData);
+  if (gongIndexPromise) return gongIndexPromise;
+  gongIndexPromise = fetch('gong-index.json', { cache: 'no-cache' })
+    .then((r) => r.ok ? r.json() : null)
+    .then((j) => { gongIndexPromise = null; gongIndexFailed = !(j && j.works); if (j && j.works) gongIndexData = j; return gongIndexData; })
+    .catch(() => { gongIndexPromise = null; gongIndexFailed = true; return null; });
+  return gongIndexPromise;
+}
+function gongTabFromPdf(cfg, p){
+  if (!cfg || !p) return '';
+  const map = cfg.indexPdfs || {};
+  const id = String(p.id || '');
+  for (const k in map) { if (map[k] === id) return k; }
+  const n = String(p.name || '');
+  if (/원본/.test(n)) return 'orig';
+  if (/지하1층/.test(n)) return 'b1';
+  if (/지하2층/.test(n)) return 'b2';
+  if (/지하3층/.test(n)) return 'b3';
+  return '';
+}
+function gongSizeTxt(z){
+  return (z && z.sizeText) || ((Math.round((Number(z && z.bytes) || 0) / 100000) / 10).toFixed(1) + 'MB');
+}
+function gongAllHtml(z, floorLabel){
+  return '<button type="button" class="gong-all" data-gong-url="' + esc(z.url) + '">' +
+    '<span class="gong-all-left"><span class="gong-all-badge">전체</span><span class="gong-all-text">' + esc(floorLabel) + ' 전체 도면</span></span>' +
+    '<span class="gong-all-size">' + esc(gongSizeTxt(z)) + ' ›</span></button>';
+}
+function gongZoneHtml(z){
+  return '<button type="button" class="gong-zone" data-gong-url="' + esc(z.url) + '">' +
+    '<span class="gong-zone-dir">' + esc(z.dir) + '</span>' +
+    '<span class="gong-zone-bot"><span class="gong-zone-dong">' + esc(z.dong || '') + '</span>' +
+    '<span class="gong-zone-size">' + esc(gongSizeTxt(z)) + ' ›</span></span></button>';
+}
+function renderGongFloor(floor){
+  const all = floor.zones.find((z) => z.all);
+  const zones = floor.zones.filter((z) => !z.all);
+  let h = all ? gongAllHtml(all, floor.label) : '';
+  if (zones.length && zones.length <= 2) {
+    h += '<div class="gong-zones">' + zones.map(gongZoneHtml).join('') + '</div>';
+  } else if (zones.length) {
+    const north = zones.filter((z) => !/남/.test(z.dir));
+    const south = zones.filter((z) => /남/.test(z.dir));
+    h += '<div class="gong-zones">' +
+      '<div class="gong-col"><div class="gong-col-label">북쪽</div>' + north.map(gongZoneHtml).join('') + '</div>' +
+      '<div class="gong-col"><div class="gong-col-label">남쪽</div>' + south.map(gongZoneHtml).join('') + '</div>' +
+      '</div>';
+  }
+  return h;
+}
+function renderGongOrig(cfg){
+  return cfg.floors.map((f) =>
+    '<section class="gong-orig-group" aria-label="' + esc(f.label) + ' 원본">' +
+      '<h4 class="gong-orig-head">' + esc(f.label) + '<small>' + f.orig.length + '개</small></h4>' +
+      '<div class="gong-orig-list">' + f.orig.map((z) =>
+        '<button type="button" class="gong-orig-row' + (z.all ? ' is-all' : '') + '" data-gong-url="' + esc(z.url) + '">' +
+          '<span class="gong-orig-name">' + (z.all
+            ? '<span class="gong-all-chip">전체</span>'
+            : '<span class="gong-orig-dir">' + esc(z.dir) + '</span>' + (z.dong ? '<span class="gong-orig-dong">' + esc(z.dong) + '</span>' : '')) +
+          '</span>' +
+          '<span class="gong-orig-size">' + esc(gongSizeTxt(z)) + ' ›</span>' +
+        '</button>').join('') + '</div>' +
+    '</section>').join('');
+}
+function renderGongSheet(){
+  if (!gongState) return;
+  const cfg = gongCfgOf(gongState.workId); if (!cfg) return;
+  const tabs = cfg.floors.map((f) => ({ key: f.key, label: f.label })).concat([{ key: 'orig', label: '원본' }]);
+  $('#gongTabs').innerHTML = tabs.map((t) =>
+    '<button type="button" class="gong-tab" role="tab" id="gongTab-' + t.key + '" data-gong-tab="' + t.key + '" aria-selected="' + (gongState.tab === t.key ? 'true' : 'false') + '">' + esc(t.label) + '</button>').join('');
+  const body = $('#gongSheetBody');
+  if (gongState.tab === 'orig') {
+    body.innerHTML = renderGongOrig(cfg);
+    body.setAttribute('aria-labelledby', 'gongTab-orig');
+  } else {
+    const floor = cfg.floors.find((f) => f.key === gongState.tab) || cfg.floors[0];
+    body.innerHTML = renderGongFloor(floor);
+    body.setAttribute('aria-labelledby', 'gongTab-' + floor.key);
+  }
+  body.scrollTop = 0;
+}
+function openGongSheet(workId, tab){
+  const cfg = gongCfgOf(workId); if (!cfg) return false;
+  const valid = cfg.floors.some((f) => f.key === tab);
+  gongState = { workId: workId, tab: valid ? tab : 'orig' };
+  $('#gongSheetTitle').textContent = cfg.title;
+  renderGongSheet();
+  const back = $('#gongSheetBack');
+  if (back.hidden) {
+    back.hidden = false;
+    document.body.classList.add('no-scroll');
+    gongHasHist = histLevel({ modal: 'gong' });
+    try { $('#gongSheetClose').focus({ preventScroll: true }); } catch (e) {}
+  }
+  return true;
+}
+function closeGongSheet(fromPop){
+  const back = $('#gongSheetBack'); if (!back || back.hidden) return;
+  back.hidden = true;
+  gongState = null;
+  document.body.classList.remove('no-scroll');
+  const hadHist = gongHasHist; gongHasHist = false;
+  if (!fromPop && hadHist && history.state && history.state.modal === 'gong' && curHistIdx > 0) {
+    S.exiting = true;
+    try { history.back(); } catch (err) {}
+    setTimeout(() => { S.exiting = false; }, 120);
+  }
+}
+function wireGongSheet(){
+  $('#gongSheetClose').addEventListener('click', () => closeGongSheet(false));
+  $('#gongSheetBack').addEventListener('click', (e) => { if (e.target === $('#gongSheetBack')) closeGongSheet(false); });
+  $('#gongTabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-gong-tab]'); if (!b || !gongState) return;
+    if (gongState.tab === b.dataset.gongTab) return;
+    gongState.tab = b.dataset.gongTab;
+    renderGongSheet();
+  });
+  $('#gongSheetBody').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-gong-url]'); if (!b) return;
+    const url = b.dataset.gongUrl; if (!url) return;
+    let win = null;
+    try { win = window.open(url, '_blank'); } catch (err) {}
+    if (win) { try { win.opener = null; } catch (err) {} }
+    else showToast('팝업이 막혔어요 — 다시 한 번 눌러 주세요', 3000);
+  });
 }
 /* v90: 평형 도면 알약(전등 -l · 전열 -h)이면 바로 열 수 있게 평형·종류를 읽어 냅니다. */
 function dongSubDwgInfo(sb){
@@ -4852,6 +5051,23 @@ async function onPdfsClick(e){
     const w0 = activeWork();
     const p0 = w0 ? currentPdfs(w0).find((x) => x.id === openEl.dataset.id) : null;
     if (p0 && p0.url) {
+      // v105: 공용부 배관 도면 글의 '1 지하1층 ~ 4 원본 다운로드' 버튼은 인덱스 PDF 대신 앱 안 시트로
+      if (isGongSheetWork(w0)) {
+        const cfg0 = gongCfgFor(w0);
+        if (cfg0) {
+          const tab0 = gongTabFromPdf(cfg0, p0);
+          if (tab0) { e.preventDefault(); openGongSheet(w0.id, tab0); return; }
+        } else if (!gongIndexFailed) {
+          e.preventDefault();
+          ensureGongIndex().then(() => {
+            const c2 = gongCfgFor(w0);
+            const t2 = c2 ? gongTabFromPdf(c2, p0) : '';
+            if (c2 && t2) openGongSheet(w0.id, t2);
+            else { try { window.open(p0.url, '_blank', 'noopener'); } catch (err) {} }
+          });
+          return;
+        }
+      }
       if (circuitIndexData) {
         const d0 = circuitDrawingFor(p0);
         if (d0) { e.preventDefault(); openCircuitViewer(p0, d0, circuitSiblingsFor(p0, currentPdfs(w0))); }
@@ -5671,6 +5887,7 @@ function goBackFromDetail(){
   window.scrollTo(0, 0);
 }
 function goUpLevel(){
+  if (!$('#gongSheetBack').hidden) { closeGongSheet(true); return true; }
   if (!$('#circuitViewer').hidden) { closeCircuitViewer(true); return true; }
   if (!$('#lightbox').hidden) { closeLightbox(true); return true; }
   if (S.view === 'detail') {
@@ -6880,6 +7097,9 @@ function wireEvents(){
 
   // 전열 회로 뷰어 (v57)
   wireCircuitViewer();
+  // 공용부 배관 도면 시트 (v105)
+  wireGongSheet();
+  ensureGongIndex();
 
   // 라이트박스
   $('#lbClose').addEventListener('click', closeLightbox);
@@ -6909,6 +7129,10 @@ function wireEvents(){
 
   // 키보드
   document.addEventListener('keydown', (e) => {
+    if (!$('#gongSheetBack').hidden) {
+      if (e.key === 'Escape') closeGongSheet(false);
+      return;
+    }
     if (!$('#shareSheetBack').hidden) {
       if (e.key === 'Escape') closeShareSheet();
       return;
