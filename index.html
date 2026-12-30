@@ -4306,6 +4306,11 @@ function renderDetailState(){
   const pdfOnly = !isDong && pdfCountOf(w) > 6;
   $('#secNote').hidden = isDong || pdfOnly;
   $('#secPhotos').hidden = pdfOnly || isDrawingBoard(w); // v92: 도면 글은 사진 추가 불필요
+  { // v104: 도면 글은 파일이 중요해 파일 첨부를 내용 위로, 다른 글은 원래 순서(내용→사진→파일)
+    const secPdfs = $('#secPdfs'), secNote = $('#secNote'), secPhotos = $('#secPhotos');
+    if (isDrawingBoard(w)) secNote.parentNode.insertBefore(secPdfs, secNote);
+    else if (secPhotos.nextElementSibling !== secPdfs) secPhotos.after(secPdfs);
+  }
   const hdr = document.querySelector('.detail-head'); if (hdr) hdr.hidden = false; // v66: 제목·뒤로 버튼 유지
   if (isDong) renderDongItems(w);
   renderFolderSelect(fid);
