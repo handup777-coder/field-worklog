@@ -1049,6 +1049,30 @@ a.zone-row:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
 .gong-all-chip{display:inline-flex;align-items:center;padding:2px 10px 3px;border-radius:999px;background:var(--accent);color:#fff;font-size:14px;font-weight:900;line-height:1.3;}
 .gong-orig-size{flex:none;font-size:14px;font-weight:800;color:var(--accent-strong);font-variant-numeric:tabular-nums;white-space:nowrap;}
 @media (min-width:600px){.gong-sheet-back{align-items:center;padding:20px;}.gong-sheet{border-radius:18px;}}
+
+/* ── v106: 검수 후속 — 보기/편집 분리·공유 한 줄·카드 축소·칩 확대 ── */
+.folder-card{min-height:62px;padding:8px 10px;gap:3px;}
+.folder-name{font-size:clamp(19px,6vw,24px);}
+.folder-ic-sm{transform:scale(.82);margin:-3px 0;}
+.dong-thumb{min-height:44px;padding:8px 6px;font-size:14px;}
+#dongSubs .dong-sub{min-height:44px;padding:9px 14px;font-size:15px;}
+#dongSubs .dong-sub small{font-size:12.5px;}
+/* 보기 모드: 입력칸 테두리 없이 글처럼, 편집 요소 숨김 */
+.detail-body.is-view .cat-label,.detail-body.is-view .cat-select-wrap,.detail-body.is-view .loc-row{display:none;}
+.detail-body.is-view .title-input{border-color:transparent;background:transparent;padding:6px 2px;min-height:0;pointer-events:none;}
+.detail-body.is-view .note-input{border-color:transparent;background:transparent;padding:4px 2px;min-height:0;pointer-events:none;}
+.detail-body.is-view .ai-row,.detail-body.is-view .photo-add-row,.detail-body.is-view .hq-toggle,.detail-body.is-view .danger-zone{display:none;}
+.detail-body.is-view .pdf-empty,.detail-body.is-view .photo-del-badge,.detail-body.is-view .photo-move{display:none;}
+/* 파일 버튼: 공유·빼기를 버튼 오른쪽 위 작은 아이콘으로 겹쳐 한 줄 높이 유지 */
+.pdf-btn-wrap{position:relative;}
+.pdf-btn-actions{position:absolute;top:5px;right:5px;gap:4px;}
+.pdf-btn-actions button{flex:none;width:38px;min-height:38px;padding:0;border-radius:999px;background:rgba(255,255,255,.92);font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.12);}
+.pdf-btn-wrap .pdf-btn{padding-right:86px;}
+.pdf-btn-wrap.is-flow .pdf-btn,.pdf-btn-wrap.is-wide .pdf-btn{padding-right:86px;}
+/* 파일 행: 이름이 잘리지 않게 전체 폭 줄바꿈, 공유는 아이콘 버튼 */
+.pdf-name{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:anywhere;}
+.pdf-share{width:44px;padding:0;font-size:17px;}
+@media (max-width:480px){.pdf-open{flex:1;}.pdf-share{flex:none;width:48px;}.pdf-del{flex:none;}}
 </style>
 </head>
 <body>
@@ -1169,6 +1193,7 @@ a.zone-row:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
           <button type="button" class="back-btn" id="backBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>목록
           </button>
+          <button type="button" class="btn-line" id="editToggleBtn" hidden>✎ 수정</button>
           <button type="button" class="btn-line" id="adminEditBtn" hidden>🔒 관리자 수정</button>
           <span class="save-state" id="saveState" role="status" aria-live="polite" data-state="saved">✓ 자동 저장됨</span>
           <button type="button" class="btn-line btn-share" id="shareBtn">
@@ -3827,7 +3852,12 @@ function renderDongItems(w){
   $('#dongItemsSummary').textContent = dongFilledCount(w) + '/' + items.length + ' 채움';
   $('#dongItemsGrid').innerHTML = items.map((it) => {
     const v = dongItemValue(w, it.id).trim();
-    const pc = dongItemPhotos(w, it.id).length, pn = dongItemPdfs(w, it.id).length;
+    const pc = dongItemPhotos(w, it.id).length;
+    let pn = dongItemPdfs(w, it.id).length;
+    if (it.id === 'water') { // v106: 세대 도면 실제 하위 개수(평형별+난방+위생)
+      pn = dongSubsFor(w).reduce((n, sb) => n + dongItemPdfs(w, 'water:' + sb.id).length, 0)
+        + (nanbangFor(w) ? nanbangFor(w).length : 0) + (wisaengFor(w) ? wisaengFor(w).length : 0);
+    }
     const filled = !!v || pc > 0 || pn > 0;
     const attach = [pc ? '사진 ' + pc + '장' : '', pn ? 'PDF ' + pn + '개' : ''].filter(Boolean).join(' · ');
     const isAreaItem = it.id === 'area' || /면적/.test(String(it.name || ''));
@@ -4295,7 +4325,7 @@ async function submitAdminPin(){
   document.body.classList.remove('no-scroll');
   showToast('관리자 확인됨 — 이 탭에서는 다시 묻지 않아요', 2200);
   if (pending === 'dongItems') openDongItemModal();
-  else if (pending === 'dongItemEdit' || pending === 'detailEdit') { renderDetailState(); }
+  else if (pending === 'dongItemEdit' || pending === 'detailEdit') { if (pending === 'detailEdit') S.detailEdit = true; renderDetailState(); }
   else openFolderModal(withNew);
 }
 
@@ -4525,9 +4555,14 @@ function renderDetailState(){
   const arch = w.archived === true;
   $('#archivedBanner').hidden = !arch;
   const canEdit = canEditWork(w);
-  ['#dTitle', '#dLocation', '#dNote'].forEach((sel) => { const el = $(sel); if (el) el.readOnly = !canEdit; });
-  const df = $('#dFolder'); if (df) df.disabled = !canEdit;
-  $('#archiveBtn').hidden = arch || !canEdit || (isDong && !isOwnerUser()); // v89: 동별 현황 라인 문서 삭제는 권민철님만
+  const editing = canEdit && !!S.detailEdit; // v106: 보기/편집 분리 — 수정 버튼을 눌러야 입력칸·삭제가 열림
+  $('#detailBody').classList.toggle('is-view', !editing);
+  const etb = $('#editToggleBtn');
+  if (etb) { etb.hidden = !canEdit; etb.textContent = editing ? '✓ 보기' : '✎ 수정'; }
+  ['#dTitle', '#dLocation', '#dNote'].forEach((sel) => { const el = $(sel); if (el) el.readOnly = !editing; });
+  const df = $('#dFolder'); if (df) df.disabled = !editing;
+  $('#archiveBtn').hidden = arch || !editing || (isDong && !isOwnerUser()); // v89: 동별 현황 라인 문서 삭제는 권민철님만
+  $('#dangerZone').hidden = !editing && !arch;
   $('#adminEditBtn').hidden = canEdit || !isOwnerUser(); // v87: 관리자 수정 버튼도 권민철일 때만
   $('#restoreBtn').hidden = !arch;
   $('#archiveDesc').textContent = arch
@@ -4914,8 +4949,8 @@ function renderPdfs(){
         '<div class="pdf-meta">' + esc(fmtBytesSpaced(Number(p.size) || 0)) + ' · ' + esc(p.createdBy || '') + ' · ' + esc(fmtShort(p.createdAt)) + '</div>' +
       '</div>' +
       (p.url ? '<a class="pdf-open" data-pdf-open data-id="' + esc(p.id) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener">열기</a>' : '') +
-      (p.url ? '<button type="button" class="pdf-share" data-act="pdfShare">공유</button>' : '') +
-      (canEditWork(w) ? '<button type="button" class="pdf-del" data-act="pdfDel" aria-label="' + esc(p.name || '도면') + ' 빼기">빼기</button>' : '') +
+      (p.url ? '<button type="button" class="pdf-share" data-act="pdfShare" aria-label="공유" title="공유">↗</button>' : '') +
+      (canEditWork(w) && S.detailEdit ? '<button type="button" class="pdf-del" data-act="pdfDel" aria-label="' + esc(p.name || '도면') + ' 빼기">빼기</button>' : '') +
     '</div>';
   }).join('');
   if (!isDongDoc(w) && (list.length > 6 || (isDrawingBoard(w) && list.length >= 2))) { // v92: 도면 글은 2개부터 큰 버튼(공유·빼기 포함)
@@ -4928,8 +4963,8 @@ function renderPdfs(){
       return '<div class="pdf-btn-wrap' + wide + '" data-id="' + esc(p.id) + '"' + (z ? ' data-zone="' + z + '"' : '') + '>' +
         '<a class="pdf-btn" data-pdf-open data-id="' + esc(p.id) + '" href="' + esc(p.url || '#') + '" target="_blank" rel="noopener">' + esc(label) + '</a>' +
         '<div class="pdf-btn-actions">' +
-          (p.url ? '<button type="button" data-act="pdfShare" data-id="' + esc(p.id) + '">공유</button>' : '') +
-          (canEditWork(w) ? '<button type="button" data-act="pdfDel" data-id="' + esc(p.id) + '">빼기</button>' : '') +
+          (p.url ? '<button type="button" data-act="pdfShare" data-id="' + esc(p.id) + '" aria-label="공유" title="공유">↗</button>' : '') +
+          (canEditWork(w) && S.detailEdit ? '<button type="button" data-act="pdfDel" data-id="' + esc(p.id) + '" aria-label="빼기" title="빼기">✕</button>' : '') +
         '</div></div>'; // v67: 그리드에서도 파일별 공유/빼기
     }).join('');
     el.innerHTML = '<div class="pdf-btn-grid">' + btns + '</div>' + ((canEditWork(w)) ? addBox : '');
@@ -5835,7 +5870,7 @@ function openWork(id, opts){
   if (S.activeId !== id) {
     S.dongItemSel = null;
     S.dongSubSel = null;
-    S.noteEditMode = false; S.telQuery = ''; S.telCat = ''; // v89: 다른 글을 열면 연락처 검색·수정 상태 초기화
+    S.noteEditMode = false; S.detailEdit = false; S.telQuery = ''; S.telCat = ''; // v89: 다른 글을 열면 연락처 검색·수정 상태 초기화
     S.lbStripSig = '';
     const dp = $('#detailPane'); if (dp) dp.scrollTop = 0; // v89: 오른쪽 상세 패널 맨 위부터
     if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; }
@@ -6010,6 +6045,7 @@ async function createWork(){
   S.myNewIds[w.id] = true;
   S.localRev = now;
   openWork(w.id);
+  S.detailEdit = true; renderDetailState(); // v106: 새 글은 편집 모드로 열기
   setTimeout(() => { const t = $('#dTitle'); if (t) { t.focus(); t.select(); } }, 80);
   showToast('새 글을 올렸습니다 — 제목을 적어 보세요');
 }
@@ -7026,6 +7062,7 @@ function wireEvents(){
   $('#tdAiAdd').addEventListener('click', addTodoAiToNote);
   $('#tdAiClose').addEventListener('click', closeTodoAi);
   $('#archiveBtn').addEventListener('click', archiveActiveWork);
+  $('#editToggleBtn').addEventListener('click', () => { S.detailEdit = !S.detailEdit; renderDetailState(); });
   $('#adminEditBtn').addEventListener('click', () => {
     if (!isOwnerUser()) return; // v87
     S.adminPending = 'detailEdit';
