@@ -1,0 +1,1128 @@
+{
+ "version": 1,
+ "note": "강서 힐스테이트 설비노트 지하층 전기 도면 시트 데이터(전력·동력·전등). 각 글의 활성 v2 인덱스 PDF(지하1·2·3층·원본)의 행 라벨·용량·링크를 그대로 옮긴 것. R2 파일은 읽기 전용 참조.",
+ "works": {
+  "w_e601_0_392582": {
+   "id": "w_e601_0_392582",
+   "title": "지하층 전력 평면도",
+   "kicker": "지하주차장 전기 도면",
+   "flatZones": true,
+   "indexPdfs": {
+    "b1": "pdf_e601_floor_elec_0",
+    "b2": "pdf_e601_floor_elec_1",
+    "b3": "pdf_e601_floor_elec_2",
+    "orig": "pdf_e601_origindex_elec"
+   },
+   "floors": [
+    {
+     "key": "b1",
+     "label": "지하1층",
+     "zones": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "label": "전체",
+       "bytes": 1004679,
+       "sizeText": "1.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586890044-1a9c7760.pdf",
+       "pdfId": "pdf_e601_light_645"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "103~114동",
+       "label": "서남쪽 103~114동",
+       "bytes": 433679,
+       "sizeText": "0.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586892781-3dc2042a.pdf",
+       "pdfId": "pdf_e601_light_646"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "label": "중앙·남동쪽 113~125동",
+       "bytes": 584979,
+       "sizeText": "0.6MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586895125-3acd1a8d.pdf",
+       "pdfId": "pdf_e601_light_647"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "label": "동쪽 끝 126~137동",
+       "bytes": 621115,
+       "sizeText": "0.6MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586897606-0da61423.pdf",
+       "pdfId": "pdf_e601_light_648"
+      }
+     ],
+     "orig": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "sheet": "E-645",
+       "label": "E-645 지하1층 전체",
+       "bytes": 6715936,
+       "sizeText": "6.7MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587859691-475a711f.pdf",
+       "pdfId": "pdf_e601_645"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "103~114동",
+       "sheet": "E-646",
+       "label": "E-646 지하1층 (서남쪽 103~114동)",
+       "bytes": 986992,
+       "sizeText": "1.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587868450-7adcd6c5.pdf",
+       "pdfId": "pdf_e601_646"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "sheet": "E-647",
+       "label": "E-647 지하1층 (중앙·남동쪽 113~125동)",
+       "bytes": 3173824,
+       "sizeText": "3.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587872240-437c020f.pdf",
+       "pdfId": "pdf_e601_647"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "sheet": "E-648",
+       "label": "E-648 지하1층 (동쪽 끝 126~137동)",
+       "bytes": 1291910,
+       "sizeText": "1.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587875419-54e15414.pdf",
+       "pdfId": "pdf_e601_648"
+      }
+     ]
+    },
+    {
+     "key": "b2",
+     "label": "지하2층",
+     "zones": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "label": "전체",
+       "bytes": 1387092,
+       "sizeText": "1.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586872935-2ddd1b88.pdf",
+       "pdfId": "pdf_e601_light_639"
+      },
+      {
+       "all": false,
+       "dir": "서북쪽",
+       "dong": "101~118동",
+       "label": "서북쪽 101~118동",
+       "bytes": 647811,
+       "sizeText": "0.6MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586875710-46c7f10b.pdf",
+       "pdfId": "pdf_e601_light_640"
+      },
+      {
+       "all": false,
+       "dir": "북동쪽",
+       "dong": "121~124동",
+       "label": "북동쪽 121~124동",
+       "bytes": 602105,
+       "sizeText": "0.6MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586878572-dd757d71.pdf",
+       "pdfId": "pdf_e601_light_641"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "102~115동",
+       "label": "서남쪽 102~115동",
+       "bytes": 853006,
+       "sizeText": "0.9MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586881533-cb7cdd4c.pdf",
+       "pdfId": "pdf_e601_light_642"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "label": "중앙·남동쪽 113~125동",
+       "bytes": 701074,
+       "sizeText": "0.7MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586884227-ad59fd38.pdf",
+       "pdfId": "pdf_e601_light_643"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "label": "동쪽 끝 126~137동",
+       "bytes": 599177,
+       "sizeText": "0.6MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586887113-dd893fe3.pdf",
+       "pdfId": "pdf_e601_light_644"
+      }
+     ],
+     "orig": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "sheet": "E-639",
+       "label": "E-639 지하2층 전체",
+       "bytes": 7708385,
+       "sizeText": "7.7MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587837371-011153da.pdf",
+       "pdfId": "pdf_e601_639"
+      },
+      {
+       "all": false,
+       "dir": "서북쪽",
+       "dong": "101~118동",
+       "sheet": "E-640",
+       "label": "E-640 지하2층 (서북쪽 101~118동)",
+       "bytes": 1303594,
+       "sizeText": "1.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587840532-2b585387.pdf",
+       "pdfId": "pdf_e601_640"
+      },
+      {
+       "all": false,
+       "dir": "북동쪽",
+       "dong": "121~124동",
+       "sheet": "E-641",
+       "label": "E-641 지하2층 (북동쪽 121~124동)",
+       "bytes": 1311036,
+       "sizeText": "1.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587843588-9a33a83b.pdf",
+       "pdfId": "pdf_e601_641"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "102~115동",
+       "sheet": "E-642",
+       "label": "E-642 지하2층 (서남쪽 102~115동)",
+       "bytes": 3280916,
+       "sizeText": "3.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587847531-de3080c7.pdf",
+       "pdfId": "pdf_e601_642"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "sheet": "E-643",
+       "label": "E-643 지하2층 (중앙·남동쪽 113~125동)",
+       "bytes": 1510602,
+       "sizeText": "1.5MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587850715-f84c2cac.pdf",
+       "pdfId": "pdf_e601_643"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "sheet": "E-644",
+       "label": "E-644 지하2층 (동쪽 끝 126~137동)",
+       "bytes": 1281271,
+       "sizeText": "1.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587853722-17e36b2c.pdf",
+       "pdfId": "pdf_e601_644"
+      }
+     ]
+    },
+    {
+     "key": "b3",
+     "label": "지하3층",
+     "zones": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "label": "전체",
+       "bytes": 1584633,
+       "sizeText": "1.6MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586853713-f66549aa.pdf",
+       "pdfId": "pdf_e601_light_633"
+      },
+      {
+       "all": false,
+       "dir": "서북쪽",
+       "dong": "101~118동",
+       "label": "서북쪽 101~118동",
+       "bytes": 815588,
+       "sizeText": "0.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586856547-83410632.pdf",
+       "pdfId": "pdf_e601_light_634"
+      },
+      {
+       "all": false,
+       "dir": "북동쪽",
+       "dong": "121~124동",
+       "label": "북동쪽 121~124동",
+       "bytes": 781637,
+       "sizeText": "0.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586860076-f25eabdd.pdf",
+       "pdfId": "pdf_e601_light_635"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "102~115동",
+       "label": "서남쪽 102~115동",
+       "bytes": 719830,
+       "sizeText": "0.7MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586863127-b7c5bce7.pdf",
+       "pdfId": "pdf_e601_light_636"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "label": "중앙·남동쪽 113~125동",
+       "bytes": 811804,
+       "sizeText": "0.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586866690-9421a0fc.pdf",
+       "pdfId": "pdf_e601_light_637"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "label": "동쪽 끝 126~137동",
+       "bytes": 786651,
+       "sizeText": "0.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586870136-f4a9532b.pdf",
+       "pdfId": "pdf_e601_light_638"
+      }
+     ],
+     "orig": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "sheet": "E-633",
+       "label": "E-633 지하3층 전체",
+       "bytes": 8899205,
+       "sizeText": "8.9MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587815541-21f40c74.pdf",
+       "pdfId": "pdf_e601_633"
+      },
+      {
+       "all": false,
+       "dir": "서북쪽",
+       "dong": "101~118동",
+       "sheet": "E-634",
+       "label": "E-634 지하3층 (서북쪽 101~118동)",
+       "bytes": 2098874,
+       "sizeText": "2.1MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587819137-87baec3d.pdf",
+       "pdfId": "pdf_e601_634"
+      },
+      {
+       "all": false,
+       "dir": "북동쪽",
+       "dong": "121~124동",
+       "sheet": "E-635",
+       "label": "E-635 지하3층 (북동쪽 121~124동)",
+       "bytes": 1994202,
+       "sizeText": "2.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587822183-b36a69fd.pdf",
+       "pdfId": "pdf_e601_635"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "102~115동",
+       "sheet": "E-636",
+       "label": "E-636 지하3층 (서남쪽 102~115동)",
+       "bytes": 1768758,
+       "sizeText": "1.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587826004-c635d6e3.pdf",
+       "pdfId": "pdf_e601_636"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "sheet": "E-637",
+       "label": "E-637 지하3층 (중앙·남동쪽 113~125동)",
+       "bytes": 1975000,
+       "sizeText": "2.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587829688-e0c12809.pdf",
+       "pdfId": "pdf_e601_637"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "sheet": "E-638",
+       "label": "E-638 지하3층 (동쪽 끝 126~137동)",
+       "bytes": 1878740,
+       "sizeText": "1.9MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587833041-c3d2ecde.pdf",
+       "pdfId": "pdf_e601_638"
+      }
+     ]
+    }
+   ]
+  },
+  "w_e601_1_392582": {
+   "id": "w_e601_1_392582",
+   "title": "지하층 동력 평면도",
+   "kicker": "지하주차장 전기 도면",
+   "flatZones": true,
+   "indexPdfs": {
+    "b1": "pdf_e601_floor_power_0",
+    "b2": "pdf_e601_floor_power_1",
+    "b3": "pdf_e601_floor_power_2",
+    "orig": "pdf_e601_origindex_power"
+   },
+   "floors": [
+    {
+     "key": "b1",
+     "label": "지하1층",
+     "zones": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "label": "전체",
+       "bytes": 1097431,
+       "sizeText": "1.1MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586789783-ea860573.pdf",
+       "pdfId": "pdf_e601_light_629"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "103~114동",
+       "label": "서남쪽 103~114동",
+       "bytes": 455670,
+       "sizeText": "0.5MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586792678-2b88aacd.pdf",
+       "pdfId": "pdf_e601_light_630"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "label": "중앙·남동쪽 113~125동",
+       "bytes": 606403,
+       "sizeText": "0.6MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586795677-c7fc0b4c.pdf",
+       "pdfId": "pdf_e601_light_631"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "label": "동쪽 끝 126~137동",
+       "bytes": 708670,
+       "sizeText": "0.7MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586798465-f4f82143.pdf",
+       "pdfId": "pdf_e601_light_632"
+      }
+     ],
+     "orig": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "sheet": "E-629",
+       "label": "E-629 지하1층 전체",
+       "bytes": 6892343,
+       "sizeText": "6.9MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587730906-7020d4ec.pdf",
+       "pdfId": "pdf_e601_629"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "103~114동",
+       "sheet": "E-630",
+       "label": "E-630 지하1층 (서남쪽 103~114동)",
+       "bytes": 1020759,
+       "sizeText": "1.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587734625-3d75ef06.pdf",
+       "pdfId": "pdf_e601_630"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "sheet": "E-631",
+       "label": "E-631 지하1층 (중앙·남동쪽 113~125동)",
+       "bytes": 3209355,
+       "sizeText": "3.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587738558-b05f6b6a.pdf",
+       "pdfId": "pdf_e601_631"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "sheet": "E-632",
+       "label": "E-632 지하1층 (동쪽 끝 126~137동)",
+       "bytes": 1413733,
+       "sizeText": "1.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587741959-2d377dae.pdf",
+       "pdfId": "pdf_e601_632"
+      }
+     ]
+    },
+    {
+     "key": "b2",
+     "label": "지하2층",
+     "zones": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "label": "전체",
+       "bytes": 1571782,
+       "sizeText": "1.6MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586774273-ae620de3.pdf",
+       "pdfId": "pdf_e601_light_623"
+      },
+      {
+       "all": false,
+       "dir": "서북쪽",
+       "dong": "101~118동",
+       "label": "서북쪽 101~118동",
+       "bytes": 796213,
+       "sizeText": "0.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586777386-f4d7f253.pdf",
+       "pdfId": "pdf_e601_light_624"
+      },
+      {
+       "all": false,
+       "dir": "북동쪽",
+       "dong": "121~124동",
+       "label": "북동쪽 121~124동",
+       "bytes": 659401,
+       "sizeText": "0.7MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586780448-fb6aaa62.pdf",
+       "pdfId": "pdf_e601_light_625"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "102~115동",
+       "label": "서남쪽 102~115동",
+       "bytes": 741977,
+       "sizeText": "0.7MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586782222-12c45041.pdf",
+       "pdfId": "pdf_e601_light_626"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "label": "중앙·남동쪽 113~125동",
+       "bytes": 780553,
+       "sizeText": "0.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586785203-4068a3e9.pdf",
+       "pdfId": "pdf_e601_light_627"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "label": "동쪽 끝 126~137동",
+       "bytes": 680894,
+       "sizeText": "0.7MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586786974-3308cb34.pdf",
+       "pdfId": "pdf_e601_light_628"
+      }
+     ],
+     "orig": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "sheet": "E-623",
+       "label": "E-623 지하2층 전체",
+       "bytes": 8062602,
+       "sizeText": "8.1MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587691630-baf4121d.pdf",
+       "pdfId": "pdf_e601_623"
+      },
+      {
+       "all": false,
+       "dir": "서북쪽",
+       "dong": "101~118동",
+       "sheet": "E-624",
+       "label": "E-624 지하2층 (서북쪽 101~118동)",
+       "bytes": 1589695,
+       "sizeText": "1.6MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587696390-0b89065e.pdf",
+       "pdfId": "pdf_e601_624"
+      },
+      {
+       "all": false,
+       "dir": "북동쪽",
+       "dong": "121~124동",
+       "sheet": "E-625",
+       "label": "E-625 지하2층 (북동쪽 121~124동)",
+       "bytes": 1382726,
+       "sizeText": "1.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587699956-a7989a7b.pdf",
+       "pdfId": "pdf_e601_625"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "102~115동",
+       "sheet": "E-626",
+       "label": "E-626 지하2층 (서남쪽 102~115동)",
+       "bytes": 2968982,
+       "sizeText": "3.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587711423-1332a324.pdf",
+       "pdfId": "pdf_e601_626"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "sheet": "E-627",
+       "label": "E-627 지하2층 (중앙·남동쪽 113~125동)",
+       "bytes": 1614661,
+       "sizeText": "1.6MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587720633-c9cac293.pdf",
+       "pdfId": "pdf_e601_627"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "sheet": "E-628",
+       "label": "E-628 지하2층 (동쪽 끝 126~137동)",
+       "bytes": 1393988,
+       "sizeText": "1.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587725227-287b4d84.pdf",
+       "pdfId": "pdf_e601_628"
+      }
+     ]
+    },
+    {
+     "key": "b3",
+     "label": "지하3층",
+     "zones": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "label": "전체",
+       "bytes": 1710401,
+       "sizeText": "1.7MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586756301-5f6eea73.pdf",
+       "pdfId": "pdf_e601_light_617"
+      },
+      {
+       "all": false,
+       "dir": "서북쪽",
+       "dong": "101~118동",
+       "label": "서북쪽 101~118동",
+       "bytes": 838490,
+       "sizeText": "0.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586759638-7d1efd92.pdf",
+       "pdfId": "pdf_e601_light_618"
+      },
+      {
+       "all": false,
+       "dir": "북동쪽",
+       "dong": "121~124동",
+       "label": "북동쪽 121~124동",
+       "bytes": 812740,
+       "sizeText": "0.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586763026-91ce8857.pdf",
+       "pdfId": "pdf_e601_light_619"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "102~115동",
+       "label": "서남쪽 102~115동",
+       "bytes": 743982,
+       "sizeText": "0.7MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586765909-40650dfc.pdf",
+       "pdfId": "pdf_e601_light_620"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "label": "중앙·남동쪽 113~125동",
+       "bytes": 853374,
+       "sizeText": "0.9MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586768631-ffb96711.pdf",
+       "pdfId": "pdf_e601_light_621"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "label": "동쪽 끝 126~137동",
+       "bytes": 818142,
+       "sizeText": "0.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586770632-73bc433d.pdf",
+       "pdfId": "pdf_e601_light_622"
+      }
+     ],
+     "orig": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "sheet": "E-617",
+       "label": "E-617 지하3층 전체",
+       "bytes": 9179298,
+       "sizeText": "9.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587662720-d6f75b3a.pdf",
+       "pdfId": "pdf_e601_617"
+      },
+      {
+       "all": false,
+       "dir": "서북쪽",
+       "dong": "101~118동",
+       "sheet": "E-618",
+       "label": "E-618 지하3층 (서북쪽 101~118동)",
+       "bytes": 2144501,
+       "sizeText": "2.1MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587668883-82bcc7d0.pdf",
+       "pdfId": "pdf_e601_618"
+      },
+      {
+       "all": false,
+       "dir": "북동쪽",
+       "dong": "121~124동",
+       "sheet": "E-619",
+       "label": "E-619 지하3층 (북동쪽 121~124동)",
+       "bytes": 2042272,
+       "sizeText": "2.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587672053-5c32d76b.pdf",
+       "pdfId": "pdf_e601_619"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "102~115동",
+       "sheet": "E-620",
+       "label": "E-620 지하3층 (서남쪽 102~115동)",
+       "bytes": 1817336,
+       "sizeText": "1.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587675551-c5e9c9b0.pdf",
+       "pdfId": "pdf_e601_620"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "sheet": "E-621",
+       "label": "E-621 지하3층 (중앙·남동쪽 113~125동)",
+       "bytes": 2049351,
+       "sizeText": "2.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587678965-56abff79.pdf",
+       "pdfId": "pdf_e601_621"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "sheet": "E-622",
+       "label": "E-622 지하3층 (동쪽 끝 126~137동)",
+       "bytes": 1939457,
+       "sizeText": "1.9MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587684659-874cffd9.pdf",
+       "pdfId": "pdf_e601_622"
+      }
+     ]
+    }
+   ]
+  },
+  "w_e601_2_392582": {
+   "id": "w_e601_2_392582",
+   "title": "지하층 전등 평면도",
+   "kicker": "지하주차장 전기 도면",
+   "flatZones": true,
+   "indexPdfs": {
+    "b1": "pdf_e601_floor_light_0",
+    "b2": "pdf_e601_floor_light_1",
+    "b3": "pdf_e601_floor_light_2",
+    "orig": "pdf_e601_origindex_light"
+   },
+   "floors": [
+    {
+     "key": "b1",
+     "label": "지하1층",
+     "zones": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "label": "전체",
+       "bytes": 1201361,
+       "sizeText": "1.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586840800-2f3d418b.pdf",
+       "pdfId": "pdf_e601_light_613"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "103~114동",
+       "label": "서남쪽 103~114동",
+       "bytes": 775812,
+       "sizeText": "0.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586843561-05b508c5.pdf",
+       "pdfId": "pdf_e601_light_614"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "label": "중앙·남동쪽 113~125동",
+       "bytes": 780537,
+       "sizeText": "0.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586846280-0808c984.pdf",
+       "pdfId": "pdf_e601_light_615"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "label": "동쪽 끝 126~137동",
+       "bytes": 1169522,
+       "sizeText": "1.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586849231-94aebec5.pdf",
+       "pdfId": "pdf_e601_light_616"
+      }
+     ],
+     "orig": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "sheet": "E-613",
+       "label": "E-613 지하1층 전체",
+       "bytes": 7623505,
+       "sizeText": "7.6MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587798320-d1efcf3e.pdf",
+       "pdfId": "pdf_e601_613"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "103~114동",
+       "sheet": "E-614",
+       "label": "E-614 지하1층 (서남쪽 103~114동)",
+       "bytes": 1439903,
+       "sizeText": "1.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587801486-ff626d43.pdf",
+       "pdfId": "pdf_e601_614"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "sheet": "E-615",
+       "label": "E-615 지하1층 (중앙·남동쪽 113~125동)",
+       "bytes": 3389518,
+       "sizeText": "3.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587805145-e1790f70.pdf",
+       "pdfId": "pdf_e601_615"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "sheet": "E-616",
+       "label": "E-616 지하1층 (동쪽 끝 126~137동)",
+       "bytes": 1894431,
+       "sizeText": "1.9MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587808775-cd1d0518.pdf",
+       "pdfId": "pdf_e601_616"
+      }
+     ]
+    },
+    {
+     "key": "b2",
+     "label": "지하2층",
+     "zones": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "label": "전체",
+       "bytes": 1792494,
+       "sizeText": "1.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586820419-219c9183.pdf",
+       "pdfId": "pdf_e601_light_607"
+      },
+      {
+       "all": false,
+       "dir": "서북쪽",
+       "dong": "101~118동",
+       "label": "서북쪽 101~118동",
+       "bytes": 839380,
+       "sizeText": "0.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586823512-f8fa307c.pdf",
+       "pdfId": "pdf_e601_light_608"
+      },
+      {
+       "all": false,
+       "dir": "북동쪽",
+       "dong": "121~124동",
+       "label": "북동쪽 121~124동",
+       "bytes": 995540,
+       "sizeText": "1.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586827342-7434cde5.pdf",
+       "pdfId": "pdf_e601_light_609"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "102~115동",
+       "label": "서남쪽 102~115동",
+       "bytes": 963298,
+       "sizeText": "1.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586830374-d59fcca0.pdf",
+       "pdfId": "pdf_e601_light_610"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "label": "중앙·남동쪽 113~125동",
+       "bytes": 1213198,
+       "sizeText": "1.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586833699-9b3f1eaa.pdf",
+       "pdfId": "pdf_e601_light_611"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "label": "동쪽 끝 126~137동",
+       "bytes": 1157699,
+       "sizeText": "1.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586837650-65c747f6.pdf",
+       "pdfId": "pdf_e601_light_612"
+      }
+     ],
+     "orig": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "sheet": "E-607",
+       "label": "E-607 지하2층 전체",
+       "bytes": 9682342,
+       "sizeText": "9.7MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587776020-ec1afa52.pdf",
+       "pdfId": "pdf_e601_607"
+      },
+      {
+       "all": false,
+       "dir": "서북쪽",
+       "dong": "101~118동",
+       "sheet": "E-608",
+       "label": "E-608 지하2층 (서북쪽 101~118동)",
+       "bytes": 1529292,
+       "sizeText": "1.5MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587779883-b54c6826.pdf",
+       "pdfId": "pdf_e601_608"
+      },
+      {
+       "all": false,
+       "dir": "북동쪽",
+       "dong": "121~124동",
+       "sheet": "E-609",
+       "label": "E-609 지하2층 (북동쪽 121~124동)",
+       "bytes": 1734707,
+       "sizeText": "1.7MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587783352-4a3ea6c2.pdf",
+       "pdfId": "pdf_e601_609"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "102~115동",
+       "sheet": "E-610",
+       "label": "E-610 지하2층 (서남쪽 102~115동)",
+       "bytes": 3225162,
+       "sizeText": "3.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587787187-c3ed6872.pdf",
+       "pdfId": "pdf_e601_610"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "sheet": "E-611",
+       "label": "E-611 지하2층 (중앙·남동쪽 113~125동)",
+       "bytes": 2046720,
+       "sizeText": "2.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587790399-4c3e4f7f.pdf",
+       "pdfId": "pdf_e601_611"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "sheet": "E-612",
+       "label": "E-612 지하2층 (동쪽 끝 126~137동)",
+       "bytes": 1895078,
+       "sizeText": "1.9MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587793886-013972de.pdf",
+       "pdfId": "pdf_e601_612"
+      }
+     ]
+    },
+    {
+     "key": "b3",
+     "label": "지하3층",
+     "zones": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "label": "전체",
+       "bytes": 2010590,
+       "sizeText": "2.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586801562-4ace8f3d.pdf",
+       "pdfId": "pdf_e601_light_601"
+      },
+      {
+       "all": false,
+       "dir": "서북쪽",
+       "dong": "101~118동",
+       "label": "서북쪽 101~118동",
+       "bytes": 1202133,
+       "sizeText": "1.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586804644-b65bdf8d.pdf",
+       "pdfId": "pdf_e601_light_602"
+      },
+      {
+       "all": false,
+       "dir": "북동쪽",
+       "dong": "121~124동",
+       "label": "북동쪽 121~124동",
+       "bytes": 1185131,
+       "sizeText": "1.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586808678-2828ae76.pdf",
+       "pdfId": "pdf_e601_light_603"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "102~115동",
+       "label": "서남쪽 102~115동",
+       "bytes": 1071382,
+       "sizeText": "1.1MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586810718-ddb5045a.pdf",
+       "pdfId": "pdf_e601_light_604"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "label": "중앙·남동쪽 113~125동",
+       "bytes": 1314430,
+       "sizeText": "1.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586813803-a10f8232.pdf",
+       "pdfId": "pdf_e601_light_605"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "label": "동쪽 끝 126~137동",
+       "bytes": 1283810,
+       "sizeText": "1.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798586816817-84e15bd9.pdf",
+       "pdfId": "pdf_e601_light_606"
+      }
+     ],
+     "orig": [
+      {
+       "all": true,
+       "dir": "전체",
+       "dong": "",
+       "sheet": "E-601",
+       "label": "E-601 지하3층 전체",
+       "bytes": 11260429,
+       "sizeText": "11.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587748985-aaa59795.pdf",
+       "pdfId": "pdf_e601_601"
+      },
+      {
+       "all": false,
+       "dir": "서북쪽",
+       "dong": "101~118동",
+       "sheet": "E-602",
+       "label": "E-602 지하3층 (서북쪽 101~118동)",
+       "bytes": 2530462,
+       "sizeText": "2.5MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587753362-22c6b48c.pdf",
+       "pdfId": "pdf_e601_602"
+      },
+      {
+       "all": false,
+       "dir": "북동쪽",
+       "dong": "121~124동",
+       "sheet": "E-603",
+       "label": "E-603 지하3층 (북동쪽 121~124동)",
+       "bytes": 2465296,
+       "sizeText": "2.5MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587757107-de14cb99.pdf",
+       "pdfId": "pdf_e601_603"
+      },
+      {
+       "all": false,
+       "dir": "서남쪽",
+       "dong": "102~115동",
+       "sheet": "E-604",
+       "label": "E-604 지하3층 (서남쪽 102~115동)",
+       "bytes": 2176237,
+       "sizeText": "2.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587760665-dff1c26e.pdf",
+       "pdfId": "pdf_e601_604"
+      },
+      {
+       "all": false,
+       "dir": "중앙·남동쪽",
+       "dong": "113~125동",
+       "sheet": "E-605",
+       "label": "E-605 지하3층 (중앙·남동쪽 113~125동)",
+       "bytes": 2519495,
+       "sizeText": "2.5MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587765495-fe598190.pdf",
+       "pdfId": "pdf_e601_605"
+      },
+      {
+       "all": false,
+       "dir": "동쪽 끝",
+       "dong": "126~137동",
+       "sheet": "E-606",
+       "label": "E-606 지하3층 (동쪽 끝 126~137동)",
+       "bytes": 2464445,
+       "sizeText": "2.5MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798587769384-4d2f1646.pdf",
+       "pdfId": "pdf_e601_606"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
