@@ -5905,11 +5905,13 @@ function wireCircuitViewer(){
     if (sh) { const p0 = dwgSheetPdfs[Number(sh.dataset.dwgSheetShare)]; if (p0) sharePdf(p0); return; }
     const b = e.target.closest('[data-dwg-sheet]'); if (!b) return;
     const pdf = dwgSheetPdfs[Number(b.dataset.dwgSheet)]; if (!pdf) return;
-    closeDwgSheet(true); // v110: 바로 PDF 열기/회로 뷰어로 이어지므로 기록 되돌리기는 건너뜀
     if (/전열/.test(pdf.name || '')) {
+      closeDwgSheet(true); // 회로 뷰어로 바로 이어지므로 기록 되돌리기는 건너뜀
       await preloadCircuitIndex();
       const d = circuitDrawingFor(pdf);
       if (d) { openCircuitViewer(pdf, d, dwgSheetPdfs); return; }
+    } else {
+      closeDwgSheet(false); // v110: 시트를 닫으며 기록 한 단계도 되돌림(PDF 새 탭 열기와 무관)
     }
     if (pdf.url) window.open(pdf.url, '_blank', 'noopener');
   });
