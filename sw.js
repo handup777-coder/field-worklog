@@ -88,7 +88,7 @@
 //      인덱스 PDF 대신 앱 안 시트(층 탭 + 전체 강조 + 구역 카드 + 원본 목록)를 연다. 데이터 gong-index.json
 //      (인덱스 PDF 8개 행·링크 그대로), 뒤로가기로 시트만 닫힘.
 // v106: 검수 후속 — 보기/편집 분리(수정 버튼·삭제는 편집 안), 공유 아이콘 한 줄, 세대 도면 실제 개수, 게시판 카드 축소·칩 확대.
-const CACHE_NAME = 'field-worklog-v106';
+const CACHE_NAME = 'field-worklog-v107';
 const ASSETS = [
   './',
   './index.html',
