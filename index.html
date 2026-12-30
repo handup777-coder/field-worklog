@@ -89,7 +89,7 @@ svg{flex:none;}
 .list-count{font-size:15px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;}
 .autosave-inline{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;}
 .autosave-inline svg{width:15px;height:15px;}
-.btn-primary{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:17px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 18px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:16px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;}
 .btn-primary:hover{background:var(--accent-strong);}
 .btn-primary.sm{height:48px;padding:0 16px;font-size:16px;}
 .btn-new{width:100%;height:56px;font-size:19px;border-radius:12px;box-shadow:0 6px 16px rgba(29,74,57,.22);}
@@ -875,7 +875,7 @@ svg{flex:none;}
 /* ── v90: 홈 요약·아이콘·삭제 버튼 경량화·세대 도면 바로 열기 ─────────── */
 /* 홈 게시판 카드: 건수 대신 작은 아이콘 */
 .folder-ic-sm{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--accent-tint);font-size:18px;line-height:1;flex:none;}
-.folder-card[data-kind="doc"] .folder-ic-sm{background:var(--amber-tint);}
+.folder-card[data-kind="doc"] .folder-ic-sm{background:var(--amber-tint);color:var(--amber);}
 @media (min-width:1120px){.folder-card{min-height:92px;}}
 
 /* 홈 아래 요약: 미완료 할 일 · 최근 글 */
@@ -1140,7 +1140,7 @@ body.detail-viewing .btn-share{margin-left:auto;}
 .zone-row[data-zone="B"]{background:#edf7f0;border-color:#a9cbb4;}
 .zone-row[data-zone="C"]{background:#fdf4e5;border-color:#e3c491;}
 .folder-card{gap:4px;}
-.folder-ic,.folder-ic-sm{background:var(--accent-tint)!important;color:var(--accent-strong);}
+.folder-ic,.folder-ic-sm{background:var(--accent-tint);color:var(--accent-strong);}
 .folder-name{font-size:clamp(20px,6.2vw,25px);font-weight:var(--fw-bold);}
 .dong-name{font-size:clamp(22px,7.5vw,30px);font-weight:var(--fw-bold);}
 .home-row-title,.row-title,.todo-title{font-size:var(--fs-card);font-weight:var(--fw-bold);line-height:1.35;}
@@ -1207,6 +1207,49 @@ body.detail-viewing .btn-share{margin-left:auto;}
 /* 장식 축소: 그림자·과한 굵기 정리 */
 .btn-primary,.gong-tab[aria-selected="true"]{box-shadow:none;}
 .modal,.name-modal{border-radius:18px;}
+
+/* ── v110: 통일감 마무리 — CTA·뒤로가기·바텀시트·제목 위계·보기 라벨 ──
+   규칙: 대표 CTA 50/16/radius12 · 보조(.btn-line) 48 유지 · 뒤로/목록 48/12/800
+   전체 도면(진초록+흰 pill) vs 세부 도면(흰 카드) 구분은 그대로 유지 */
+/* 1) 홈 doc형 게시판 아이콘 앰버 복원(위 v109 !important 제거) + 색 일치 */
+.folder-card[data-kind="doc"] .folder-ic,.folder-card[data-kind="doc"] .folder-ic-sm{background:var(--amber-tint);color:var(--amber);}
+/* 2) 대표 CTA 버튼 하나의 규칙: ＋ 새 글 올리기 · ＋ 할 일 추가 · .btn-primary 기본 */
+.btn-new,.todo-add-btn{height:50px;min-height:50px;font-size:16px;border-radius:var(--radius-btn);}
+/* 3) 뒤로/목록 컨트롤 3종(상세 .back-btn · 게시판 .folder-back · 동별 .dong-back) */
+.back-btn,.folder-back,.dong-back{height:48px;min-height:48px;border-radius:var(--radius-btn);font-size:16px;font-weight:var(--fw-bold);}
+/* 5-a) 홈 제목 위계 복원: 게시판 20 > 미완료 할 일·최근 글·연락처 분류 16 */
+.home-title{font-size:20px;font-weight:var(--fw-bold);}
+.home-sec-title,.contact-cat{font-size:16px;font-weight:var(--fw-bold);}
+/* 5-b) 보기↔편집 전환해도 카드 라벨 크기·색 고정(편집 = 보기 같은 값) */
+.detail-body.is-view .card-label{font-size:14px;font-weight:var(--fw-bold);letter-spacing:-0.01em;color:var(--accent-strong);}
+.detail-body.is-view .card-label .sec-sub{font-size:13.5px;font-weight:700;color:var(--muted);}
+/* 5-c) 보기 모드 사진 설명: 입력칸이 아닌 글처럼, 빈 설명칸·placeholder 는 편집 모드에서만 */
+.detail-body.is-view .photo-caption{border-bottom-color:transparent;background:transparent;pointer-events:none;padding-left:2px;padding-right:2px;}
+.detail-body.is-view .photo-caption::placeholder{color:transparent;}
+.detail-body.is-view .photo-cap:has(.photo-caption:placeholder-shown){display:none;}
+/* 4) 동별 세대 도면 시트(.dwg-sheet: 위생배관·난방배관·전등) — 공용부 시트(.gong-sheet)와 같은 언어 */
+.dwg-sheet{display:flex;flex-direction:column;width:100%;max-width:520px;max-height:88dvh;padding:0;border:1px solid var(--line);overflow:hidden;box-shadow:0 -14px 44px rgba(10,14,12,.28);}
+.dwg-sheet-head{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px 16px 10px;background:var(--surface);}
+.dwg-sheet-titles{min-width:0;padding-top:1px;}
+.dwg-sheet-kicker{display:flex;align-items:center;gap:5px;margin-bottom:3px;font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1.3;color:var(--accent);}
+.dwg-sheet-kicker::before{content:"";width:14px;height:3px;border-radius:2px;background:var(--accent);}
+.dwg-sheet-head h3{margin:0;font-size:18px;font-weight:var(--fw-bold);letter-spacing:-0.02em;line-height:1.28;color:var(--ink);word-break:keep-all;}
+.dwg-sheet-close{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-top:0;padding:0;border:1px solid var(--line);border-radius:var(--radius-btn);background:var(--bg);color:var(--ink-2);font-size:24px;font-weight:700;line-height:1;}
+.dwg-sheet-close:active{background:var(--surface-2);}
+.dwg-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;}
+.dwg-sheet-row{display:flex;align-items:stretch;gap:6px;margin-top:0;}
+.dwg-sheet-row .dwg-sheet-btn{flex:1;min-width:0;margin-top:0;}
+.dwg-sheet-btn{display:flex;align-items:center;width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-size:16px;font-weight:var(--fw-bold);line-height:1.35;text-align:left;word-break:keep-all;overflow-wrap:anywhere;}
+.dwg-sheet-btn:active{background:var(--surface-2);}
+.dwg-sheet-row.is-all .dwg-sheet-btn{border-color:var(--accent);background:var(--accent);color:#fff;letter-spacing:-0.01em;}
+.dwg-sheet-row.is-all .dwg-sheet-btn:active{background:var(--accent-strong);}
+.dwg-sheet-share{flex:none;display:grid;place-items:center;width:44px;min-width:44px;min-height:52px;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--accent-strong);}
+.dwg-sheet-share:hover{background:var(--surface-2);}
+.dwg-sheet-share:active{background:var(--accent-tint);}
+.dwg-sheet-share svg{display:block;width:20px;height:20px;}
+@media (min-width:600px){.dwg-sheet-back{align-items:center;padding:20px;}}
+/* 전체 도면 강조 유지: 진초록 카드 위 '전체' 흰 pill 배지(세부 구역 흰 카드와 무게감 차이) */
+.gong-all-badge{border-color:#fff;background:#fff;color:var(--accent-strong);}
 </style>
 </head>
 <body>
@@ -1651,10 +1694,18 @@ body.detail-viewing .btn-share{margin-left:auto;}
   </div>
 </div>
 
-<div class="dwg-sheet-back" id="dwgSheetBack" hidden><div class="dwg-sheet" role="dialog" aria-modal="true" aria-label="도면 목록">
-  <h3 id="dwgSheetTitle"></h3><div id="dwgSheetList"></div>
-  <button type="button" class="dwg-sheet-close" id="dwgSheetClose">닫기</button>
-</div></div>
+<div class="dwg-sheet-back" id="dwgSheetBack" hidden>
+  <div class="dwg-sheet" role="dialog" aria-modal="true" aria-labelledby="dwgSheetTitle">
+    <div class="dwg-sheet-head">
+      <div class="dwg-sheet-titles">
+        <span class="dwg-sheet-kicker" id="dwgSheetKicker">세대 도면</span>
+        <h3 id="dwgSheetTitle"></h3>
+      </div>
+      <button type="button" class="dwg-sheet-close" id="dwgSheetClose" aria-label="닫기">×</button>
+    </div>
+    <div class="dwg-sheet-body" id="dwgSheetList"></div>
+  </div>
+</div>
 
 <!-- v90: PDF 공유 준비 시트 — fetch 뒤 사용자 제스처가 만료되면 여기서 한 번 더 눌러 바로 공유 -->
 <div class="share-sheet-back" id="shareSheetBack" hidden><div class="share-sheet" role="dialog" aria-modal="true" aria-labelledby="shareSheetTitle">
@@ -3507,20 +3558,37 @@ function dongRoofTextHtml(spec){
                   .replace(/(이동\s*)?가능/g, (m) => '<span class="roof-ok">' + m + '</span>');
 }
 let dwgSheetPdfs = [];
+let dwgHasHist = false; // v110: 뒤로가기로 이 시트만 닫히도록 기록 레벨
 function showDwgSheet(title, pdfs){
   dwgSheetPdfs = pdfs;
   $('#dwgSheetTitle').textContent = title;
-  $('#dwgSheetList').innerHTML = pdfs.map((p, i) =>
-    '<div class="dwg-sheet-row">' +
-      '<button type="button" class="dwg-sheet-btn" data-dwg-sheet="' + i + '">' + esc(dwgVariantLabel(p.name)) + '</button>' +
-      (p.url ? '<button type="button" class="dwg-sheet-share" data-dwg-sheet-share="' + i + '" aria-label="' + esc(dwgVariantLabel(p.name) + ' 공유') + '">공유</button>' : '') +
-    '</div>').join('');
-  $('#dwgSheetBack').hidden = false;
-  document.body.classList.add('no-scroll');
+  $('#dwgSheetList').innerHTML = pdfs.map((p, i) => {
+    const label = dwgVariantLabel(p.name);
+    // v110: '전체' 항목이 있으면 공용부 시트의 전체 도면처럼 진초록 카드로 강조(세부 도면은 흰 카드)
+    const isAll = /^전체(\s|$)/.test(label);
+    return '<div class="dwg-sheet-row' + (isAll ? ' is-all' : '') + '">' +
+      '<button type="button" class="dwg-sheet-btn" data-dwg-sheet="' + i + '">' + esc(label) + '</button>' +
+      (p.url ? '<button type="button" class="dwg-sheet-share" data-dwg-sheet-share="' + i + '" aria-label="공유" title="공유">' + SHARE_ICON_SVG + '</button>' : '') +
+    '</div>';
+  }).join('');
+  const back = $('#dwgSheetBack');
+  if (back.hidden) {
+    back.hidden = false;
+    document.body.classList.add('no-scroll');
+    dwgHasHist = histLevel({ modal: 'dwg' });
+    try { $('#dwgSheetClose').focus({ preventScroll: true }); } catch (err) {}
+  }
 }
-function closeDwgSheet(){
-  $('#dwgSheetBack').hidden = true;
+function closeDwgSheet(fromPop){
+  const back = $('#dwgSheetBack'); if (!back || back.hidden) return;
+  back.hidden = true;
   if ($('#circuitViewer').hidden) document.body.classList.remove('no-scroll');
+  const hadHist = dwgHasHist; dwgHasHist = false;
+  if (!fromPop && hadHist && history.state && history.state.modal === 'dwg' && curHistIdx > 0) {
+    S.exiting = true;
+    try { history.back(); } catch (err) {}
+    setTimeout(() => { S.exiting = false; }, 120);
+  }
 }
 async function openDrawing(type, kind, workId){
   const kindName = kind === 'h' ? '전열' : '전등';
@@ -4975,6 +5043,7 @@ function renderPhotos(){
       '<strong>사진 올리기</strong><span>촬영하거나 앨범에서 고르기</span></button>' : '<p class="quiet-line">사진이 없어요.</p>';
   } else {
     const canEdit = canEditWork(w);
+    const canEditCaption = canEdit && !!S.detailEdit; // v110: 보기 모드에서는 사진 설명을 잠가 입력칸처럼 보이지 않게
     const canMove = canEdit && photos.length > 1;
     grid.innerHTML = photos.map((p, i) => (
       '<figure class="photo" data-id="' + esc(p.id) + '" data-i="' + i + '">' +
@@ -4988,7 +5057,7 @@ function renderPhotos(){
         '</div>' +
         '<figcaption class="photo-cap">' +
           '<div class="photo-row">' +
-            '<textarea class="auto photo-caption" rows="1" data-f="caption" placeholder="설명 (선택)" aria-label="사진 설명" maxlength="200"' + (canEdit ? '' : ' readonly') + '>' + esc(p.caption || '') + '</textarea>' +
+            '<textarea class="auto photo-caption" rows="1" data-f="caption" placeholder="설명 (선택)" aria-label="사진 설명" maxlength="200"' + (canEditCaption ? '' : ' readonly') + '>' + esc(p.caption || '') + '</textarea>' +
           '</div>' +
         '</figcaption>' +
       '</figure>'
@@ -5829,14 +5898,14 @@ async function printCircuit(){
 }
 function wireCircuitViewer(){
   $('#cvClose').addEventListener('click', () => closeCircuitViewer(false));
-  $('#dwgSheetClose').addEventListener('click', closeDwgSheet);
-  $('#dwgSheetBack').addEventListener('mousedown', (e) => { if (e.target === $('#dwgSheetBack')) closeDwgSheet(); });
+  $('#dwgSheetClose').addEventListener('click', () => closeDwgSheet(false));
+  $('#dwgSheetBack').addEventListener('mousedown', (e) => { if (e.target === $('#dwgSheetBack')) closeDwgSheet(false); });
   $('#dwgSheetList').addEventListener('click', async (e) => {
     const sh = e.target.closest('[data-dwg-sheet-share]');
     if (sh) { const p0 = dwgSheetPdfs[Number(sh.dataset.dwgSheetShare)]; if (p0) sharePdf(p0); return; }
     const b = e.target.closest('[data-dwg-sheet]'); if (!b) return;
     const pdf = dwgSheetPdfs[Number(b.dataset.dwgSheet)]; if (!pdf) return;
-    closeDwgSheet();
+    closeDwgSheet(true); // v110: 바로 PDF 열기/회로 뷰어로 이어지므로 기록 되돌리기는 건너뜀
     if (/전열/.test(pdf.name || '')) {
       await preloadCircuitIndex();
       const d = circuitDrawingFor(pdf);
@@ -6118,6 +6187,7 @@ function goBackFromDetail(){
 }
 function goUpLevel(){
   if (!$('#gongSheetBack').hidden) { closeGongSheet(true); return true; }
+  if (!$('#dwgSheetBack').hidden) { closeDwgSheet(true); return true; } // v110: 뒤로가기로 세대 도면 시트만 닫기
   if (!$('#circuitViewer').hidden) { closeCircuitViewer(true); return true; }
   if (!$('#lightbox').hidden) { closeLightbox(true); return true; }
   if (S.view === 'detail') {
@@ -7363,6 +7433,10 @@ function wireEvents(){
   document.addEventListener('keydown', (e) => {
     if (!$('#gongSheetBack').hidden) {
       if (e.key === 'Escape') closeGongSheet(false);
+      return;
+    }
+    if (!$('#dwgSheetBack').hidden) {
+      if (e.key === 'Escape') closeDwgSheet(false);
       return;
     }
     if (!$('#shareSheetBack').hidden) {
