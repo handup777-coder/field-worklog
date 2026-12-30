@@ -1,0 +1,758 @@
+{
+ "version": 1,
+ "note": "강서 힐스테이트 설비노트 공용부 배관 도면 시트 데이터. 인덱스 PDF 8개 행 그대로. R2 파일은 읽기 전용 참조.",
+ "works": {
+  "w_gong_geup_742745": {
+   "id": "w_gong_geup_742745",
+   "title": "지하주차장 급수·급탕배관 평면도",
+   "indexPdfs": {
+    "b1": "pdf_gong_geup_floor_0",
+    "b2": "pdf_gong_geup_floor_1",
+    "b3": "pdf_gong_geup_floor_2",
+    "orig": "pdf_gong_geup_origindex"
+   },
+   "floors": [
+    {
+     "key": "b1",
+     "label": "지하1층",
+     "zones": [
+      {
+       "label": "전체",
+       "dir": "전체",
+       "dong": "",
+       "all": true,
+       "bytes": 1280719,
+       "sizeText": "1.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606664776-d67b693a.pdf",
+       "pdfId": "pdf_gong_geup_light_315"
+      },
+      {
+       "label": "북동쪽 126~135동",
+       "dir": "북동쪽",
+       "dong": "126~135동",
+       "all": false,
+       "bytes": 307182,
+       "sizeText": "0.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606669681-df85ec4d.pdf",
+       "pdfId": "pdf_gong_geup_light_316"
+      },
+      {
+       "label": "남동쪽 133~137동",
+       "dir": "남동쪽",
+       "dong": "133~137동",
+       "all": false,
+       "bytes": 278470,
+       "sizeText": "0.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606671905-275637e3.pdf",
+       "pdfId": "pdf_gong_geup_light_317"
+      }
+     ],
+     "orig": [
+      {
+       "label": "전체",
+       "dir": "전체",
+       "dong": "",
+       "all": true,
+       "bytes": 4371879,
+       "sizeText": "4.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606667633-887ee113.pdf",
+       "pdfId": "pdf_gong_geup_orig_315"
+      },
+      {
+       "label": "북동쪽 126~135동",
+       "dir": "북동쪽",
+       "dong": "126~135동",
+       "all": false,
+       "bytes": 428114,
+       "sizeText": "0.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606670858-42a7747a.pdf",
+       "pdfId": "pdf_gong_geup_orig_316"
+      },
+      {
+       "label": "남동쪽 133~137동",
+       "dir": "남동쪽",
+       "dong": "133~137동",
+       "all": false,
+       "bytes": 445761,
+       "sizeText": "0.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606673159-74876c77.pdf",
+       "pdfId": "pdf_gong_geup_orig_317"
+      }
+     ]
+    },
+    {
+     "key": "b2",
+     "label": "지하2층",
+     "zones": [
+      {
+       "label": "전체",
+       "dir": "전체",
+       "dong": "",
+       "all": true,
+       "bytes": 1394988,
+       "sizeText": "1.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606639057-f2ad9b57.pdf",
+       "pdfId": "pdf_gong_geup_light_308"
+      },
+      {
+       "label": "서북쪽 101~111동",
+       "dir": "서북쪽",
+       "dong": "101~111동",
+       "all": false,
+       "bytes": 382658,
+       "sizeText": "0.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606644779-e8f6746d.pdf",
+       "pdfId": "pdf_gong_geup_light_309"
+      },
+      {
+       "label": "북중앙 112~127동",
+       "dir": "북중앙",
+       "dong": "112~127동",
+       "all": false,
+       "bytes": 229701,
+       "sizeText": "0.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606647934-ad958c11.pdf",
+       "pdfId": "pdf_gong_geup_light_310"
+      },
+      {
+       "label": "북동쪽 126~135동",
+       "dir": "북동쪽",
+       "dong": "126~135동",
+       "all": false,
+       "bytes": 165492,
+       "sizeText": "0.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606650216-f0ea7418.pdf",
+       "pdfId": "pdf_gong_geup_light_311"
+      },
+      {
+       "label": "서남쪽 103~110동",
+       "dir": "서남쪽",
+       "dong": "103~110동",
+       "all": false,
+       "bytes": 1293931,
+       "sizeText": "1.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606656084-206ecdd8.pdf",
+       "pdfId": "pdf_gong_geup_light_312"
+      },
+      {
+       "label": "남중앙 114~129동",
+       "dir": "남중앙",
+       "dong": "114~129동",
+       "all": false,
+       "bytes": 326708,
+       "sizeText": "0.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606659945-c38b32c1.pdf",
+       "pdfId": "pdf_gong_geup_light_313"
+      },
+      {
+       "label": "남동쪽 133~137동",
+       "dir": "남동쪽",
+       "dong": "133~137동",
+       "all": false,
+       "bytes": 128868,
+       "sizeText": "0.1MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606661945-42865c79.pdf",
+       "pdfId": "pdf_gong_geup_light_314"
+      }
+     ],
+     "orig": [
+      {
+       "label": "전체",
+       "dir": "전체",
+       "dong": "",
+       "all": true,
+       "bytes": 4713231,
+       "sizeText": "4.7MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606641892-701b0914.pdf",
+       "pdfId": "pdf_gong_geup_orig_308"
+      },
+      {
+       "label": "서북쪽 101~111동",
+       "dir": "서북쪽",
+       "dong": "101~111동",
+       "all": false,
+       "bytes": 1038369,
+       "sizeText": "1.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606646583-d2561338.pdf",
+       "pdfId": "pdf_gong_geup_orig_309"
+      },
+      {
+       "label": "북중앙 112~127동",
+       "dir": "북중앙",
+       "dong": "112~127동",
+       "all": false,
+       "bytes": 289721,
+       "sizeText": "0.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606649199-5e3cfbf7.pdf",
+       "pdfId": "pdf_gong_geup_orig_310"
+      },
+      {
+       "label": "북동쪽 126~135동",
+       "dir": "북동쪽",
+       "dong": "126~135동",
+       "all": false,
+       "bytes": 201500,
+       "sizeText": "0.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606651196-b274de94.pdf",
+       "pdfId": "pdf_gong_geup_orig_311"
+      },
+      {
+       "label": "서남쪽 103~110동",
+       "dir": "서남쪽",
+       "dong": "103~110동",
+       "all": false,
+       "bytes": 2325675,
+       "sizeText": "2.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606658389-bca74858.pdf",
+       "pdfId": "pdf_gong_geup_orig_312"
+      },
+      {
+       "label": "남중앙 114~129동",
+       "dir": "남중앙",
+       "dong": "114~129동",
+       "all": false,
+       "bytes": 459231,
+       "sizeText": "0.5MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606661021-30d4b6ee.pdf",
+       "pdfId": "pdf_gong_geup_orig_313"
+      },
+      {
+       "label": "남동쪽 133~137동",
+       "dir": "남동쪽",
+       "dong": "133~137동",
+       "all": false,
+       "bytes": 155348,
+       "sizeText": "0.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606663075-81b13fa8.pdf",
+       "pdfId": "pdf_gong_geup_orig_314"
+      }
+     ]
+    },
+    {
+     "key": "b3",
+     "label": "지하3층",
+     "zones": [
+      {
+       "label": "전체",
+       "dir": "전체",
+       "dong": "",
+       "all": true,
+       "bytes": 751911,
+       "sizeText": "0.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606620251-8d2dc344.pdf",
+       "pdfId": "pdf_gong_geup_light_301"
+      },
+      {
+       "label": "서북쪽 101~111동",
+       "dir": "서북쪽",
+       "dong": "101~111동",
+       "all": false,
+       "bytes": 208193,
+       "sizeText": "0.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606623247-d50f0aa7.pdf",
+       "pdfId": "pdf_gong_geup_light_302"
+      },
+      {
+       "label": "북중앙 112~127동",
+       "dir": "북중앙",
+       "dong": "112~127동",
+       "all": false,
+       "bytes": 142346,
+       "sizeText": "0.1MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606625057-5af40611.pdf",
+       "pdfId": "pdf_gong_geup_light_303"
+      },
+      {
+       "label": "북동쪽 126~135동",
+       "dir": "북동쪽",
+       "dong": "126~135동",
+       "all": false,
+       "bytes": 153290,
+       "sizeText": "0.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606628145-c46d7f17.pdf",
+       "pdfId": "pdf_gong_geup_light_304"
+      },
+      {
+       "label": "서남쪽 103~110동",
+       "dir": "서남쪽",
+       "dong": "103~110동",
+       "all": false,
+       "bytes": 225552,
+       "sizeText": "0.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606630242-309e874a.pdf",
+       "pdfId": "pdf_gong_geup_light_305"
+      },
+      {
+       "label": "남중앙 114~129동",
+       "dir": "남중앙",
+       "dong": "114~129동",
+       "all": false,
+       "bytes": 171796,
+       "sizeText": "0.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606634135-20297642.pdf",
+       "pdfId": "pdf_gong_geup_light_306"
+      },
+      {
+       "label": "남동쪽 133~137동",
+       "dir": "남동쪽",
+       "dong": "133~137동",
+       "all": false,
+       "bytes": 128368,
+       "sizeText": "0.1MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606636249-e2f72345.pdf",
+       "pdfId": "pdf_gong_geup_light_307"
+      }
+     ],
+     "orig": [
+      {
+       "label": "전체",
+       "dir": "전체",
+       "dong": "",
+       "all": true,
+       "bytes": 1412518,
+       "sizeText": "1.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606622158-07247ff5.pdf",
+       "pdfId": "pdf_gong_geup_orig_301"
+      },
+      {
+       "label": "서북쪽 101~111동",
+       "dir": "서북쪽",
+       "dong": "101~111동",
+       "all": false,
+       "bytes": 299050,
+       "sizeText": "0.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606624251-518fc141.pdf",
+       "pdfId": "pdf_gong_geup_orig_302"
+      },
+      {
+       "label": "북중앙 112~127동",
+       "dir": "북중앙",
+       "dong": "112~127동",
+       "all": false,
+       "bytes": 168139,
+       "sizeText": "0.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606627052-a5afc166.pdf",
+       "pdfId": "pdf_gong_geup_orig_303"
+      },
+      {
+       "label": "북동쪽 126~135동",
+       "dir": "북동쪽",
+       "dong": "126~135동",
+       "all": false,
+       "bytes": 158424,
+       "sizeText": "0.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606629225-561ab970.pdf",
+       "pdfId": "pdf_gong_geup_orig_304"
+      },
+      {
+       "label": "서남쪽 103~110동",
+       "dir": "서남쪽",
+       "dong": "103~110동",
+       "all": false,
+       "bytes": 363622,
+       "sizeText": "0.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606631437-beba0dd7.pdf",
+       "pdfId": "pdf_gong_geup_orig_305"
+      },
+      {
+       "label": "남중앙 114~129동",
+       "dir": "남중앙",
+       "dong": "114~129동",
+       "all": false,
+       "bytes": 208298,
+       "sizeText": "0.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606635149-a496f20f.pdf",
+       "pdfId": "pdf_gong_geup_orig_306"
+      },
+      {
+       "label": "남동쪽 133~137동",
+       "dir": "남동쪽",
+       "dong": "133~137동",
+       "all": false,
+       "bytes": 147748,
+       "sizeText": "0.1MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606637520-13811bf5.pdf",
+       "pdfId": "pdf_gong_geup_orig_307"
+      }
+     ]
+    }
+   ]
+  },
+  "w_gong_obae_742745": {
+   "id": "w_gong_obae_742745",
+   "title": "지하주차장 오·배수배관 평면도",
+   "indexPdfs": {
+    "b1": "pdf_gong_obae_floor_0",
+    "b2": "pdf_gong_obae_floor_1",
+    "b3": "pdf_gong_obae_floor_2",
+    "orig": "pdf_gong_obae_origindex"
+   },
+   "floors": [
+    {
+     "key": "b1",
+     "label": "지하1층",
+     "zones": [
+      {
+       "label": "전체",
+       "dir": "전체",
+       "dong": "",
+       "all": true,
+       "bytes": 4010892,
+       "sizeText": "4.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606727849-8cffb9a0.pdf",
+       "pdfId": "pdf_gong_obae_light_332"
+      },
+      {
+       "label": "북동쪽",
+       "dir": "북동쪽",
+       "dong": "",
+       "all": false,
+       "bytes": 1389455,
+       "sizeText": "1.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606736019-435536b1.pdf",
+       "pdfId": "pdf_gong_obae_light_333"
+      },
+      {
+       "label": "남동쪽",
+       "dir": "남동쪽",
+       "dong": "",
+       "all": false,
+       "bytes": 1527823,
+       "sizeText": "1.5MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606739659-80663813.pdf",
+       "pdfId": "pdf_gong_obae_light_334"
+      }
+     ],
+     "orig": [
+      {
+       "label": "전체",
+       "dir": "전체",
+       "dong": "",
+       "all": true,
+       "bytes": 10137099,
+       "sizeText": "10.1MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606733439-2812ded4.pdf",
+       "pdfId": "pdf_gong_obae_orig_332"
+      },
+      {
+       "label": "북동쪽",
+       "dir": "북동쪽",
+       "dong": "",
+       "all": false,
+       "bytes": 2333271,
+       "sizeText": "2.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606737894-29ba4a23.pdf",
+       "pdfId": "pdf_gong_obae_orig_333"
+      },
+      {
+       "label": "남동쪽",
+       "dir": "남동쪽",
+       "dong": "",
+       "all": false,
+       "bytes": 4230237,
+       "sizeText": "4.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606743009-7fb341b9.pdf",
+       "pdfId": "pdf_gong_obae_orig_334"
+      }
+     ]
+    },
+    {
+     "key": "b2",
+     "label": "지하2층",
+     "zones": [
+      {
+       "label": "전체",
+       "dir": "전체",
+       "dong": "",
+       "all": true,
+       "bytes": 4177654,
+       "sizeText": "4.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606698129-811e3a46.pdf",
+       "pdfId": "pdf_gong_obae_light_325"
+      },
+      {
+       "label": "서북쪽 101~111동",
+       "dir": "서북쪽",
+       "dong": "101~111동",
+       "all": false,
+       "bytes": 892385,
+       "sizeText": "0.9MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606705173-8da2919f.pdf",
+       "pdfId": "pdf_gong_obae_light_326"
+      },
+      {
+       "label": "북중앙 112~127동",
+       "dir": "북중앙",
+       "dong": "112~127동",
+       "all": false,
+       "bytes": 830994,
+       "sizeText": "0.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606709542-a5acc0f0.pdf",
+       "pdfId": "pdf_gong_obae_light_327"
+      },
+      {
+       "label": "북동쪽 126~135동",
+       "dir": "북동쪽",
+       "dong": "126~135동",
+       "all": false,
+       "bytes": 187124,
+       "sizeText": "0.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606712235-f8eaaf25.pdf",
+       "pdfId": "pdf_gong_obae_light_328"
+      },
+      {
+       "label": "서남쪽 103~110동",
+       "dir": "서남쪽",
+       "dong": "103~110동",
+       "all": false,
+       "bytes": 831879,
+       "sizeText": "0.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606716208-03460c62.pdf",
+       "pdfId": "pdf_gong_obae_light_329"
+      },
+      {
+       "label": "남중앙 114~129동",
+       "dir": "남중앙",
+       "dong": "114~129동",
+       "all": false,
+       "bytes": 1664374,
+       "sizeText": "1.7MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606719925-3e26984c.pdf",
+       "pdfId": "pdf_gong_obae_light_330"
+      },
+      {
+       "label": "남동쪽 133~137동",
+       "dir": "남동쪽",
+       "dong": "133~137동",
+       "all": false,
+       "bytes": 271064,
+       "sizeText": "0.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606723702-4ea5f662.pdf",
+       "pdfId": "pdf_gong_obae_light_331"
+      }
+     ],
+     "orig": [
+      {
+       "label": "전체",
+       "dir": "전체",
+       "dong": "",
+       "all": true,
+       "bytes": 11268515,
+       "sizeText": "11.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606702516-7d7ae205.pdf",
+       "pdfId": "pdf_gong_obae_orig_325"
+      },
+      {
+       "label": "서북쪽 101~111동",
+       "dir": "서북쪽",
+       "dong": "101~111동",
+       "all": false,
+       "bytes": 2905442,
+       "sizeText": "2.9MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606707896-7eee02a3.pdf",
+       "pdfId": "pdf_gong_obae_orig_326"
+      },
+      {
+       "label": "북중앙 112~127동",
+       "dir": "북중앙",
+       "dong": "112~127동",
+       "all": false,
+       "bytes": 1352767,
+       "sizeText": "1.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606711027-f7a5d490.pdf",
+       "pdfId": "pdf_gong_obae_orig_327"
+      },
+      {
+       "label": "북동쪽 126~135동",
+       "dir": "북동쪽",
+       "dong": "126~135동",
+       "all": false,
+       "bytes": 513463,
+       "sizeText": "0.5MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606714247-c23d8c9b.pdf",
+       "pdfId": "pdf_gong_obae_orig_328"
+      },
+      {
+       "label": "서남쪽 103~110동",
+       "dir": "서남쪽",
+       "dong": "103~110동",
+       "all": false,
+       "bytes": 3359100,
+       "sizeText": "3.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606718414-785f076b.pdf",
+       "pdfId": "pdf_gong_obae_orig_329"
+      },
+      {
+       "label": "남중앙 114~129동",
+       "dir": "남중앙",
+       "dong": "114~129동",
+       "all": false,
+       "bytes": 2498688,
+       "sizeText": "2.5MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606722013-853a48e4.pdf",
+       "pdfId": "pdf_gong_obae_orig_330"
+      },
+      {
+       "label": "남동쪽 133~137동",
+       "dir": "남동쪽",
+       "dong": "133~137동",
+       "all": false,
+       "bytes": 537183,
+       "sizeText": "0.5MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606725152-bf622ebf.pdf",
+       "pdfId": "pdf_gong_obae_orig_331"
+      }
+     ]
+    },
+    {
+     "key": "b3",
+     "label": "지하3층",
+     "zones": [
+      {
+       "label": "전체",
+       "dir": "전체",
+       "dong": "",
+       "all": true,
+       "bytes": 2226148,
+       "sizeText": "2.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606674957-49358294.pdf",
+       "pdfId": "pdf_gong_obae_light_318"
+      },
+      {
+       "label": "서북쪽 101~106동",
+       "dir": "서북쪽",
+       "dong": "101~106동",
+       "all": false,
+       "bytes": 416293,
+       "sizeText": "0.4MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606679511-cd3c268d.pdf",
+       "pdfId": "pdf_gong_obae_light_319"
+      },
+      {
+       "label": "북중앙 111~123동",
+       "dir": "북중앙",
+       "dong": "111~123동",
+       "all": false,
+       "bytes": 331973,
+       "sizeText": "0.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606682396-88c5b5f1.pdf",
+       "pdfId": "pdf_gong_obae_light_320"
+      },
+      {
+       "label": "북동쪽 126~135동",
+       "dir": "북동쪽",
+       "dong": "126~135동",
+       "all": false,
+       "bytes": 251087,
+       "sizeText": "0.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606684723-acbaa06d.pdf",
+       "pdfId": "pdf_gong_obae_light_321"
+      },
+      {
+       "label": "서남쪽 103~110동",
+       "dir": "서남쪽",
+       "dong": "103~110동",
+       "all": false,
+       "bytes": 1129602,
+       "sizeText": "1.1MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606687781-4a0c85d5.pdf",
+       "pdfId": "pdf_gong_obae_light_322"
+      },
+      {
+       "label": "남중앙 114~129동",
+       "dir": "남중앙",
+       "dong": "114~129동",
+       "all": false,
+       "bytes": 287955,
+       "sizeText": "0.3MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606690825-7e64e902.pdf",
+       "pdfId": "pdf_gong_obae_light_323"
+      },
+      {
+       "label": "남동쪽 136~137동",
+       "dir": "남동쪽",
+       "dong": "136~137동",
+       "all": false,
+       "bytes": 198047,
+       "sizeText": "0.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606694028-e34a8eab.pdf",
+       "pdfId": "pdf_gong_obae_light_324"
+      }
+     ],
+     "orig": [
+      {
+       "label": "전체",
+       "dir": "전체",
+       "dong": "",
+       "all": true,
+       "bytes": 6529350,
+       "sizeText": "6.5MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606677847-3c1a149a.pdf",
+       "pdfId": "pdf_gong_obae_orig_318"
+      },
+      {
+       "label": "서북쪽 101~106동",
+       "dir": "서북쪽",
+       "dong": "101~106동",
+       "all": false,
+       "bytes": 1005714,
+       "sizeText": "1.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606681219-4ab0d065.pdf",
+       "pdfId": "pdf_gong_obae_orig_319"
+      },
+      {
+       "label": "북중앙 111~123동",
+       "dir": "북중앙",
+       "dong": "111~123동",
+       "all": false,
+       "bytes": 1220675,
+       "sizeText": "1.2MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606683680-41d005af.pdf",
+       "pdfId": "pdf_gong_obae_orig_320"
+      },
+      {
+       "label": "북동쪽 126~135동",
+       "dir": "북동쪽",
+       "dong": "126~135동",
+       "all": false,
+       "bytes": 882608,
+       "sizeText": "0.9MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606686267-988aadc7.pdf",
+       "pdfId": "pdf_gong_obae_orig_321"
+      },
+      {
+       "label": "서남쪽 103~110동",
+       "dir": "서남쪽",
+       "dong": "103~110동",
+       "all": false,
+       "bytes": 1784068,
+       "sizeText": "1.8MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606689528-7546fef5.pdf",
+       "pdfId": "pdf_gong_obae_orig_322"
+      },
+      {
+       "label": "남중앙 114~129동",
+       "dir": "남중앙",
+       "dong": "114~129동",
+       "all": false,
+       "bytes": 970675,
+       "sizeText": "1.0MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606692788-07132ece.pdf",
+       "pdfId": "pdf_gong_obae_orig_323"
+      },
+      {
+       "label": "남동쪽 136~137동",
+       "dir": "남동쪽",
+       "dong": "136~137동",
+       "all": false,
+       "bytes": 593243,
+       "sizeText": "0.6MB",
+       "url": "https://field-worklog-upload.handup777.workers.dev/file/1798606695620-48a9b2d2.pdf",
+       "pdfId": "pdf_gong_obae_orig_324"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
