@@ -81,7 +81,10 @@
 //      배관 구분 표기(•=급수 / ••=급탕 / •••=환탕, M-007 범례)로 정정. 그림(flow-legend.jpg)을 새로 교체.
 // v99: 동별 현황 세대 도면 카드에 [난방배관] 알약 — 동→난방배관 PDF 목록(nanbang-dong.json,
 //      네트워크 우선)을 읽어 그 동 평면도·계통도 목록(열기·공유)을 띄운다. PDF는 도면 게시판과 같은 R2 파일.
-const CACHE_NAME = 'field-worklog-v101';
+// v102: 동별 현황 세대 도면 카드·패널에 [위생배관] 버튼 — 동→위생배관 PDF 목록(wisaeng-dong.json,
+//      네트워크 우선)을 읽어 그 동 급수·급탕/오·배수/위생 평면도 목록(열기·공유)을 띄운다.
+//      패널 난방배관 버튼 클릭 핸들러가 없던 것도 함께 고침.
+const CACHE_NAME = 'field-worklog-v102';
 const ASSETS = [
   './',
   './index.html',
@@ -90,7 +93,8 @@ const ASSETS = [
   './hillstate-192.png',
   './hillstate-512.png',
   './flow-legend.jpg',
-  './nanbang-dong.json'
+  './nanbang-dong.json',
+  './wisaeng-dong.json'
 ];
 
 self.addEventListener('install', (event) => {
