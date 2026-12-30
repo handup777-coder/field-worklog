@@ -95,7 +95,7 @@
 // v110: 통일감 마무리 5가지 — 홈 doc 게시판 아이콘 앰버 복원, 대표 CTA 50/16/12 통일,
 //       뒤로/목록 3종 48/12/800 통일, 세대 도면 시트(.dwg-sheet)를 공용부 시트와 같은 언어로(키커·44×44 ×·흰 카드·3노드 공유 아이콘·뒤로가기 닫기),
 //       홈 제목 위계(20 vs 16)·보기/편집 카드 라벨 고정·보기 모드 사진 설명칸 정리.
-const CACHE_NAME = 'field-worklog-v110';
+const CACHE_NAME = 'field-worklog-v111';
 const ASSETS = [
   './',
   './index.html',
