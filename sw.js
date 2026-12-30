@@ -88,7 +88,11 @@
 //      인덱스 PDF 대신 앱 안 시트(층 탭 + 전체 강조 + 구역 카드 + 원본 목록)를 연다. 데이터 gong-index.json
 //      (인덱스 PDF 8개 행·링크 그대로), 뒤로가기로 시트만 닫힘.
 // v106: 검수 후속 — 보기/편집 분리(수정 버튼·삭제는 편집 안), 공유 아이콘 한 줄, 세대 도면 실제 개수, 게시판 카드 축소·칩 확대.
-const CACHE_NAME = 'field-worklog-v107';
+// v107: 동별 현황 라인 상세 오른쪽 잘림 수정(minmax(0,1fr)) · 긴 본문 끝 잘림 방지.
+// v108: 지하층 전기 도면 3개(전력·동력·전등)도 앱 안 시트로(지하1·2·3층/원본 탭, 데이터 elec-index.json, 헤더 라벨 '지하주차장 전기 도면')
+//       + 피드백 6건: 세대 도면 칩 줄바꿈(넘침 0), 흐름도 3열 카드 '난방' 잘림 수정, 보기 모드 '자동 저장됨'·'새 글 올리기' 숨김,
+//       공유 아이콘을 3노드 SVG로 교체, 도면목록 본문 보기 모드 줄바꿈(층별 목록), 글자 위계·여백 정돈.
+const CACHE_NAME = 'field-worklog-v108';
 const ASSETS = [
   './',
   './index.html',
@@ -99,7 +103,8 @@ const ASSETS = [
   './flow-legend.jpg',
   './nanbang-dong.json',
   './wisaeng-dong.json',
-  './gong-index.json'
+  './gong-index.json',
+  './elec-index.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -140,7 +145,8 @@ self.addEventListener('fetch', (event) => {
   const isConfig = url.pathname === scopePath + 'firebase-config.js';
   const isCircuitIndex = url.pathname === scopePath + 'circuit-index.json' ||
     url.pathname === scopePath + 'nanbang-dong.json' ||
-    url.pathname === scopePath + 'gong-index.json'; // v66: 회로 수정 즉시 반영 · v99: 난방 목록 · v105: 공용부 도면 시트 데이터도 네트워크 우선
+    url.pathname === scopePath + 'gong-index.json' ||
+    url.pathname === scopePath + 'elec-index.json'; // v66: 회로 수정 즉시 반영 · v99: 난방 목록 · v105: 공용부 도면 시트 데이터도 네트워크 우선 · v108: 전기 도면 시트 데이터
 
   if (isHTML || isConfig || isCircuitIndex) {
     // 네트워크 우선: 최신 HTML·설정을 받아 캐시에 넣고, 오프라인이면 캐시 사용
