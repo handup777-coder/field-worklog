@@ -1087,13 +1087,14 @@ a.zone-row:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
 .pdf-btn-actions button svg{display:block;width:18px;height:18px;}
 /* 3) 보기 모드: 넓은 화면에서 상세를 보는 동안 목록의 '새 글 올리기' 숨김(✎ 수정을 누르면 다시 보임) */
 @media (min-width:900px){body.detail-viewing #newWorkBtn{display:none;}}
+body.detail-viewing .btn-share{margin-left:auto;}
 /* 5) 도면목록 글 보기 — '/'로 이어진 한 덩어리 본문을 층별 도면 목록으로 */
-.note-dwg{display:flex;flex-direction:column;gap:10px;padding:2px 0;}
+.note-dwg{display:flex;flex-direction:column;gap:12px;padding:2px 0;}
 .note-dwg-head{display:flex;align-items:baseline;gap:8px;}
 .note-dwg-head strong{font-size:16px;font-weight:900;letter-spacing:-0.02em;color:var(--ink);}
 .note-dwg-head span{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;}
 .note-dwg-group{display:flex;flex-direction:column;gap:5px;}
-.note-dwg-floor{display:flex;align-items:baseline;gap:6px;font-size:13.5px;font-weight:800;letter-spacing:0.01em;color:var(--accent-strong);}
+.note-dwg-floor{display:flex;align-items:baseline;gap:6px;margin:0;font-size:13.5px;font-weight:800;letter-spacing:0.01em;color:var(--accent-strong);}
 .note-dwg-floor small{font-size:12px;font-weight:700;color:var(--muted);}
 .note-dwg-rows{display:flex;flex-direction:column;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface);overflow:hidden;}
 .note-dwg-row{display:flex;align-items:baseline;gap:8px;padding:7px 12px;font-size:15px;line-height:1.4;color:var(--ink);}
