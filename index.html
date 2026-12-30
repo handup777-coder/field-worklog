@@ -4691,6 +4691,7 @@ function renderFlowLegend(w){
   const img = $('#flowLegendImg');
   if (img && img.complete && img.naturalWidth > 0) box.classList.remove('is-noimg');
 }
+function pdfDisplayName(name){ return String(name || '').replace(/^\d+\s+(?=(?:지하\d+층|원본\s*다운로드))/, ''); } // v103: 정렬용 숫자 접두사는 화면에서 숨김(정렬은 원본 이름 기준 유지)
 function renderPdfs(){
   const w = activeWork(); if (!w) return;
   const list = isDongDoc(w) ? dongItemPdfs(w, dongSelKey()) : currentPdfs(w);
@@ -4705,7 +4706,7 @@ function renderPdfs(){
     return '<div class="pdf-row" data-id="' + esc(p.id) + '"' + (z ? ' data-zone="' + z + '"' : '') + '>' +
       '<span class="pdf-badge" aria-hidden="true">PDF</span>' +
       '<div class="pdf-info">' +
-        '<div class="pdf-name">' + esc(p.name || '도면.pdf') + '</div>' +
+        '<div class="pdf-name">' + esc(pdfDisplayName(p.name || '도면.pdf')) + '</div>' +
         '<div class="pdf-meta">' + esc(fmtBytesSpaced(Number(p.size) || 0)) + ' · ' + esc(p.createdBy || '') + ' · ' + esc(fmtShort(p.createdAt)) + '</div>' +
       '</div>' +
       (p.url ? '<a class="pdf-open" data-pdf-open data-id="' + esc(p.id) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener">열기</a>' : '') +
@@ -4716,7 +4717,7 @@ function renderPdfs(){
   if (!isDongDoc(w) && (list.length > 6 || (isDrawingBoard(w) && list.length >= 2))) { // v92: 도면 글은 2개부터 큰 버튼(공유·빼기 포함)
     const flowRank = (p) => { const n = String(p.name || ''); if (/^난방\s*[ABC]존/.test(n)) return 0; if (/^급수\s*[ABC]존/.test(n)) return 1; if (/^급탕\s*[ABC]존/.test(n)) return 2; if (n.indexOf(FLOW_LEGEND_KEY) >= 0) return 3; return 4; }; // v100: 합친 흐름도 글은 난방→급수→급탕→설명표 순
     const btns = list.slice().sort((a, b) => (flowRank(a) - flowRank(b)) || String(a.name || '').localeCompare(String(b.name || ''), 'ko', { numeric: true })).map((p) => {
-      const label = String(p.name || '도면').replace(/\.pdf$/i, '');
+      const label = pdfDisplayName(String(p.name || '도면').replace(/\.pdf$/i, ''));
       const z = zoneOf(p);
       const isFlow = /^(난방|급수|급탕)\s*[ABC]존$/.test(label); // v100: 흐름도 버튼은 3열 격자에 한 줄씩(난방/급수/급탕 행)
       const wide = isFlow ? ' is-flow' : (label.length > 3 ? ' is-wide' : ''); // v92: 긴 이름은 한 줄 전체 폭(옆 칸을 짜부라뜨리지 않게)

@@ -84,7 +84,7 @@
 // v102: 동별 현황 세대 도면 카드·패널에 [위생배관] 버튼 — 동→위생배관 PDF 목록(wisaeng-dong.json,
 //      네트워크 우선)을 읽어 그 동 급수·급탕/오·배수/위생 평면도 목록(열기·공유)을 띄운다.
 //      패널 난방배관 버튼 클릭 핸들러가 없던 것도 함께 고침.
-const CACHE_NAME = 'field-worklog-v102';
+const CACHE_NAME = 'field-worklog-v103';
 const ASSETS = [
   './',
   './index.html',
