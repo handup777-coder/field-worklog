@@ -633,8 +633,8 @@ svg{flex:none;}
 .dong-guide{padding:8px 16px 2px;font-size:14.5px;line-height:1.55;color:var(--muted);word-break:keep-all;}
 
 /* ── v18: 동별 현황 항목 카드 ── */
-.dong-items{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px;}
-.dong-item{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:78px;padding:11px 12px;border-radius:12px;text-align:left;border:1.5px solid var(--line);background:#f3f1ea;color:#9a958a;}
+.dong-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px;}
+.dong-item{display:flex;flex-direction:column;min-width:0;align-items:flex-start;gap:4px;min-height:78px;padding:11px 12px;border-radius:12px;text-align:left;border:1.5px solid var(--line);background:#f3f1ea;color:#9a958a;}
 .dong-item.filled{border-color:var(--accent-line);background:var(--accent-tint);color:var(--ink);}
 .dong-item:active{transform:scale(.985);}
 .dong-item-name{font-size:19px;font-weight:900;letter-spacing:-0.01em;padding:3px 10px;border-radius:999px;background:#d8d2c4;color:#6b6557;}
@@ -736,7 +736,7 @@ svg{flex:none;}
   .layout{grid-template-columns:minmax(520px,44vw) minmax(0,1fr);}
   .dong-grid{grid-template-columns:repeat(4,1fr);}
   .folder-grid{grid-template-columns:repeat(3,1fr);}
-  .dong-items{grid-template-columns:repeat(4,1fr);}
+  .dong-items{grid-template-columns:repeat(4,minmax(0,1fr));}
   .detail-body{max-width:1100px;padding:0 32px 28px;}
   .detail-top{height:52px;padding:0 32px;}
   .detail-head{padding-top:14px;}
@@ -4571,6 +4571,7 @@ function renderDetailState(){
   updateRevLine();
   renderPhotos(); renderPdfs(); updateDetailCounters(); renderNoteView(w);
   autosize($('#dNote'));
+  requestAnimationFrame(() => autosize($('#dNote'))); // v107: 폰트·레이아웃 확정 후 재측정(긴 본문 끝 잘림 방지)
   S.ytSignature = null;
   renderYoutubeEmbeds();
   $('#compressStatus').textContent = '';
@@ -4749,7 +4750,7 @@ function autosize(ta){
   ta.style.height = 'auto';
   let min = 0;
   try { min = parseFloat(window.getComputedStyle(ta).minHeight) || 0; } catch (e) {}
-  ta.style.height = Math.max(ta.scrollHeight, 20, min) + 'px';
+  ta.style.height = Math.max(ta.scrollHeight + 8, 20, min) + 'px';
 }
 function autosizeAll(root){
   if (!root) return;
