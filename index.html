@@ -1117,6 +1117,96 @@ body.detail-viewing .btn-share{margin-left:auto;}
 .detail-body.is-view .quiet-line{font-size:12.5px;margin-top:4px;}
 /* 전기 도면 시트: 원본 행 시트번호 칩 */
 .gong-orig-sheet{display:inline-flex;align-items:center;padding:1px 7px 2px;border-radius:7px;background:var(--accent-tint);color:var(--accent-strong);font-family:var(--mono);font-size:12.5px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;}
+
+/* ── v109: 전체 통일성 — 게시판마다 쌓인 규칙을 하나의 언어로 ──
+   규칙: 카드 radius14·1px line·surface / 버튼 radius12·높이48 / 칩 pill·높이40
+   글자: 제목 23·카드제목 17.5·본문 15.5·보조 13 / 굵기 800·700·600만 사용 */
+:root{--radius:14px;--radius-btn:12px;--radius-chip:999px;--page-x:14px;--gap:8px;
+  --fs-title:23px;--fs-card:17.5px;--fs-body:15.5px;--fs-meta:13px;--fw-bold:800;--fw-mid:700;--fw-body:600;}
+
+/* 페이지 여백 통일 */
+.home-view,.list-head,.todo-wrap{padding-left:var(--page-x);padding-right:var(--page-x);}
+.detail-body{padding-left:var(--page-x);padding-right:var(--page-x);}
+.dong-grid{padding-left:var(--page-x);padding-right:var(--page-x);}
+.work-row{padding-left:var(--page-x);padding-right:var(--page-x);}
+
+/* 카드 공통: 홈 게시판·동 카드·홈 요약·연락처·도면 행·시트 구역 */
+.folder-card,.dong-card,.home-card,.pdf-row,.gong-zone,.gong-orig-row,.tel-row,.manage,.todo-cal-card,.zone-row,.flow-legend,.dong-item,.dong-sub,.dong-item-panel,.photo,.yt-card{
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:none;}
+.dong-item{background:#f3f1ea;}
+.dong-item.filled,.dong-sub.filled{background:var(--accent-tint);border-color:var(--accent-line);}
+.gong-zone,.gong-orig-row{background:#fff;}
+.zone-row[data-zone="A"]{background:#eef5fc;border-color:#b9cfe6;}
+.zone-row[data-zone="B"]{background:#edf7f0;border-color:#a9cbb4;}
+.zone-row[data-zone="C"]{background:#fdf4e5;border-color:#e3c491;}
+.folder-card{gap:4px;}
+.folder-ic,.folder-ic-sm{background:var(--accent-tint)!important;color:var(--accent-strong);}
+.folder-name{font-size:clamp(20px,6.2vw,25px);font-weight:var(--fw-bold);}
+.dong-name{font-size:clamp(22px,7.5vw,30px);font-weight:var(--fw-bold);}
+.home-row-title,.row-title,.todo-title{font-size:var(--fs-card);font-weight:var(--fw-bold);line-height:1.35;}
+.row-note,.row-loc,.home-row-date{font-size:var(--fs-meta);}
+.row-stats{font-size:14px;}
+
+/* 버튼 공통 */
+.btn-primary,.btn-line,.btn-archive,.btn-restore,.pdf-open,.pdf-share,.dwg-sheet-btn,.dwg-sheet-share,.dwg-sheet-close,.share-sheet-close,.gong-tab,.sheet-close,.dong-back,.dong-admin-btn,.link-btn,.flow-legend-btn{
+  border-radius:var(--radius-btn);font-weight:var(--fw-bold);}
+.btn-primary,.btn-line{min-height:48px;font-size:16px;}
+.btn-new{height:54px;font-size:18px;border-radius:var(--radius-btn);box-shadow:none;}
+.search-wrap,.contact-search{height:48px;border-radius:var(--radius-btn);background:var(--surface);}
+.title-input,.note-input,.meta-input,.meta-select,.cat-select,.modal-input,.name-input,.pin-input,.dong-item-value{border-radius:var(--radius-btn);}
+
+/* 칩 공통: 상태·연락처·할일·세대도면·존 배지 */
+.status-chip,.contact-chip,.todo-chip,.row-folder,.home-row-cat,.zone-badge,.gong-all-badge,.gong-all-chip,.dong-item-name,.dong-item-mech,.gong-orig-sheet{
+  border-radius:var(--radius-chip);font-weight:var(--fw-bold);}
+.contact-chip,.todo-chip{min-height:42px;height:auto;font-size:14.5px;}
+.dong-thumb{min-height:44px;border-radius:var(--radius-chip);font-size:13.5px;font-weight:var(--fw-bold);}
+#dongSubs .dong-sub{min-height:44px;border-radius:var(--radius-chip);font-size:14.5px;font-weight:var(--fw-bold);}
+.dong-item-name{font-size:16px;font-weight:var(--fw-bold);}
+
+/* 섹션 라벨·제목 위계 통일 */
+.sec-head h2,.home-sec-title,.contact-cat,.gong-sheet-head h3,.dwg-sheet h3,.sheet-head h3,.share-sheet-title,.dong-head-name,.folder-top-name,.home-title{
+  font-size:18px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink);}
+.card-label,.gong-col-label,.gong-orig-head,.note-dwg-floor{font-size:14px;font-weight:var(--fw-bold);color:var(--accent-strong);}
+.detail-body.is-view .title-input{font-size:var(--fs-title);font-weight:var(--fw-bold);}
+.detail-body.is-view .note-input,.note-input{font-size:16px;line-height:1.6;font-weight:500;}
+.sec{padding:14px 0 16px;}
+
+/* 도면 파일 버튼: 과하게 큰 글자 축소, 높이·공유 아이콘 통일 */
+.pdf-btn-grid{gap:var(--gap);}
+.pdf-btn-wrap .pdf-btn{min-height:64px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;
+  font-size:clamp(19px,5.8vw,25px);font-weight:var(--fw-bold);padding:8px 44px 8px 8px;}
+.pdf-btn-wrap.is-flow .pdf-btn{font-size:clamp(15px,4.4vw,19px);padding:6px 42px 6px 4px;}
+.pdf-btn-wrap.is-wide .pdf-btn{min-height:56px;font-size:clamp(17px,5vw,22px);padding:8px 44px 8px 10px;}
+.pdf-btn-wrap[data-zone] .pdf-btn{border-width:1px;}
+.pdf-btn-actions{top:6px;right:6px;}
+.pdf-btn-actions button{width:36px;min-height:36px;border:1px solid var(--line-soft);background:rgba(255,255,255,.95);box-shadow:none;}
+.pdf-share{width:44px;min-height:48px;}
+.pdf-name{font-size:16px;font-weight:var(--fw-bold);}
+.pdf-meta{font-size:var(--fs-meta);}
+
+/* 바텀시트 공통 (공용부·전기·도면목록·공유) */
+.gong-sheet,.dwg-sheet,.share-sheet,.sheet{border-radius:18px 18px 0 0;background:var(--surface);}
+@media (min-width:600px){.gong-sheet,.dwg-sheet,.share-sheet,.sheet{border-radius:18px;}}
+.gong-sheet-head,.sheet-head{padding:14px 16px 10px;}
+.gong-sheet-body,.sheet-body{padding:12px 14px calc(18px + env(safe-area-inset-bottom));gap:var(--gap);}
+.gong-all{min-height:68px;border-radius:var(--radius);box-shadow:none;}
+.gong-all-text{font-size:16px;font-weight:var(--fw-bold);}
+.gong-zone{min-height:70px;}
+.gong-zone-dir{font-size:18px;font-weight:var(--fw-bold);}
+.gong-orig-row{min-height:52px;}
+.gong-orig-dir{font-size:16px;font-weight:var(--fw-bold);}
+.dwg-sheet-btn{min-height:52px;border:1px solid var(--accent-line);background:var(--accent-tint);font-size:16px;font-weight:var(--fw-bold);}
+.dwg-sheet-share{min-height:52px;font-weight:var(--fw-bold);}
+
+/* 동별현황 항목 */
+.dong-items{gap:var(--gap);}
+.dong-item{min-height:72px;padding:10px 12px;}
+.dong-item-val{font-size:15px;font-weight:var(--fw-mid);}
+.dong-item-panel{padding:12px;}
+
+/* 장식 축소: 그림자·과한 굵기 정리 */
+.btn-primary,.gong-tab[aria-selected="true"]{box-shadow:none;}
+.modal,.name-modal{border-radius:18px;}
 </style>
 </head>
 <body>
