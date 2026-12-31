@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script>window.__NO_SAVE__ = true; window.__OLD_AUTOSIZE__ = /[?&]old=1/.test(location.search);</script>
+<script>window.__NO_SAVE__ = true; window.__H__ = []; window.__OLD_AUTOSIZE__ = /[?&]old=1/.test(location.search);</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -5018,12 +5018,15 @@ function toggleNoteMode(){
 function autosize(ta, opts){
   if (window.__OLD_AUTOSIZE__) { // v111 old (테스트 비교용)
     if (!ta) return;
+    const hb0 = Math.round(ta.getBoundingClientRect().height);
     ta.style.height = 'auto';
+    const hc0 = Math.round(ta.getBoundingClientRect().height);
     let m0 = 0;
     try { m0 = parseFloat(window.getComputedStyle(ta).minHeight) || 0; } catch (e) {}
     const p0 = (opts && opts.pad != null) ? opts.pad : 8;
     const f0 = (opts && opts.min != null) ? opts.min : 20;
     ta.style.height = Math.max(ta.scrollHeight + p0, f0, m0) + 'px';
+    if (window.__H__) window.__H__.push({ m: 'old', hb: hb0, hc: hc0, hf: Math.round(ta.getBoundingClientRect().height), docHc: document.documentElement.scrollHeight });
     return;
   }
   if (!ta || !ta.parentNode) return;
@@ -5077,6 +5080,7 @@ function autosize(ta, opts){
   // ③ 높이가 실제로 달라졌을 때만 한 번에 바꿉니다(같으면 레이아웃 변경 자체가 없음)
   const nextH = Math.max(contentH + pad, floor, minH);
   if (Math.abs(nextH - rect.height) >= 0.5) ta.style.height = nextH + 'px';
+  if (window.__H__) window.__H__.push({ m: 'new', hb: Math.round(rect.height), ha: Math.round(ta.getBoundingClientRect().height), skipped: Math.abs(nextH - rect.height) < 0.5, nextH: Math.round(nextH) });
   // ④ 높이 변경으로 브라우저가 스크롤을 옮겼다면 같은 동작 안에서 제자리로 돌려놓습니다.
   for (let i = 0; i < held.length; i++) {
     const el = held[i][0];
