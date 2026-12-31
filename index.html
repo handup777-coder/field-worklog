@@ -211,6 +211,8 @@ svg{flex:none;}
 .step-line{display:flex;align-items:flex-start;gap:8px;}
 .step-no{flex:none;min-width:20px;padding-top:6px;font-family:var(--mono);font-size:15px;font-weight:700;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums;}
 .auto{display:block;width:100%;border:0;background:transparent;resize:none;overflow:hidden;outline:none;}
+/* v112: 입력칸 높이를 맞출 때 브라우저 스크롤 앵커가 입력칸 주변(아래 '사진 올리기' 등)으로 옮겨가지 않게 */
+textarea.auto,.note-input,.dong-item-value{overflow-anchor:none;}
 .step-text{padding:3px 0 1px;font-size:17px;line-height:1.5;font-weight:600;color:var(--ink);min-height:32px;word-break:keep-all;overflow-wrap:anywhere;}
 .step-text::placeholder{color:var(--muted-2);font-weight:400;}
 .step.done .step-text{color:var(--muted);}
@@ -4099,7 +4101,7 @@ function renderDongItems(w){
     $('#dongItemPanelName').textContent = sel.name;
     const ta = $('#dongItemValue');
     if (document.activeElement !== ta) ta.value = dongItemValue(w, sel.id);
-    requestAnimationFrame(() => { ta.style.height = 'auto'; ta.style.height = Math.max(64, ta.scrollHeight + 4) + 'px'; });
+    requestAnimationFrame(() => autosize(ta, { pad: 4, min: 64 })); // v112: 접지 않고 높이 맞춤
     const canEdit = isAdminUnlocked();
     ta.readOnly = !canEdit;
     ta.placeholder = canEdit ? sel.name + ' 내용을 적어 주세요' : '관리자만 수정할 수 있어요';
@@ -5005,16 +5007,77 @@ function toggleNoteMode(){
     if (ta) { autosize(ta); try { ta.focus(); } catch (e) {} }
   }
 }
-function autosize(ta){
-  if (!ta) return;
-  ta.style.height = 'auto';
-  let min = 0;
-  try { min = parseFloat(window.getComputedStyle(ta).minHeight) || 0; } catch (e) {}
-  ta.style.height = Math.max(ta.scrollHeight + 8, 20, min) + 'px';
+/* v112: 입력칸 높이 자동 맞춤.
+   예전에는 입력할 때마다 ta.style.height = 'auto'로 칸을 잠깐 접었다가 다시 키웠습니다.
+   긴 글을 쓰는 폰에서는 그 순간 페이지가 크게 줄었다 늘어, 브라우저가 포커스된 입력칸이나
+   아래 '사진 올리기' 쪽으로 스크롤을 밀어 버렸습니다.
+   이제는 실제 입력칸을 접지 않고, 같은 자리에 보이지 않는 복제본(ghost)을 놓아 내용 높이만 잰 뒤
+   높이가 실제로 달라졌을 때만 한 번에 바꾸고, 그 사이 스크롤 위치(창 + 스크롤되는 상위 영역)를 그대로 돌려놓습니다. */
+function autosize(ta, opts){
+  if (!ta || !ta.parentNode) return;
+  const doc = ta.ownerDocument || document;
+  const win = doc.defaultView || window;
+  const pad = (opts && opts.pad != null) ? opts.pad : 8;
+  const floor = (opts && opts.min != null) ? opts.min : 20;
+  let minH = 0;
+  try { minH = parseFloat(win.getComputedStyle(ta).minHeight) || 0; } catch (e) {}
+  // 화면에 없는 입력칸(접힌 섹션 등)은 레이아웃에 영향이 없으니 복제본 없이 바로 맞춥니다.
+  if (!ta.offsetParent) {
+    ta.style.height = 'auto';
+    ta.style.height = Math.max(ta.scrollHeight + pad, floor, minH) + 'px';
+    return;
+  }
+  const rect = ta.getBoundingClientRect();
+  if (!rect.width) {
+    ta.style.height = 'auto';
+    ta.style.height = Math.max(ta.scrollHeight + pad, floor, minH) + 'px';
+    return;
+  }
+  // ① 스크롤 위치 기억 — 창(window)과 스크롤되는 조상 컨테이너(PC의 상세 패널 등)
+  const se = doc.scrollingElement || doc.documentElement;
+  const sx = win.pageXOffset || (se ? se.scrollLeft : 0) || 0;
+  const sy = win.pageYOffset || (se ? se.scrollTop : 0) || 0;
+  const held = [];
+  for (let p = ta.parentElement; p && p !== doc.body && p !== doc.documentElement; p = p.parentElement) {
+    if (p.scrollTop || p.scrollLeft) held.push([p, p.scrollTop, p.scrollLeft]);
+    else if (p.scrollHeight > p.clientHeight + 1 && /(auto|scroll|overlay)/.test(win.getComputedStyle(p).overflowY)) held.push([p, 0, 0]);
+  }
+  // ② 보이지 않는 복제본으로 내용 높이만 재기 (실제 입력칸은 그대로)
+  const ghost = ta.cloneNode(false);
+  ghost.removeAttribute('id');
+  ghost.setAttribute('aria-hidden', 'true');
+  ghost.tabIndex = -1;
+  ghost.readOnly = true;
+  const gs = ghost.style;
+  gs.position = 'fixed';
+  gs.left = '0';
+  gs.top = '0';
+  gs.right = 'auto';
+  gs.bottom = 'auto';
+  gs.width = rect.width + 'px';
+  gs.height = 'auto';
+  gs.visibility = 'hidden';
+  gs.pointerEvents = 'none';
+  ghost.value = ta.value;
+  ta.parentNode.appendChild(ghost);
+  let contentH = 0;
+  try { contentH = ghost.scrollHeight; } finally { ta.parentNode.removeChild(ghost); }
+  // ③ 높이가 실제로 달라졌을 때만 한 번에 바꿉니다(같으면 레이아웃 변경 자체가 없음)
+  const nextH = Math.max(contentH + pad, floor, minH);
+  if (Math.abs(nextH - rect.height) >= 0.5) ta.style.height = nextH + 'px';
+  // ④ 높이 변경으로 브라우저가 스크롤을 옮겼다면 같은 동작 안에서 제자리로 돌려놓습니다.
+  for (let i = 0; i < held.length; i++) {
+    const el = held[i][0];
+    if (el.scrollTop !== held[i][1]) el.scrollTop = held[i][1];
+    if (el.scrollLeft !== held[i][2]) el.scrollLeft = held[i][2];
+  }
+  if (se && (Math.abs(se.scrollTop - sy) > 0.5 || Math.abs(se.scrollLeft - sx) > 0.5)) {
+    try { win.scrollTo(sx, sy); } catch (e) { se.scrollTop = sy; se.scrollLeft = sx; }
+  }
 }
 function autosizeAll(root){
   if (!root) return;
-  Array.prototype.forEach.call(root.querySelectorAll('textarea.auto'), autosize);
+  Array.prototype.forEach.call(root.querySelectorAll('textarea.auto'), (ta) => autosize(ta));
 }
 
 function renderPhotos(){
@@ -7261,7 +7324,7 @@ function wireEvents(){
     $('#dongSubs').addEventListener(ev, () => clearTimeout(dongSubPressTimer));
   });
   $('#dongSubs').addEventListener('contextmenu', (e) => { if (e.target.closest('[data-dong-sub]')) e.preventDefault(); });
-  $('#dongItemValue').addEventListener('input', (e) => { const ta = e.target; ta.style.height = 'auto'; ta.style.height = Math.max(64, ta.scrollHeight + 4) + 'px'; });
+  $('#dongItemValue').addEventListener('input', (e) => autosize(e.target, { pad: 4, min: 64 })); // v112: dNote와 같은 안전한 높이 맞춤
   $('#dongItemValue').addEventListener('change', saveDongItemValue);
   $('#dongItemValue').addEventListener('blur', saveDongItemValue);
   $('#dongItemModalClose').addEventListener('click', closeDongItemModal);
