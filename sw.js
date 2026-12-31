@@ -97,7 +97,11 @@
 //       홈 제목 위계(20 vs 16)·보기/편집 카드 라벨 고정·보기 모드 사진 설명칸 정리.
 // v112: 글 상세 편집에서 긴 글을 타이핑할 때 화면이 아래 '사진 올리기'로 점프하던 문제 수정
 //       (입력칸 높이 자동 맞춤을 접지 않고 복제본으로 측정 · 스크롤 위치 보존 · overflow-anchor).
-const CACHE_NAME = 'field-worklog-v112';
+// v113: 전열 회로 뷰어에서 펜(스타일러스)·터치·마우스로 도면을 끌 때 native dragstart가 걸려
+//       도면 이미지가 반투명 유령처럼 딸려 나가고(🚫 커서) 팬이 멈추던 문제 수정 — #cvImg draggable="false",
+//       .cv-stage/.cv-canvas user-select·-webkit-touch-callout·-webkit-user-drag:none, dragstart·selectstart 차단,
+//       pointerdown 기본 동작 차단. 사진 크게보기(#lightbox)에도 같은 가드.
+const CACHE_NAME = 'field-worklog-v113';
 const ASSETS = [
   './',
   './index.html',

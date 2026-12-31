@@ -356,7 +356,7 @@ textarea.auto,.note-input,.dong-item-value{overflow-anchor:none;}
 .lb-tag{font-weight:800;color:#fff;}
 .lb-close{margin-left:auto;height:48px;padding:0 14px;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:transparent;color:#fff;font-size:15.5px;font-weight:700;}
 .lb-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 12px;}
-.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;background:#1a1e1b;}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;background:#1a1e1b;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:22px;}
 .lb-nav:disabled{opacity:.25;}
 #lbPrev{left:12px;}
@@ -380,9 +380,9 @@ textarea.auto,.note-input,.dong-item-value{overflow-anchor:none;}
 .cv-btn.on{background:#c62828;border-color:#ff8a80;color:#fff;}
 .cv-btn.on small{color:#ffe3e0;}
 .cv-btn[data-cv=""].on{background:#eef0ea;border-color:#eef0ea;color:#14201a;}
-.cv-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#20241f;touch-action:none;overscroll-behavior:contain;}
-.cv-canvas{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.5);}
-.cv-canvas img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;user-select:none;}
+.cv-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#20241f;touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;}
+.cv-canvas{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.5);user-select:none;-webkit-user-select:none;-webkit-user-drag:none;}
+.cv-canvas img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
 .cv-canvas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 .cv-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 40px);padding:12px 18px;border-radius:12px;background:rgba(16,20,18,.85);color:#fff;font-size:16px;font-weight:700;text-align:center;word-break:keep-all;}
 .cv-info-bar{padding:0 10px 4px;}
@@ -1649,7 +1649,7 @@ body.detail-viewing .btn-share{margin-left:auto;}
   </div>
   <div class="lb-stage">
     <button type="button" class="lb-nav" id="lbPrev" aria-label="이전 사진">‹</button>
-    <img id="lbImg" alt="">
+    <img id="lbImg" alt="" draggable="false">
     <button type="button" class="lb-nav" id="lbNext" aria-label="다음 사진">›</button>
   </div>
   <div class="lb-strip" id="lbStrip" aria-label="사진 바로 이동"></div>
@@ -1677,7 +1677,7 @@ body.detail-viewing .btn-share{margin-left:auto;}
   <div class="cv-info-bar"><span class="cv-info" id="cvInfo"></span></div>
   <div class="cv-stage" id="cvStage">
     <div class="cv-canvas" id="cvCanvas">
-      <img id="cvImg" alt="전열 도면" crossorigin="anonymous">
+      <img id="cvImg" alt="전열 도면" crossorigin="anonymous" draggable="false">
       <svg id="cvSvg" preserveAspectRatio="none" aria-hidden="true">
         <path id="cvUnder" fill="none" stroke="#00e676" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" style="mix-blend-mode:multiply"></path>
         <path id="cvOver" fill="none" stroke="none" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -6012,6 +6012,9 @@ function wireCircuitViewer(){
     if (b) selectCircuit(b.dataset.cv || '');
   });
   const stage = $('#cvStage');
+  // v113: 태블릿 펜·터치·마우스로 도면을 끌 때 이미지가 반투명 유령처럼 딸려 나가던 기본 드래그(HTML5 dragstart)를 막음
+  stage.addEventListener('dragstart', (e) => { e.preventDefault(); });
+  stage.addEventListener('selectstart', (e) => { e.preventDefault(); });
   const pointers = new Map();
   let pinch = null; // {dist, midX, midY}
   let tapStart = null, lastTap = null;
@@ -6021,6 +6024,7 @@ function wireCircuitViewer(){
   };
   stage.addEventListener('pointerdown', (e) => {
     if (!cvState) return;
+    if (e.cancelable) e.preventDefault(); // v113: 펜·마우스 기본 끌기(유령 이미지)·텍스트 선택 시작 차단
     try { stage.setPointerCapture(e.pointerId); } catch (err) {}
     const pos = stagePos(e);
     pointers.set(e.pointerId, pos);
@@ -7469,6 +7473,7 @@ function wireEvents(){
   ensureGongIndex();
 
   // 라이트박스
+  $('#lightbox').addEventListener('dragstart', (e) => { e.preventDefault(); }); // v113: 사진 크게보기에서도 펜·마우스 끌기에 사진이 유령처럼 딸려 나가지 않게
   $('#lbClose').addEventListener('click', closeLightbox);
   let lbTouchX = null, lbTouchY = null;
   $('#lightbox').addEventListener('touchstart', (e) => {
