@@ -103,7 +103,7 @@
 //       pointerdown 기본 동작 차단. 사진 크게보기(#lightbox)에도 같은 가드.
 // v114: 도면 바텀시트 헤더 `?` 버튼 + 기호·약어 안내 시트 + "🤖 이 도면 AI에게 묻기"(기존 /ai-feedback 재사용).
 //       세대 도면(위생·난방·전등)과 공용부 배관·지하층 전기 도면마다 다른 참고표, 밸브 미니 SVG, 원표기 우선 안내.
-const CACHE_NAME = 'field-worklog-v114';
+const CACHE_NAME = 'field-worklog-v115';
 const ASSETS = [
   './',
   './index.html',
